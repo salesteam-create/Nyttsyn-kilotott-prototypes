@@ -237,27 +237,15 @@ function chromeHTML() {
 
 /* ---------------- product card ---------------- */
 NS.card = (p, opts = {}) => {
-  const sale = p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : `<span>${kr(p.price)}</span>`;
-  const badge = p.badge === 'sale' ? `<span class="badge badge--sale">-${Math.round((1 - p.price / p.compare) * 100)}%</span>` : p.badge === 'new' ? `<span class="badge">New</span>` : '';
-  const sw = p.colors.slice(0, 4).map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" title="${c}" aria-label="${c}"></button>`).join('') + (p.colors.length > 4 ? `<span class="sw-more">+${p.colors.length - 4}</span>` : '');
-  const inWish = NS.wish.includes(p.id);
+  const price = p.compare ? `<s>${kr(p.compare)}</s> <b class="sale">${kr(p.price)}</b>` : `<b>${kr(p.price)}</b>`;
+  const sw = p.colors.map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" title="${c}" aria-label="${c}"></button>`).join('');
   return `<div class="pcard" data-pid="${p.id}">
-    <a class="pcard__media" href="product.html?id=${p.id}">
-      <img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy">
-      ${badge}<span class="badge badge--rx">${ic(p.type==='sun'?'sun':'glasses')} Rx available</span>
-      ${opts.feat !== false ? `<div class="pcard__feat"><div>${p.feat.concat(p.feat).map(f=>`<span>${f}</span>`).join('')}</div></div>` : ''}
-    </a>
-    <div class="pcard__actions">
-      <button class="pcard__act ${inWish?'is-on':''}" data-wish="${p.id}" aria-label="Wishlist">${ic('heart')}</button>
-      <button class="pcard__act" data-qv="${p.id}" aria-label="Quick view">${ic('eye')}</button>
-      <button class="pcard__act" data-add="${p.id}" aria-label="Add to cart">${ic('bag')}</button>
-    </div>
-    <div class="pcard__qv"><button class="btn" data-qv="${p.id}">Quick view</button></div>
-    <div class="pcard__body">
-      <span class="pcard__vendor">${esc(p.vendor)}</span>
-      <a class="pcard__title" href="product.html?id=${p.id}">${esc(p.name)}</a>
-      <div class="price">${sale}</div>
-      <div class="swatches">${sw}</div>
+    <a class="pcard__media" href="product.html?id=${p.id}"><img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"></a>
+    <div class="bcard">
+      <span class="bcard__vendor">${esc(p.vendor)}</span>
+      <div class="bcard__row"><a class="bcard__name" href="product.html?id=${p.id}">${esc(p.name)}</a><span class="bcard__price">${price}</span></div>
+      <div class="bcard__row"><div class="swatches" role="radiogroup" aria-label="Colour">${sw}</div>
+        <button class="btn btn--xs bundle__add" data-add="${p.id}">${ic('plus','icon-sm')} Add</button></div>
     </div>
   </div>`;
 };
@@ -471,7 +459,7 @@ function boot() {
     if (t.matches('[data-open]')) { e.preventDefault(); openPanel(t.dataset.open); if (t.dataset.open === 'popup') $('#sidetab').classList.add('gone'); return; }
     if (t.matches('[data-close]')) { e.preventDefault(); closePanel(); return; }
     if (t.matches('[data-close-nav]')) { closePanel(); return; }
-    if (t.matches('[data-add]')) { e.preventDefault(); NS.addToCart(t.dataset.add, { silent: t.hasAttribute('data-silent') }); if (t.hasAttribute('data-silent')) toast('Added to cart'); return; }
+    if (t.matches('[data-add]')) { e.preventDefault(); NS.addToCart(t.dataset.add, { silent: t.hasAttribute('data-silent'), color: t.closest('.pcard')?.querySelector('.sw.is-active')?.title }); if (t.hasAttribute('data-silent')) toast('Added to cart'); return; }
     if (t.matches('[data-wish]')) { e.preventDefault(); toggleWish(t.dataset.wish); return; }
     if (t.matches('[data-wish-open]')) { location.href = 'collection.html?wish=1'; return; }
     if (t.matches('[data-qv]')) { e.preventDefault(); quickView(t.dataset.qv); return; }
