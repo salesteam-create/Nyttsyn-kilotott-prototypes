@@ -84,7 +84,7 @@ document.addEventListener('ns:ready', () => {
   const fc = $('#fc'), fimgs = $$('.fc__img', fc), title = $('.fc__title', fc), layer = $('.fc__layer', fc), fvid = $('video', layer);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
-  const TRAVEL = .32;               // share of the scroll each image spends crossing the screen
+  const TRAVEL = .26;               // share of the scroll each image spends crossing the screen
   const onFc = () => {
     const r = fc.getBoundingClientRect(), total = fc.offsetHeight - innerHeight;
     const p = clamp(-r.top / total);
@@ -99,10 +99,10 @@ document.addEventListener('ns:ready', () => {
       im.style.filter = `blur(${((1 - grow) * 8).toFixed(1)}px)`;
     });
     // title fades in early, out as the circle starts
-    title.style.opacity = Math.min(clamp((p - .03) / .08), 1 - clamp((p - .74) / .06)).toFixed(3);
+    title.style.opacity = Math.min(clamp((p - .03) / .08), 1 - clamp((p - .64) / .06)).toFixed(3);
     // circle: appears at .74 as a dot, opens to full screen by .94
-    const c = clamp((p - .74) / .2), R = Math.hypot(innerWidth, H) / 2;
-    const rad = p < .74 ? 0 : 24 + (R - 24) * ease(c);
+    const c = clamp((p - .64) / .32), R = Math.hypot(innerWidth, H) / 2;
+    const rad = p < .64 ? 0 : 24 + (R - 24) * ease(c);
     layer.style.clipPath = `circle(${rad.toFixed(1)}px at 50% 50%)`;
     layer.style.visibility = rad > 0 ? 'visible' : 'hidden';
     const reveal = layer.querySelector('.fc__reveal');
