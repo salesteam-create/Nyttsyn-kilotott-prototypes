@@ -1,0 +1,516 @@
+/* NyttSyn prototype – shared theme behaviour (vanilla JS, no deps) */
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const kr = NS.kr;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+NS.$ = $; NS.$$ = $$; NS.esc = esc;
+
+/* ---------------- icons ---------------- */
+const P = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  bag:'<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
+  right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  chevr:'<path d="m9 6 6 6-6 6"/>',
+  chevl:'<path d="m15 6-6 6 6 6"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  ret:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  chat:'<path d="M4 5h16v11H8l-4 4V5Z"/>',
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  glasses:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c1.2-1 2.8-1 4 0M3 14l1-6h2M21 14l-1-6h-2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  eyecheck:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/>',
+  shield:'<path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/>',
+  gift:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 4.5 7 9 12 9Zm0 0s1.5-5 4-4.5S17 9 12 9Z"/>',
+  note:'<path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h5"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>',
+  q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 17h.01"/>',
+  ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+  fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/>',
+  tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5"/>',
+  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z"/>',
+  play:'<path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor"/>',
+  pause:'<path d="M8 5v14M16 5v14"/>',
+  vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>',
+  volon:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  grid2:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  grid3:'<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/>',
+  grid4:'<path d="M3 4h3v16H3zM8 4h3v16H8zM13 4h3v16h-3zM18 4h3v16h-3z"/>',
+  filter:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  compare:'<path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  phone:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  upload:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  ruler:'<path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/>',
+  feather:'<path d="M20 4C10 4 6 10 6 18M6 18l-2 2M6 18h7c4 0 7-6 7-14"/>',
+  sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4ZM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4Z"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>'
+};
+const ic = (n, c = '') => `<svg class="icon ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
+NS.ic = ic;
+
+/* ---------------- state (localStorage) ---------------- */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('ns_' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('ns_' + k, JSON.stringify(v)); } catch {} }
+};
+NS.cart = store.get('cart', []);
+NS.wish = store.get('wish', []);
+NS.recent = store.get('recent', []);
+const FREE_SHIP = 1500;
+
+/* ---------------- shared markup ---------------- */
+const shopLinks = [
+  ['Alle briller','collection.html'],['Optiske briller','collection.html?type=optical'],['Solbriller','collection.html?type=sun'],
+  ['Solbriller med styrke','collection.html?type=sun&rx=1'],['Nyheter','collection.html?sort=new'],['Salg','collection.html?sale=1']
+];
+const shapeLinks = ['Rund','Kvadratisk','Oval','Geometrisk','Pilot','Oversized'];
+const clinicLinks = [
+  ['Synsundersøkelse','index.html#klinikk'],['Nevrooptometri','index.html#klinikk'],['Synsrelaterte lærevansker','index.html#klinikk'],
+  ['Barn og myopikontroll','index.html#klinikk'],['Synsterapi','index.html#klinikk'],['Skjeling og amblyopi','index.html#klinikk']
+];
+const eyeLinks = [['Kontaktlinser','index.html#klinikk'],['Sklerale linser','index.html#klinikk'],['Nattlinser (Ortho-K)','index.html#klinikk'],['Tørre øyne','index.html#klinikk'],['AMD','index.html#klinikk']];
+
+function megaShop() {
+  const picks = ['lysefjord','preikestolen','kjerag','ulsnes'].map(NS.byId);
+  return `<div class="mega"><div class="mega__inner">
+    <div class="mega__col"><h4>Butikk</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+      <h4 style="margin-top:2.6rem">Form</h4><ul>${shapeLinks.map(s=>`<li><a href="collection.html?shape=${encodeURIComponent(s)}">${s}</a></li>`).join('')}</ul></div>
+    <div><div class="mega__col"><h4>Mest populære</h4></div><div class="mega__products">${picks.map(p=>`
+      <a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('')}</div></div>
+    <a class="mega__promo" href="collection.html?type=sun&rx=1"><img src="${NS.media}promo-sun.jpg" alt="" loading="lazy"><div><span class="eyebrow">Sommer 2027</span><h3>Solbriller med din styrke</h3><span class="btn btn--light btn--sm">Se utvalget ${ic('arrow','icon-arrow')}</span></div></a>
+  </div></div>`;
+}
+function megaClinic() {
+  const cards = [
+    ['Synsundersøkelse','Grundig, med god tid',NS.clinic+'exam-phoropter.jpg'],
+    ['Nevrooptometri','Hodepine, lesing, balanse',NS.clinic+'exam-slitlamp.jpg'],
+    ['Kontaktlinser','Myke, sklerale og nattlinser',NS.clinic+'scleral-lens.jpg'],
+    ['Barn','Syn, læring og myopi',NS.clinic+'myopia-glasses.jpg']];
+  return `<div class="mega"><div class="mega__inner" style="grid-template-columns:22rem 22rem 1fr">
+    <div class="mega__col"><h4>Undersøkelser</h4><ul>${clinicLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+    <div class="mega__col"><h4>Øyehelse og linser</h4><ul>${eyeLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+      <a class="btn btn--green btn--sm" style="margin-top:2.4rem" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill time</a></div>
+    <div class="mega__cats">${cards.map(([t,s,i])=>`<a class="mega__cat" href="index.html#klinikk"><img src="${i}" alt="" loading="lazy"><div><b>${t}</b><span>${s} ${ic('arrow','icon-sm')}</span></div></a>`).join('')}</div>
+  </div></div>`;
+}
+
+function headerHTML() {
+  return `
+  <div class="announce"><div class="container">
+    <div class="announce__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a></div>
+    <div class="announce__msg"><div class="announce__track">
+      <div class="announce__item is-active">${ic('eyecheck','icon-sm')} Ledige timer til synstest denne uken <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Bestill</a></div>
+      <div class="announce__item">${ic('truck','icon-sm')} Fri frakt over 1 500 kr og gratis tilpasning i butikken</div>
+      <div class="announce__item">${ic('sun','icon-sm')} Nyhet: solbriller med din styrke <a class="announce__pill" href="collection.html?type=sun">Se nå</a></div>
+    </div></div>
+    <div class="announce__links"><a href="index.html#klinikk">Om klinikken</a><a href="index.html#faq">Hjelp og FAQ</a></div>
+  </div></div>
+  <header class="header" id="header"><div class="container header__inner">
+    <nav class="nav" aria-label="Hovedmeny">
+      <div class="nav__item"><a class="nav__link" href="collection.html">Briller ${ic('chev')}</a>${megaShop()}</div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?type=sun">Solbriller</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#klinikk">Klinikk ${ic('chev')}</a>${megaClinic()}</div>
+      <div class="nav__item"><a class="nav__link" href="index.html#klinikk">Kontaktlinser</a></div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Salg <span class="nav__tag">-20%</span></a></div>
+    </nav>
+    <button class="hicon burger" data-open="mmenu" aria-label="Meny">${ic('menu')}</button>
+    <a class="logo" href="index.html" aria-label="NyttSyn – forsiden"><img src="assets/brand/lockup-dark.png" alt="NyttSyn"></a>
+    <div class="header__actions">
+      <button class="hicon" data-open="search" aria-label="Søk">${ic('search')}</button>
+      <a class="hicon hicon--hide-m" href="#" aria-label="Konto">${ic('user')}</a>
+      <button class="hicon hicon--hide-m" data-wish-open aria-label="Ønskeliste">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>
+      <button class="hicon" data-open="cart" aria-label="Handlekurv">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
+      <a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill synstest</a>
+    </div>
+  </div></header>`;
+}
+
+function footerHTML() {
+  const days = [['Mandag','09–15'],['Tirsdag','09–17'],['Onsdag','09–19'],['Torsdag','09–17'],['Fredag','09–17'],['Lørdag','10–14'],['Søndag','Stengt']];
+  const t = (new Date().getDay() + 6) % 7;
+  return `
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__news footer__brand">
+          <img src="assets/brand/logo-light.png" alt="NyttSyn – se bedre, lev bedre">
+          <h4>Meld deg på nyhetsbrevet</h4>
+          <p>Få nyheter om kolleksjoner, øyehelse og tilbud. 10 % på første kjøp.</p>
+          <form class="newsletter" data-news><input type="email" required placeholder="Din e-postadresse" aria-label="E-post"><button class="btn btn--light btn--sm">Meld på</button></form>
+          <div class="footer__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div>
+        </div>
+        <div><h4>Butikk</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+        <div><h4>Klinikk</h4><ul>${clinicLinks.slice(0,5).map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Bestill time</a></li></ul></div>
+        <div><h4>Kundeservice</h4><ul><li><a href="#">Frakt og levering</a></li><li><a href="#">Retur og bytte</a></li><li><a href="#">Kjøps- og leveringsvilkår</a></li><li><a href="#">Personvern</a></li><li><a href="#">Priser</a></li></ul></div>
+        <div><h4>Besøk oss</h4><ul>
+          <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3. etasje<br>4014 Stavanger</span></li>
+          <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
+          <li style="display:flex;gap:.8rem">${ic('mail','icon-sm')}<a href="mailto:info@nyttsyn.no">info@nyttsyn.no</a></li></ul>
+          <ul class="hours" style="margin-top:1.8rem">${days.map(([d,h],i)=>`<li class="${i===t?'today':''}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul></div>
+      </div>
+      <div class="footer__bottom"><span>© 2026 NyttSyn · Optometri i Stavanger</span><span style="opacity:.6">Prototype av Kilowott</span>
+        <div class="pay"><span>VISA</span><span>MC</span><span>Vipps</span><span>Klarna</span><span>Apple Pay</span></div></div>
+    </div>
+    <div class="footer__giant" aria-hidden="true">NyttSyn</div>
+  </footer>`;
+}
+
+function chromeHTML() {
+  const cols = [['Optiske briller','collection.html?type=optical',NS.media+'cat-optical.jpg'],['Solbriller','collection.html?type=sun',NS.media+'cat-sun.jpg'],['Nyheter','collection.html?sort=new',NS.media+'cat-women.jpg']];
+  return `
+  <div class="overlay" data-close></div>
+  <aside class="drawer" id="cart" aria-label="Handlekurv">
+    <div class="drawer__head"><h3>Handlekurv <span data-cart-count2 style="color:var(--ink-2);font-size:1.6rem"></span></h3><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+    <div class="drawer__body">
+      <div class="coupon">Bruk koden <b>NYTTSYN10</b> for 10 % på første bestilling</div>
+      <div class="ship" data-ship></div>
+      <div data-cart-items></div>
+      <div class="cart-empty" data-cart-empty>${ic('bag')}<h4>Handlekurven er tom</h4><a class="btn" href="collection.html">Fortsett å handle</a>
+        <div class="cart-cols">${cols.map(([t,h,i])=>`<a href="${h}"><div class="media"><img src="${i}" alt="" loading="lazy"></div><span>${t}</span></a>`).join('')}</div></div>
+      <div class="upsell" data-upsell></div>
+    </div>
+    <div class="drawer__foot" data-cart-foot>
+      <div class="cart-tools"><button class="cart-tool" data-panel="note">${ic('note')} Notat</button><button class="cart-tool" data-panel="gift">${ic('gift')} Gave</button><button class="cart-tool" data-panel="coupon">${ic('tag')} Rabatt</button></div>
+      <label class="cart-check"><input type="checkbox" data-case checked> Legg ved brilleetui og pussesett (gratis)</label>
+      <div class="cart-sub"><span>Delsum</span><b data-cart-total>0 kr</b></div>
+      <p class="cart-note-txt">Inkl. mva. Frakt beregnes i kassen. Gratis tilpasning i butikken.</p>
+      <div class="cart-btns"><a class="btn btn--outline" href="#">Se handlekurv</a><button class="btn" data-checkout>Til kassen ${ic('lock','icon-sm')}</button></div>
+      <div class="cart-panel" data-panel-box>
+        <h5 data-panel-title>Notat</h5><div data-panel-body></div>
+        <div class="row"><button class="btn btn--outline btn--sm" data-panel-close>Avbryt</button><button class="btn btn--sm" data-panel-save>Lagre</button></div>
+      </div>
+    </div>
+  </aside>
+  <aside class="drawer drawer--left mmenu" id="mmenu" aria-label="Meny">
+    <div class="drawer__head"><img src="assets/brand/lockup-dark.png" alt="NyttSyn" style="height:3.2rem"><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+    <div class="drawer__body">
+      <div class="mmenu__tabs"><button class="is-active" data-mtab="0">Butikk</button><button data-mtab="1">Klinikk</button></div>
+      <div class="mmenu__pane on">${shopLinks.map(([t,h])=>`<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
+      <div class="mmenu__pane">${clinicLinks.concat(eyeLinks).map(([t,h])=>`<a href="${h}" data-close-nav>${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
+    </div>
+    <div class="mmenu__foot"><a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill synsundersøkelse</a><a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
+  </aside>
+  <div class="search" id="search" role="dialog" aria-label="Søk">
+    <div class="search__bar">${ic('search')}<input type="search" placeholder="Søk etter briller, solbriller eller undersøkelser …" data-search-input aria-label="Søk"><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+    <div class="search__body">
+      <h4>Populære søk</h4>
+      <div class="search__tags">${['Solbriller','Rund','Titan','Progressive','Synsundersøkelse','Kontaktlinser','Gull'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
+      <h4 data-search-h>Mest populære</h4>
+      <div class="search__res" data-search-res></div>
+    </div>
+  </div>
+  <div class="modal" id="qv" role="dialog" aria-label="Hurtigvisning"><button class="x-btn modal__x" data-close aria-label="Lukk">${ic('x')}</button><div data-qv-body></div></div>
+  <div class="popup" id="popup" role="dialog" aria-label="Velkomsttilbud">
+    <button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button>
+    <div class="popup__media"><img src="${NS.media}hero-optical.jpg" alt=""></div>
+    <div class="popup__body"><span class="eyebrow" style="opacity:.75">Velkommen til NyttSyn</span>
+      <h3>10 % på dine første briller</h3>
+      <ul><li>${ic('check')} Gjelder alle innfatninger og solbriller</li><li>${ic('check')} Gratis tilpasning hos optiker</li><li>${ic('check')} Nyheter om øyehelse og kolleksjoner</li></ul>
+      <form class="newsletter" data-news><input type="email" required placeholder="Din e-postadresse" aria-label="E-post"><button class="btn btn--light btn--sm">Få koden</button></form>
+      <button class="popup__skip" data-close>Nei takk</button></div>
+  </div>
+  <div class="sidetab" id="sidetab"><button class="x" aria-label="Skjul">${ic('x')}</button><button class="t" data-open="popup">10 % rabatt</button></div>
+  <a class="btn btn--green book-fab" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill time</a>
+  <button class="totop" aria-label="Til toppen"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>${ic('up')}</button>
+  <div class="toast" id="toast">${ic('check')}<span></span></div>`;
+}
+
+/* ---------------- product card ---------------- */
+NS.card = (p, opts = {}) => {
+  const sale = p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : `<span>${kr(p.price)}</span>`;
+  const badge = p.badge === 'sale' ? `<span class="badge badge--sale">-${Math.round((1 - p.price / p.compare) * 100)}%</span>` : p.badge === 'new' ? `<span class="badge">Nyhet</span>` : '';
+  const sw = p.colors.slice(0, 4).map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" title="${c}" aria-label="${c}"></button>`).join('') + (p.colors.length > 4 ? `<span class="sw-more">+${p.colors.length - 4}</span>` : '');
+  const inWish = NS.wish.includes(p.id);
+  return `<div class="pcard" data-pid="${p.id}">
+    <a class="pcard__media" href="product.html?id=${p.id}">
+      <img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy">
+      ${badge}${p.type==='sun' ? `<span class="badge badge--rx">${ic('sun')} Kan fås med styrke</span>` : `<span class="badge badge--rx">${ic('glasses')} Med eller uten styrke</span>`}
+      ${opts.feat !== false ? `<div class="pcard__feat"><div>${p.feat.concat(p.feat).map(f=>`<span>${f}</span>`).join('')}</div></div>` : ''}
+    </a>
+    <div class="pcard__actions">
+      <button class="pcard__act ${inWish?'is-on':''}" data-wish="${p.id}" aria-label="Ønskeliste">${ic('heart')}</button>
+      <button class="pcard__act" data-qv="${p.id}" aria-label="Hurtigvisning">${ic('eye')}</button>
+      <button class="pcard__act" data-add="${p.id}" aria-label="Legg i handlekurv">${ic('bag')}</button>
+    </div>
+    <div class="pcard__qv"><button class="btn" data-qv="${p.id}">Hurtigvisning</button></div>
+    <div class="pcard__body">
+      <span class="pcard__vendor">${esc(p.vendor)}</span>
+      <a class="pcard__title" href="product.html?id=${p.id}">${esc(p.name)}</a>
+      <div class="price">${sale}</div>
+      <div class="swatches">${sw}</div>
+    </div>
+  </div>`;
+};
+
+/* ---------------- cart ---------------- */
+function saveCart() { store.set('cart', NS.cart); renderCart(); }
+NS.addToCart = (id, o = {}) => {
+  const p = NS.byId(id); if (!p) return;
+  const color = o.color || p.colors[0];
+  const lens = o.lens || (p.type === 'sun' ? NS.lensOptions.sun[0] : NS.lensOptions.optical[0]);
+  const key = [id, color, lens.id, o.rx || ''].join('|');
+  const ex = NS.cart.find(i => i.key === key);
+  if (ex) ex.qty += o.qty || 1;
+  else NS.cart.push({ key, id, color, lens: { id: lens.id, name: lens.name, price: lens.price }, rx: o.rx || '', qty: o.qty || 1 });
+  saveCart();
+  $$('[data-cart-count]').forEach(e => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); });
+  if (o.silent) return;
+  openPanel('cart');
+};
+function lineTotal(i) { const p = NS.byId(i.id); return (p.price + (i.lens?.price || 0)) * i.qty; }
+function renderCart() {
+  const count = NS.cart.reduce((a, i) => a + i.qty, 0);
+  const total = NS.cart.reduce((a, i) => a + lineTotal(i), 0);
+  $$('[data-cart-count]').forEach(e => e.textContent = count);
+  $$('[data-cart-count2]').forEach(e => e.textContent = count ? `(${count})` : '');
+  const list = $('[data-cart-items]'); if (!list) return;
+  list.innerHTML = NS.cart.map((i, k) => {
+    const p = NS.byId(i.id);
+    return `<div class="citem"><a class="citem__img" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt=""></a>
+      <div class="citem__info"><b>${esc(p.name)}</b><small>${esc(i.color)} · ${esc(i.lens.name)}${i.lens.price ? ' (+' + kr(i.lens.price) + ')' : ''}</small>${i.rx ? `<small>${esc(i.rx)}</small>` : ''}
+        <div class="citem__row"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Færre">${ic('minus','icon-sm')}</button><input value="${i.qty}" readonly aria-label="Antall"><button data-q="${k}" data-d="1" aria-label="Flere">${ic('plus','icon-sm')}</button></div><b>${kr(lineTotal(i))}</b></div>
+        <button class="citem__rm" data-rm="${k}">Fjern</button></div></div>`;
+  }).join('');
+  $('[data-cart-empty]').style.display = count ? 'none' : '';
+  $('[data-cart-foot]').style.display = count ? '' : 'none';
+  $('[data-cart-total]').textContent = kr(total);
+  const left = Math.max(0, FREE_SHIP - total), pct = Math.min(100, total / FREE_SHIP * 100);
+  $('[data-ship]').innerHTML = count ? `<p>${left ? `Handle for <b>${kr(left)}</b> til og få <b>fri frakt</b>` : `${ic('check','icon-sm')} Gratulerer! Du har fått <b>fri frakt</b>`}</p><div class="ship__bar"><i style="width:${pct}%"></i><em style="left:${pct}%">${ic('truck')}</em></div>` : '';
+  const ups = $('[data-upsell]');
+  if (count) {
+    const inCart = NS.cart.map(i => i.id);
+    const recs = NS.products.filter(p => !inCart.includes(p.id)).slice(0, 2);
+    ups.innerHTML = `<h5>Du vil kanskje også like</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Legg til</button></div>`).join('') +
+      `<div class="upsell__item" style="background:var(--bg-cream);border-color:transparent">${ic('eyecheck')}<div><b>Synsundersøkelse hos NyttSyn</b>Trenger du ny styrke? Bestill time.</div><a class="btn btn--xs btn--green" href="${NS.booking}" target="_blank" rel="noopener">Bestill</a></div>`;
+  } else ups.innerHTML = '';
+}
+
+/* ---------------- wishlist ---------------- */
+function toggleWish(id, btn) {
+  const i = NS.wish.indexOf(id);
+  if (i > -1) NS.wish.splice(i, 1); else NS.wish.push(id);
+  store.set('wish', NS.wish);
+  $$(`[data-wish="${id}"]`).forEach(b => b.classList.toggle('is-on', NS.wish.includes(id)));
+  $$('[data-wish-count]').forEach(e => e.textContent = NS.wish.length);
+  toast(i > -1 ? 'Fjernet fra ønskelisten' : 'Lagt til i ønskelisten');
+}
+
+/* ---------------- panels ---------------- */
+let openId = null;
+function openPanel(id) {
+  closePanel(true);
+  const el = document.getElementById(id); if (!el) return;
+  el.classList.add('on'); openId = id;
+  if (id !== 'search') $('.overlay').classList.add('on');
+  else $('.overlay').classList.add('on');
+  document.body.classList.add('lock');
+  if (id === 'search') setTimeout(() => $('[data-search-input]').focus(), 300);
+}
+function closePanel(silent) {
+  $$('.drawer.on,.search.on,.modal.on,.popup.on,.filters.on').forEach(e => e.classList.remove('on'));
+  $('.overlay')?.classList.remove('on');
+  document.body.classList.remove('lock');
+  $('[data-panel-box]')?.classList.remove('on');
+  openId = null;
+}
+NS.openPanel = openPanel; NS.closePanel = closePanel;
+
+function toast(msg) {
+  const t = $('#toast'); if (!t) return;
+  t.querySelector('span').textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+NS.toast = toast;
+
+/* ---------------- quick view ---------------- */
+function quickView(id) {
+  const p = NS.byId(id); if (!p) return;
+  const lensSet = NS.lensOptions[p.type];
+  $('[data-qv-body]').innerHTML = `<div class="qv">
+    <div class="qv__media"><img src="${p.img[0]}" alt="${esc(p.name)}" data-qv-main>
+      <div class="qv__thumbs">${p.img.map((s, i) => `<button class="${i ? '' : 'is-active'}" data-qv-img="${s}"><img src="${s}" alt=""></button>`).join('')}</div></div>
+    <div class="qv__info pinfo">
+      <span class="pinfo__vendor">${esc(p.vendor)}</span>
+      <h2 class="pinfo__title">${esc(p.name)}</h2>
+      <div class="pinfo__rating"><span class="stars">★★★★★</span> ${p.rating} · ${p.reviews} omtaler</div>
+      <div class="price">${p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : kr(p.price)}</div>
+      <p class="pinfo__desc">${esc(p.desc)}</p>
+      <div class="opt"><div class="opt__label"><span>Farge: <b data-qv-color>${p.colors[0]}</b></span></div>
+        <div class="swatches">${p.colors.map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" data-qv-sw="${c}" aria-label="${c}"></button>`).join('')}</div></div>
+      <div class="opt"><div class="opt__label"><span>Glass</span></div>
+        <div class="pills">${lensSet.map((l, i) => `<button class="pill ${i ? '' : 'is-active'}" data-qv-lens="${l.id}">${l.name}${l.price ? ' +' + kr(l.price) : ''}</button>`).join('')}</div></div>
+      <div class="buy"><div class="qty"><button data-qv-q="-1" aria-label="Færre">${ic('minus','icon-sm')}</button><input value="1" data-qv-qty aria-label="Antall"><button data-qv-q="1" aria-label="Flere">${ic('plus','icon-sm')}</button></div>
+        <button class="btn" data-qv-add="${p.id}">Legg i handlekurv</button><button class="btn-wish ${NS.wish.includes(p.id)?'is-on':''}" data-wish="${p.id}" aria-label="Ønskeliste">${ic('heart')}</button></div>
+      <a class="link-u" href="product.html?id=${p.id}" style="font-size:1.4rem;font-weight:500">Se alle detaljer og velg styrke →</a>
+    </div></div>`;
+  openPanel('qv');
+}
+
+/* ---------------- search ---------------- */
+function renderSearch(q = '') {
+  q = q.trim().toLowerCase();
+  const res = $('[data-search-res]'), h = $('[data-search-h]');
+  let list = NS.products;
+  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'solbriller sol' : 'optiske briller', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
+  const svc = q ? NS.services.filter(s => (s.name + ' ' + s.desc).toLowerCase().includes(q.replace('synstest', 'syn'))) : [];
+  h.textContent = q ? `${list.length + svc.length} treff for «${q}»` : 'Mest populære';
+  res.innerHTML = svc.map(s => `<a class="mega__card" href="index.html#klinikk"><div class="media"><img src="${s.img}" alt=""></div><b>${s.name}</b><span>Klinikk · ${s.price}</span></a>`).join('') +
+    list.slice(0, q ? 12 : 6).map(p => `<a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt=""></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('') +
+    (!list.length && !svc.length ? `<p class="search__empty">Ingen treff. Prøv «solbriller» eller «rund».</p>` : '');
+}
+
+/* ---------------- carousels ---------------- */
+NS.initCarousels = (root = document) => {
+  $$('.carousel', root).forEach(c => {
+    if (c._init) return; c._init = 1;
+    const t = $('.carousel__track', c), prev = $('.carousel__arrow--prev', c), next = $('.carousel__arrow--next', c), bar = $('.carousel__progress i', c);
+    const step = () => (t.firstElementChild?.getBoundingClientRect().width || 300) + parseFloat(getComputedStyle(t).columnGap || 20);
+    prev && prev.addEventListener('click', () => t.scrollBy({ left: -step() }));
+    next && next.addEventListener('click', () => t.scrollBy({ left: step() }));
+    const upd = () => {
+      const max = t.scrollWidth - t.clientWidth;
+      if (prev) prev.disabled = t.scrollLeft < 4;
+      if (next) next.disabled = t.scrollLeft > max - 4;
+      if (bar) { const w = Math.max(12, t.clientWidth / t.scrollWidth * 100); bar.style.width = w + '%'; bar.style.transform = `translateX(${max ? t.scrollLeft / max * (100 / w * 100 - 100) : 0}%)`; }
+    };
+    t.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    // drag to scroll (desktop)
+    let down = false, sx = 0, sl = 0, moved = false;
+    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = t.scrollLeft; t.style.scrollSnapType = 'none'; t.style.scrollBehavior = 'auto'; });
+    addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 5) moved = true; t.scrollLeft = sl - d; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; t.style.scrollSnapType = ''; t.style.scrollBehavior = ''; });
+    t.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    if (c.dataset.autoplay) {
+      let timer = setInterval(() => { const max = t.scrollWidth - t.clientWidth; if (t.scrollLeft >= max - 4) t.scrollTo({ left: 0 }); else t.scrollBy({ left: step() }); }, +c.dataset.autoplay);
+      c.addEventListener('mouseenter', () => clearInterval(timer));
+    }
+  });
+};
+
+/* ---------------- countdowns ---------------- */
+NS.initCountdowns = () => {
+  $$('[data-countdown]').forEach(el => {
+    const days = +el.dataset.countdown || 3;
+    const end = Date.now() + days * 864e5 + 3600e3 * 5 + 60e3 * 47;
+    const lab = el.dataset.short ? ['Dager','Timer','Min','Sek'] : ['Dager','Timer','Minutter','Sekunder'];
+    el.classList.add('cd');
+    el.innerHTML = lab.map(l => `<div class="cd__u"><b>00</b><small>${l}</small></div>`).join('');
+    const b = $$('b', el);
+    const tick = () => { let s = Math.max(0, Math.floor((end - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; v.forEach((n, i) => { const t = String(n).padStart(2, '0'); if (b[i].textContent !== t) b[i].textContent = t; }); };
+    tick(); setInterval(tick, 1000);
+  });
+};
+
+/* ---------------- reveal ---------------- */
+NS.initReveal = () => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal:not(.in)').forEach(el => io.observe(el));
+};
+
+/* lazy autoplay videos only while visible */
+NS.initVideos = () => {
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.dataset.src && !v.src) { v.src = v.dataset.src; } v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
+  $$('video[data-auto]').forEach(v => { v.muted = true; v.playsInline = true; io.observe(v); });
+};
+
+/* ---------------- hotspots / accordion ---------------- */
+NS.initSpots = () => {
+  $$('.spot__btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const s = b.closest('.spot'); const was = s.classList.contains('open'); $$('.spot.open').forEach(x => x.classList.remove('open')); if (!was) s.classList.add('open'); }));
+  document.addEventListener('click', () => $$('.spot.open').forEach(x => x.classList.remove('open')));
+};
+NS.initAcc = () => {
+  $$('.acc__q').forEach(q => q.addEventListener('click', () => { const a = q.closest('.acc'); const list = a.parentElement; const was = a.classList.contains('open'); $$('.acc.open', list).forEach(x => x.classList.remove('open')); if (!was) a.classList.add('open'); q.setAttribute('aria-expanded', !was); }));
+};
+
+/* ---------------- boot ---------------- */
+function boot() {
+  const h = $('#site-header'); if (h) h.outerHTML = headerHTML();
+  const f = $('#site-footer'); if (f) f.outerHTML = footerHTML();
+  document.body.insertAdjacentHTML('beforeend', chromeHTML());
+  renderCart(); renderSearch();
+  $$('[data-wish-count]').forEach(e => e.textContent = NS.wish.length);
+
+  // announcement rotator
+  const items = $$('.announce__item'); let ai = 0;
+  setInterval(() => { const cur = items[ai]; cur.classList.remove('is-active'); cur.classList.add('is-out'); ai = (ai + 1) % items.length; const nx = items[ai]; nx.classList.remove('is-out'); void nx.offsetWidth; nx.classList.add('is-active'); setTimeout(() => cur.classList.remove('is-out'), 700); }, 4200);
+
+  // header shadow + back to top
+  const header = $('#header'), totop = $('.totop'), ring = $('.totop circle');
+  const onScroll = () => {
+    const y = scrollY; header.classList.toggle('is-scrolled', y > 10);
+    totop.classList.toggle('on', y > 700); $('.book-fab')?.classList.toggle('on', y > innerHeight * .9);
+    const max = document.documentElement.scrollHeight - innerHeight; ring.style.strokeDashoffset = 138 - 138 * (y / max);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  totop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // delegated clicks
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open],[data-close],[data-add],[data-wish],[data-qv],[data-q],[data-rm],[data-qv-img],[data-qv-sw],[data-qv-lens],[data-qv-q],[data-qv-add],[data-tag],[data-panel],[data-panel-close],[data-panel-save],[data-checkout],[data-mtab],[data-wish-open],[data-close-nav],.sw');
+    if (!t) return;
+    if (t.matches('[data-open]')) { e.preventDefault(); openPanel(t.dataset.open); if (t.dataset.open === 'popup') $('#sidetab').classList.add('gone'); return; }
+    if (t.matches('[data-close]')) { e.preventDefault(); closePanel(); return; }
+    if (t.matches('[data-close-nav]')) { closePanel(); return; }
+    if (t.matches('[data-add]')) { e.preventDefault(); NS.addToCart(t.dataset.add, { silent: t.hasAttribute('data-silent') }); if (t.hasAttribute('data-silent')) toast('Lagt i handlekurven'); return; }
+    if (t.matches('[data-wish]')) { e.preventDefault(); toggleWish(t.dataset.wish); return; }
+    if (t.matches('[data-wish-open]')) { location.href = 'collection.html?wish=1'; return; }
+    if (t.matches('[data-qv]')) { e.preventDefault(); quickView(t.dataset.qv); return; }
+    if (t.matches('[data-q]')) { const i = NS.cart[+t.dataset.q]; i.qty += +t.dataset.d; if (i.qty < 1) NS.cart.splice(+t.dataset.q, 1); saveCart(); return; }
+    if (t.matches('[data-rm]')) { NS.cart.splice(+t.dataset.rm, 1); saveCart(); return; }
+    if (t.matches('[data-qv-img]')) { $('[data-qv-main]').src = t.dataset.qvImg; $$('[data-qv-img]').forEach(b => b.classList.toggle('is-active', b === t)); return; }
+    if (t.matches('[data-qv-sw]')) { $$('[data-qv-sw]').forEach(b => b.classList.toggle('is-active', b === t)); $('[data-qv-color]').textContent = t.dataset.qvSw; return; }
+    if (t.matches('[data-qv-lens]')) { $$('[data-qv-lens]').forEach(b => b.classList.toggle('is-active', b === t)); return; }
+    if (t.matches('[data-qv-q]')) { const q = $('[data-qv-qty]'); q.value = Math.max(1, (+q.value || 1) + +t.dataset.qvQ); return; }
+    if (t.matches('[data-qv-add]')) {
+      const p = NS.byId(t.dataset.qvAdd); const lid = $('[data-qv-lens].is-active').dataset.qvLens;
+      NS.addToCart(p.id, { color: $('[data-qv-color]').textContent, lens: NS.lensOptions[p.type].find(l => l.id === lid), qty: +$('[data-qv-qty]').value || 1 }); return;
+    }
+    if (t.matches('[data-tag]')) { const i = $('[data-search-input]'); i.value = t.dataset.tag; renderSearch(i.value); return; }
+    if (t.matches('[data-panel]')) {
+      const map = { note: ['Notat til bestillingen', '<textarea rows="4" placeholder="F.eks. ønsker om levering eller tilpasning"></textarea>'], gift: ['Gaveinnpakning', '<label class="cart-check"><input type="checkbox" checked> Pakk inn som gave (+49 kr)</label><textarea rows="2" placeholder="Hilsen på gavekortet"></textarea>'], coupon: ['Rabattkode', '<input placeholder="Skriv inn rabattkode" value="NYTTSYN10">'] };
+      const [ti, bo] = map[t.dataset.panel]; $('[data-panel-title]').textContent = ti; $('[data-panel-body]').innerHTML = bo; $('[data-panel-box]').classList.add('on'); return;
+    }
+    if (t.matches('[data-panel-close]')) { $('[data-panel-box]').classList.remove('on'); return; }
+    if (t.matches('[data-panel-save]')) { $('[data-panel-box]').classList.remove('on'); toast('Lagret'); return; }
+    if (t.matches('[data-checkout]')) { toast('Prototype: kassen er ikke koblet til ennå'); return; }
+    if (t.matches('[data-mtab]')) { $$('[data-mtab]').forEach(b => b.classList.toggle('is-active', b === t)); $$('.mmenu__pane').forEach((p, i) => p.classList.toggle('on', i === +t.dataset.mtab)); return; }
+    if (t.matches('.sw') && t.closest('.pcard')) {
+      e.preventDefault(); const sws = $$('.sw', t.parentElement); sws.forEach(s => s.classList.toggle('is-active', s === t));
+      const media = t.closest('.pcard').querySelector('.pcard__media'); media.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 400 });
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+  $('[data-search-input]').addEventListener('input', e => renderSearch(e.target.value));
+  $$('[data-news]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.reset(); closePanel(); toast('Takk! Rabattkoden er sendt til e-posten din'); }));
+
+  // side tab + popup (once per session)
+  const st = $('#sidetab'); $('.x', st).addEventListener('click', () => st.classList.add('gone'));
+  if (!sessionStorage.getItem('ns_popup') && document.body.dataset.popup !== 'off') {
+    setTimeout(() => { if (!openId) { openPanel('popup'); sessionStorage.setItem('ns_popup', 1); } }, 9000);
+  }
+
+  NS.initCarousels(); NS.initCountdowns(); NS.initReveal(); NS.initVideos(); NS.initSpots(); NS.initAcc();
+  document.dispatchEvent(new Event('ns:ready'));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

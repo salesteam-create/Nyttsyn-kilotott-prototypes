@@ -1,0 +1,16 @@
+Product catalogue shots (a = main image, b = alt image). Where -b is a different frame (no same-product alt available), it is a close stylistic match.
+
+p01  optical | tortoiseshell brown (a: dark havana; b: light blonde tortoise) | panto/round | acetate. a & b are different frames.
+p02  optical | black (thin red accent inside temples) | round | thin acetate/TR. a & b = SAME frame, two angles.
+p03  optical | crystal clear/transparent grey (a); black-to-crystal fade (b) | geometric round (a), square (b) | acetate. Different frames.
+p04  optical | black rim top with gold metal bridge/temples (a); black + gold round (b) | round/panto | metal + acetate brow, thin. Different frames.
+p05  optical | rose gold (a); gold with tan acetate temples (b) | hexagonal/geometric (a), rectangular (b) | thin metal/titanium. Different frames.
+p06  optical | black | oval (a), large round (b) | thin metal wire. Different frames.
+p07  optical | black-to-purple gradient | square (a), cat-eye (b) | acetate. Different frames, same studio/series.
+p08  optical | black with multicolour patterned temples (a); black with gold hinge detail, close-up (b) | rectangular | acetate. Different frames, same studio/series.
+p09  sun     | black frame, green (G-15 style) lenses (a); black frame, grey-brown gradient lenses (b) | wayfarer/square | acetate. Different frames. Note: a has a small Ray-Ban script on lens/temple.
+p10  sun     | tortoiseshell with solid brown lenses (a); tortoiseshell with dark grey lenses (b) | thick rectangular (a), round/panto (b) | acetate. Different frames.
+p11  sun     | rose-gold metal, lilac/pink tinted lenses, pink temple tips | aviator (double bridge) | metal. a & b = same model, two colourways/angles.
+p12  sun     | rose-gold/copper metal, brown-burgundy gradient lenses (a); black with dark grey lenses (b) | oversized butterfly/square (a), cat-eye (b) | metal (a), acetate (b). Different frames.
+p13  sun     | gold metal, brown gradient lenses (a); cream/ivory rim, light amber mirror lenses (b) | round | metal (a), metal + acetate rim (b). Different frames.
+p14  sun     | gold metal, peach/pink tinted lenses | square, oversized | metal. b shows the same peach pair plus a lilac aviator (two-pair shot).
