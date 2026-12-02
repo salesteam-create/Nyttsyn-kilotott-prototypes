@@ -138,7 +138,7 @@ document.querySelectorAll('.ccard').forEach(c => {
   c.addEventListener('mousemove', e => {
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     inner.style.transition = 'transform .12s linear';
-    inner.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) scale(.97)`;
+    inner.style.transform = `rotateX(${(-y * 16).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg) scale(.95)`;
   });
   c.addEventListener('mouseleave', () => { inner.style.transition = ''; inner.style.transform = ''; });
 });

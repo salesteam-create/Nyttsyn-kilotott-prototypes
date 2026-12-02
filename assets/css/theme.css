@@ -1089,3 +1089,4 @@ body{overflow-x:clip}
 .bcard .sw{width:1.8rem;height:1.8rem}
 .bcard .bundle__add{height:3rem;padding:0 1.3rem;font-size:1.25rem;width:auto;margin:0;flex:none}
 .bcard__row+.bcard__row{margin-top:.4rem}
+.ccard{perspective:700px}
