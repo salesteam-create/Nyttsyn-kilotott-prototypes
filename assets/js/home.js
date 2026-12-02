@@ -105,7 +105,14 @@ document.addEventListener('ns:ready', () => {
     // circle: appears at .74 as a dot, opens to full screen by .94
     const c = clamp((p - .64) / .32), R = Math.hypot(innerWidth, H) / 2;
     const rad = p < .64 ? 0 : 24 + (R - 24) * ease(c);
-    layer.style.clipPath = `circle(${rad.toFixed(1)}px at 50% 50%)`;
+    // circle → full-screen rectangle: grows from a round dot, corners straighten as it opens
+    const e2 = ease(c), W2 = innerWidth, H2 = H;
+    const side = 48 + (Math.max(W2, H2) - 48) * e2;
+    const w = Math.min(W2, side), h = Math.min(H2, side);
+    const ix = (W2 - w) / 2, iy = (H2 - h) / 2;
+    const round = (Math.min(w, h) / 2) * Math.pow(1 - e2, 1.4);
+    layer.style.clipPath = p < .64 ? 'inset(50% 50% 50% 50%)' : `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${round.toFixed(1)}px)`;
+    layer.querySelector('.fc__reveal').style.opacity = Math.min(1, Math.max(0, (e2 - .45) / .3)).toFixed(3);
     layer.style.visibility = rad > 0 ? 'visible' : 'hidden';
     const reveal = layer.querySelector('.fc__reveal');
     reveal.style.transform = `scale(${(1.25 - .25 * ease(c)).toFixed(3)})`;
