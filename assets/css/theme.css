@@ -1344,3 +1344,16 @@ body{overflow-x:clip}
 .xchips button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:99px;color:var(--ink-2);transition:background .2s,color .2s}
 .xchips button:hover{color:var(--ink);background:rgba(255,255,255,.6)}
 .xchips button.is-on{color:var(--ink);background:#fff;font-weight:600}
+
+/* Our services: normal carousel (no scroll pinning) */
+.xcards{height:auto!important}
+.xcards__sticky{position:static!important;height:auto!important;padding:8rem 0}
+.xcards__viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:var(--gutter);overscroll-behavior-x:contain;cursor:grab}
+.xcards__viewport::-webkit-scrollbar{display:none}
+.xcards__viewport.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.xcards__track{transform:none!important;width:max-content}
+.xcard{scroll-snap-align:start}
+.xnav{display:flex;align-items:center;gap:.8rem}
+.xnav [data-xcta]{margin-right:.8rem}
+.xnav .circle-btn{width:4.4rem;height:4.4rem}
+@media (max-width:600px){.xnav .circle-btn{display:none}.xcards__sticky{padding:5rem 0}}

@@ -181,7 +181,7 @@ document.querySelectorAll('.ccard').forEach(c => {
   const sec = document.getElementById('xcards'); if (!sec) return;
   const sticky = sec.querySelector('.xcards__sticky'), track = sec.querySelector('.xcards__track'), vp = sec.querySelector('.xcards__viewport');
   const run = () => {
-    if (innerWidth <= 990) { track.style.transform = ''; return; }
+    { track.style.transform = ''; return; } // pinned scroll disabled: services use a normal carousel
     const top = parseFloat(getComputedStyle(sticky).top) || 0;
     const r = sec.getBoundingClientRect(), total = sec.offsetHeight - sticky.offsetHeight;
     const p = Math.min(1, Math.max(0, (top - r.top) / total));
@@ -225,6 +225,20 @@ document.querySelectorAll('.ccard').forEach(c => {
 (() => {
   const sec = document.getElementById('xcards'); if (!sec) return;
   const track = sec.querySelector('.xcards__track'), cta = sec.querySelector('[data-xcta]'), chips = sec.querySelector('[data-xchips]');
+  const vp = sec.querySelector('.xcards__viewport');
+  const head = sec.querySelector('.sec-head--row');
+  head.insertAdjacentHTML('beforeend', `<div class="xnav"><button class="circle-btn circle-btn--dark" data-xs="-1" aria-label="Previous"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="circle-btn circle-btn--dark" data-xs="1" aria-label="Next"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>`);
+  const xnav = head.querySelector('.xnav'); if (cta) xnav.prepend(cta);
+  const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 24) : 400; };
+  const upd = () => { const max = vp.scrollWidth - vp.clientWidth - 2; xnav.querySelector('[data-xs="-1"]').disabled = vp.scrollLeft <= 2; xnav.querySelector('[data-xs="1"]').disabled = vp.scrollLeft >= max; };
+  xnav.querySelectorAll('[data-xs]').forEach(b => b.addEventListener('click', () => vp.scrollBy({ left: step() * +b.dataset.xs, behavior: 'smooth' })));
+  vp.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  // drag with the mouse
+  let down = false, sx = 0, sl = 0, moved = false;
+  vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = true; moved = false; sx = e.clientX; sl = vp.scrollLeft; vp.classList.add('is-drag'); });
+  addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 4) moved = true; vp.scrollLeft = sl - d; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; vp.classList.remove('is-drag'); });
+  vp.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
   const A = '<svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   const BK = NS.booking, C = NS.clinic, M = NS.media;
   const svc = (g, lab, h, d, img) => ({ g, lab, h, d, img, btn: 'Book', href: BK, ext: true });
@@ -269,7 +283,7 @@ document.querySelectorAll('.ccard').forEach(c => {
     }
     dispatchEvent(new Event('scroll'));
   };
-  const swap = fn => { track.classList.add('is-swapping'); setTimeout(() => { fn(); render(); track.scrollLeft = 0; track.classList.remove('is-swapping'); }, 220); };
+  const swap = fn => { track.classList.add('is-swapping'); setTimeout(() => { fn(); render(); vp.scrollTo({ left: 0, behavior: 'instant' }); track.classList.remove('is-swapping'); upd(); }, 220); };
   sec.querySelectorAll('[data-xtab]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.xtab === tab) return;
     sec.querySelectorAll('[data-xtab]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-selected', x === b); });
@@ -280,5 +294,5 @@ document.querySelectorAll('.ccard').forEach(c => {
     chips.querySelectorAll('[data-xg]').forEach(x => x.classList.toggle('is-on', x === b));
     swap(() => { group = b.dataset.xg; });
   }));
-  render();
+  render(); vp.scrollLeft = 0; upd();
 })();
