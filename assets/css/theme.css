@@ -1168,3 +1168,12 @@ body{overflow-x:clip}
 /* exams & treatment: full screen height, content centred */
 .xcards{min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:0;padding:6rem 0}
 .xcard.fcard{min-height:min(52vh,48rem)}
+
+/* exams & treatment v3: pinned full screen, first card starts in view, last ends at right margin */
+.xcards{height:260vh;min-height:0;display:block;padding:0;margin:0;background:none;overflow:visible}
+.xcards__sticky{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h));overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:url(../media/bg-glass.jpg) center/cover no-repeat}
+.xcards .sec-head{margin-bottom:3.2rem}
+.xcard.fcard{flex:0 0 min(56vw,86rem);min-height:min(56vh,52rem)}
+.xcards__track{padding:0 var(--gutter)}
+@media (max-width:990px){.xcards{height:auto}.xcards__sticky{position:static;height:auto;padding:5rem 0}.xcards__track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.xcard{scroll-snap-align:start}}
+.xcards__sticky>.container{width:100%;align-self:stretch}.xcards .sec-head--row{width:100%;justify-content:space-between}

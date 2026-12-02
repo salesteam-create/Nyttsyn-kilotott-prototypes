@@ -169,13 +169,15 @@ document.querySelectorAll('.ccard').forEach(c => {
   addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
 })();
 
-/* exams & treatment: cards drift left as the section scrolls through the viewport */
+/* exams & treatment: pinned; vertical scroll moves the cards from first-in-view to last-at-right-edge */
 (() => {
   const sec = document.getElementById('xcards'); if (!sec) return;
-  const track = sec.querySelector('.xcards__track'), vp = sec.querySelector('.xcards__viewport');
+  const sticky = sec.querySelector('.xcards__sticky'), track = sec.querySelector('.xcards__track'), vp = sec.querySelector('.xcards__viewport');
   const run = () => {
-    const r = sec.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    if (innerWidth <= 990) { track.style.transform = ''; return; }
+    const top = parseFloat(getComputedStyle(sticky).top) || 0;
+    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - sticky.offsetHeight;
+    const p = Math.min(1, Math.max(0, (top - r.top) / total));
     const max = Math.max(0, track.scrollWidth - vp.clientWidth);
     track.style.transform = `translate3d(${(-max * p).toFixed(1)}px,0,0)`;
   };
