@@ -1138,3 +1138,12 @@ body{overflow-x:clip}
 .hs--fit [data-spot="smile"]{left:44%;top:80%}
 @media (max-width:990px){.hs--fit{height:auto;min-height:0}.hs--fit .hs__stage{aspect-ratio:4/3;margin-top:0}}
 .hs--fit .spot__card{background:rgba(10,12,11,.6)}
+
+/* ===== Product imagery: full-frame studio shots, one look across the site ===== */
+:root{--card-bg:#f3f3f1}
+.pcard__media,.mega__card .media,.bslot__img,.citem__img,.upsell__item img,.reel__prod img,.look .spot__card img,.sticky-atc img,.cart-cols .media,.cmp__img,.gallery__thumb,.gallery__main,.qv__media,.qv__thumbs button{background:var(--card-bg)}
+.pcard__media img,.mega__card .media img,.bslot__img img,.citem__img img,.upsell__item img,.reel__prod img,.look .spot__card img,.sticky-atc img,.gallery__main img,.gallery__thumb img,.qv__media img,.qv__thumbs img,.cmp__img img{mix-blend-mode:multiply}
+/* cards show the full frame only: no swap to a cropped close-up on hover */
+.pcard__media img.alt{display:none}
+.pcard:hover .pcard__media img.main{opacity:1;transform:scale(1.05)}
+.pcard__media img.main{transition:transform 1s var(--ease-out)}
