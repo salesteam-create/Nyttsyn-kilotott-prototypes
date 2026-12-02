@@ -1041,3 +1041,27 @@ h1,h2,h3,h4,h5,.h-xxl,.h-xl,.h-lg,.h-md{letter-spacing:-.05em;line-height:1.02}
 .hero__arrow{height:2.6rem;width:4.4rem}
 .hero__arrow .icon{width:1.5rem;height:1.5rem}
 .hero__arrows{padding:.3rem}
+
+/* ===== Featured collection v2 (Quantum behaviour) ===== */
+.fc{height:420vh}
+.fc__img{top:0;opacity:0;transform:translateY(110vh);will-change:transform,opacity;transition:none}
+.fc__title{opacity:0}
+.fc__circle,.fc__reveal.on{display:block}
+.fc__layer{position:absolute;inset:0;z-index:5;visibility:hidden;clip-path:circle(0px at 50% 50%);will-change:clip-path;background:#0b2016}
+.fc__layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc__layer::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.fc__layer .fc__reveal{opacity:1;pointer-events:auto;z-index:2}
+@media (max-width:990px){.fc__img{width:34vw!important}}
+
+/* sticky needs a non-scrolling ancestor: clip instead of hidden */
+body{overflow-x:clip}
+
+/* ===== Full-width layout like Quantum: 48px side margins on desktop ===== */
+@media (min-width:991px){
+  :root{--gutter:4.8rem;--page:none}
+  .container{max-width:none;padding:0 4.8rem}
+  .hero__content,.hero__nav{max-width:none;padding-left:4.8rem;padding-right:4.8rem}
+  .mega__inner{max-width:none}
+  .search__bar,.search__body{max-width:none}
+  .cats__car{padding-left:4.8rem}
+}

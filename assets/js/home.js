@@ -80,26 +80,32 @@ document.addEventListener('ns:ready', () => {
   hero.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) go(cur + (d < 0 ? 1 : -1)); });
   go(0);
 
-  /* ---------- featured collection: scroll-driven collage + circle reveal ---------- */
-  const fc = $('#fc'), imgs = $$('.fc__img', fc), circle = $('.fc__circle', fc), title = $('.fc__title', fc), reveal = $('.fc__reveal', fc);
-  const drift = [[-1, -1], [1, -1.2], [-1.2, 1], [1, 1.1], [1.3, -.3], [-1.3, .6]];
+  /* ---------- featured collection (Quantum): pinned gradient, images rise through, title, circle opens ---------- */
+  const fc = $('#fc'), fimgs = $$('.fc__img', fc), title = $('.fc__title', fc), layer = $('.fc__layer', fc), fvid = $('video', layer);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
+  const TRAVEL = .32;               // share of the scroll each image spends crossing the screen
   const onFc = () => {
     const r = fc.getBoundingClientRect(), total = fc.offsetHeight - innerHeight;
     const p = clamp(-r.top / total);
-    // stage 1 (0–.45): images float outward and fade; stage 2 (.35–.8): circle grows to full; stage 3 (.75–1): copy appears
-    const s1 = ease(clamp(p / .5));
-    imgs.forEach((im, i) => { const [dx, dy] = drift[i]; im.style.transform = `translate(${dx * s1 * 22}vw,${dy * s1 * 26}vh) scale(${1 - s1 * .15})`; im.style.opacity = 1 - clamp((p - .25) / .2); });
-    const s2 = ease(clamp((p - .3) / .45));
-    const vmax = Math.max(innerWidth, innerHeight) * 1.5;
-    const base = Math.min(innerWidth, innerHeight) * .24;
-    const size = base + (vmax - base) * s2;
-    circle.style.width = circle.style.height = size + 'px';
-    circle.style.transform = `translate(-50%,-50%) scale(${clamp(p / .22)})`;
-    title.style.opacity = 1 - clamp((p - .3) / .15);
-    const s3 = clamp((p - .72) / .15);
-    reveal.style.opacity = s3; reveal.style.transform = `translateY(${(1 - s3) * 30}px)`; reveal.classList.toggle('on', s3 > .5);
+    const H = innerHeight;
+    fimgs.forEach(im => {
+      const t = (p - +im.dataset.start) / TRAVEL;          // 0 → enters at bottom, 1 → leaves at top
+      if (t <= 0 || t >= 1) { im.style.opacity = 0; im.style.transform = `translateY(${H}px)`; return; }
+      const y = H * 1.05 - t * (H * 1.05 + im.offsetHeight * 1.2);
+      im.style.transform = `translateY(${y.toFixed(1)}px) scale(${(.9 + t * .15).toFixed(3)})`;
+      im.style.opacity = Math.min(1, t / .15, (1 - t) / .25).toFixed(3);
+    });
+    // title fades in early, out as the circle starts
+    title.style.opacity = Math.min(clamp((p - .03) / .08), 1 - clamp((p - .74) / .06)).toFixed(3);
+    // circle: appears at .74 as a dot, opens to full screen by .94
+    const c = clamp((p - .74) / .2), R = Math.hypot(innerWidth, H) / 2;
+    const rad = p < .74 ? 0 : 24 + (R - 24) * ease(c);
+    layer.style.clipPath = `circle(${rad.toFixed(1)}px at 50% 50%)`;
+    layer.style.visibility = rad > 0 ? 'visible' : 'hidden';
+    const reveal = layer.querySelector('.fc__reveal');
+    reveal.style.transform = `scale(${(1.25 - .25 * ease(c)).toFixed(3)})`;
+    if (rad > 0 && fvid && fvid.paused) { if (!fvid.src && fvid.dataset.src) fvid.src = fvid.dataset.src; fvid.play().catch(() => {}); }
   };
   addEventListener('scroll', onFc, { passive: true }); addEventListener('resize', onFc); onFc();
 
