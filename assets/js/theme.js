@@ -168,7 +168,7 @@ function footerHTML() {
           <li style="display:flex;gap:.8rem">${ic('mail','icon-sm')}<a href="mailto:info@nyttsyn.no">info@nyttsyn.no</a></li></ul>
           <ul class="hours" style="margin-top:1.8rem">${days.map(([d,h],i)=>`<li class="${i===t?'today':''}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul></div>
       </div>
-      <div class="footer__bottom"><span>© 2026 NyttSyn</span><span style="opacity:.6">Prototype by Kilowott</span>
+      <div class="footer__bottom"><span>© 2026 NyttSyn</span><span style="opacity:.6">Prototype by KILOWOTT</span>
         <div class="pay"><span>VISA</span><span>MC</span><span>Vipps</span><span>Klarna</span><span>Apple Pay</span></div></div>
     </div>
     <div class="footer__giant" aria-hidden="true">NyttSyn</div>
