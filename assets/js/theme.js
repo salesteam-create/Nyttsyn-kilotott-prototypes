@@ -80,37 +80,37 @@ const FREE_SHIP = 1500;
 
 /* ---------------- shared markup ---------------- */
 const shopLinks = [
-  ['Alle briller','collection.html'],['Optiske briller','collection.html?type=optical'],['Solbriller','collection.html?type=sun'],
-  ['Solbriller med styrke','collection.html?type=sun&rx=1'],['Nyheter','collection.html?sort=new'],['Salg','collection.html?sale=1']
+  ['All eyewear','collection.html'],['Optical','collection.html?type=optical'],['Sunglasses','collection.html?type=sun'],
+  ['Prescription sunglasses','collection.html?type=sun&rx=1'],['New in','collection.html?sort=new'],['Sale','collection.html?sale=1']
 ];
-const shapeLinks = ['Rund','Kvadratisk','Oval','Geometrisk','Pilot','Oversized'];
+const shapeLinks = ['Round','Square','Oval','Geometric','Aviator','Oversized'];
 const clinicLinks = [
-  ['Synsundersøkelse','index.html#klinikk'],['Nevrooptometri','index.html#klinikk'],['Synsrelaterte lærevansker','index.html#klinikk'],
-  ['Barn og myopikontroll','index.html#klinikk'],['Synsterapi','index.html#klinikk'],['Skjeling og amblyopi','index.html#klinikk']
+  ['Eye exam','index.html#clinic'],['Neuro-optometry','index.html#clinic'],['Vision & learning','index.html#clinic'],
+  ['Children & myopia','index.html#clinic'],['Vision therapy','index.html#clinic'],['Strabismus & amblyopia','index.html#clinic']
 ];
-const eyeLinks = [['Kontaktlinser','index.html#klinikk'],['Sklerale linser','index.html#klinikk'],['Nattlinser (Ortho-K)','index.html#klinikk'],['Tørre øyne','index.html#klinikk'],['AMD','index.html#klinikk']];
+const eyeLinks = [['Contact lenses','index.html#clinic'],['Scleral lenses','index.html#clinic'],['Ortho-K','index.html#clinic'],['Dry eyes','index.html#clinic'],['AMD','index.html#clinic']];
 
 function megaShop() {
   const picks = ['lysefjord','preikestolen','kjerag','ulsnes'].map(NS.byId);
   return `<div class="mega"><div class="mega__inner">
-    <div class="mega__col"><h4>Butikk</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
-      <h4 style="margin-top:2.6rem">Form</h4><ul>${shapeLinks.map(s=>`<li><a href="collection.html?shape=${encodeURIComponent(s)}">${s}</a></li>`).join('')}</ul></div>
-    <div><div class="mega__col"><h4>Mest populære</h4></div><div class="mega__products">${picks.map(p=>`
+    <div class="mega__col"><h4>Shop</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+      <h4 style="margin-top:2.6rem">Shape</h4><ul>${shapeLinks.map(s=>`<li><a href="collection.html?shape=${encodeURIComponent(s)}">${s}</a></li>`).join('')}</ul></div>
+    <div><div class="mega__col"><h4>Most popular</h4></div><div class="mega__products">${picks.map(p=>`
       <a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('')}</div></div>
-    <a class="mega__promo" href="collection.html?type=sun&rx=1"><img src="${NS.media}promo-sun.jpg" alt="" loading="lazy"><div><span class="eyebrow">Sommer 2027</span><h3>Solbriller med din styrke</h3><span class="btn btn--light btn--sm">Se utvalget ${ic('arrow','icon-arrow')}</span></div></a>
+    <a class="mega__promo" href="collection.html?type=sun&rx=1"><img src="${NS.media}promo-sun.jpg" alt="" loading="lazy"><div><span class="eyebrow">New</span><h3>Prescription sunglasses</h3><span class="btn btn--light btn--sm">Shop now ${ic('arrow','icon-arrow')}</span></div></a>
   </div></div>`;
 }
 function megaClinic() {
   const cards = [
-    ['Synsundersøkelse','Grundig, med god tid',NS.clinic+'exam-phoropter.jpg'],
-    ['Nevrooptometri','Hodepine, lesing, balanse',NS.clinic+'exam-slitlamp.jpg'],
-    ['Kontaktlinser','Myke, sklerale og nattlinser',NS.clinic+'scleral-lens.jpg'],
-    ['Barn','Syn, læring og myopi',NS.clinic+'myopia-glasses.jpg']];
+    ['Eye exam','Thorough, never rushed',NS.clinic+'exam-phoropter.jpg'],
+    ['Neuro-optometry','Headaches, reading, balance',NS.clinic+'exam-slitlamp.jpg'],
+    ['Contact lenses','Soft, scleral, Ortho-K',NS.clinic+'scleral-lens.jpg'],
+    ['Children','Vision and myopia',NS.clinic+'myopia-glasses.jpg']];
   return `<div class="mega"><div class="mega__inner" style="grid-template-columns:22rem 22rem 1fr">
-    <div class="mega__col"><h4>Undersøkelser</h4><ul>${clinicLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-    <div class="mega__col"><h4>Øyehelse og linser</h4><ul>${eyeLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
-      <a class="btn btn--green btn--sm" style="margin-top:2.4rem" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill time</a></div>
-    <div class="mega__cats">${cards.map(([t,s,i])=>`<a class="mega__cat" href="index.html#klinikk"><img src="${i}" alt="" loading="lazy"><div><b>${t}</b><span>${s} ${ic('arrow','icon-sm')}</span></div></a>`).join('')}</div>
+    <div class="mega__col"><h4>Exams</h4><ul>${clinicLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+    <div class="mega__col"><h4>Eye health & lenses</h4><ul>${eyeLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+      <a class="btn btn--green btn--sm" style="margin-top:2.4rem" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book now</a></div>
+    <div class="mega__cats">${cards.map(([t,s,i])=>`<a class="mega__cat" href="index.html#clinic"><img src="${i}" alt="" loading="lazy"><div><b>${t}</b><span>${s} ${ic('arrow','icon-sm')}</span></div></a>`).join('')}</div>
   </div></div>`;
 }
 
@@ -119,56 +119,56 @@ function headerHTML() {
   <div class="announce"><div class="container">
     <div class="announce__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a></div>
     <div class="announce__msg"><div class="announce__track">
-      <div class="announce__item is-active">${ic('eyecheck','icon-sm')} Ledige timer til synstest denne uken <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Bestill</a></div>
-      <div class="announce__item">${ic('truck','icon-sm')} Fri frakt over 1 500 kr og gratis tilpasning i butikken</div>
-      <div class="announce__item">${ic('sun','icon-sm')} Nyhet: solbriller med din styrke <a class="announce__pill" href="collection.html?type=sun">Se nå</a></div>
+      <div class="announce__item is-active">${ic('eyecheck','icon-sm')} Eye exams available this week <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div>
+      <div class="announce__item">${ic('truck','icon-sm')} Free shipping over 1,500 kr</div>
+      <div class="announce__item">${ic('sun','icon-sm')} New: prescription sunglasses <a class="announce__pill" href="collection.html?type=sun">Shop</a></div>
     </div></div>
-    <div class="announce__links"><a href="index.html#klinikk">Om klinikken</a><a href="index.html#faq">Hjelp og FAQ</a></div>
+    <div class="announce__links"><a href="index.html#clinic">The clinic</a><a href="index.html#faq">Help</a></div>
   </div></div>
   <header class="header" id="header"><div class="container header__inner">
-    <nav class="nav" aria-label="Hovedmeny">
-      <div class="nav__item"><a class="nav__link" href="collection.html">Briller ${ic('chev')}</a>${megaShop()}</div>
-      <div class="nav__item"><a class="nav__link" href="collection.html?type=sun">Solbriller</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#klinikk">Klinikk ${ic('chev')}</a>${megaClinic()}</div>
-      <div class="nav__item"><a class="nav__link" href="index.html#klinikk">Kontaktlinser</a></div>
-      <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Salg <span class="nav__tag">-20%</span></a></div>
+    <nav class="nav" aria-label="Main menu">
+      <div class="nav__item"><a class="nav__link" href="collection.html">Eyewear ${ic('chev')}</a>${megaShop()}</div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?type=sun">Sunglasses</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#clinic">Clinic ${ic('chev')}</a>${megaClinic()}</div>
+      <div class="nav__item"><a class="nav__link" href="index.html#clinic">Contact lenses</a></div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Sale <span class="nav__tag">-20%</span></a></div>
     </nav>
-    <button class="hicon burger" data-open="mmenu" aria-label="Meny">${ic('menu')}</button>
-    <a class="logo" href="index.html" aria-label="NyttSyn – forsiden"><img src="assets/brand/lockup-dark.png" alt="NyttSyn"></a>
+    <button class="hicon burger" data-open="mmenu" aria-label="Menu">${ic('menu')}</button>
+    <a class="logo" href="index.html" aria-label="NyttSyn home"><img src="assets/brand/lockup-dark.png" alt="NyttSyn"></a>
     <div class="header__actions">
-      <button class="hicon" data-open="search" aria-label="Søk">${ic('search')}</button>
-      <a class="hicon hicon--hide-m" href="#" aria-label="Konto">${ic('user')}</a>
-      <button class="hicon hicon--hide-m" data-wish-open aria-label="Ønskeliste">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>
-      <button class="hicon" data-open="cart" aria-label="Handlekurv">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
-      <a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill synstest</a>
+      <button class="hicon" data-open="search" aria-label="Search">${ic('search')}</button>
+      <a class="hicon hicon--hide-m" href="#" aria-label="Account">${ic('user')}</a>
+      <button class="hicon hicon--hide-m" data-wish-open aria-label="Wishlist">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>
+      <button class="hicon" data-open="cart" aria-label="Cart">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
+      <a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a>
     </div>
   </div></header>`;
 }
 
 function footerHTML() {
-  const days = [['Mandag','09–15'],['Tirsdag','09–17'],['Onsdag','09–19'],['Torsdag','09–17'],['Fredag','09–17'],['Lørdag','10–14'],['Søndag','Stengt']];
+  const days = [['Mon','09–15'],['Tue','09–17'],['Wed','09–19'],['Thu','09–17'],['Fri','09–17'],['Sat','10–14'],['Sun','Closed']];
   const t = (new Date().getDay() + 6) % 7;
   return `
   <footer class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__news footer__brand">
-          <img src="assets/brand/logo-light.png" alt="NyttSyn – se bedre, lev bedre">
-          <h4>Meld deg på nyhetsbrevet</h4>
-          <p>Få nyheter om kolleksjoner, øyehelse og tilbud. 10 % på første kjøp.</p>
-          <form class="newsletter" data-news><input type="email" required placeholder="Din e-postadresse" aria-label="E-post"><button class="btn btn--light btn--sm">Meld på</button></form>
+          <img src="assets/brand/logo-light.png" alt="NyttSyn">
+          <h4>Newsletter</h4>
+          <p>10% off your first order.</p>
+          <form class="newsletter" data-news><input type="email" required placeholder="Email address" aria-label="Email"><button class="btn btn--light btn--sm">Subscribe</button></form>
           <div class="footer__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div>
         </div>
-        <div><h4>Butikk</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-        <div><h4>Klinikk</h4><ul>${clinicLinks.slice(0,5).map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Bestill time</a></li></ul></div>
-        <div><h4>Kundeservice</h4><ul><li><a href="#">Frakt og levering</a></li><li><a href="#">Retur og bytte</a></li><li><a href="#">Kjøps- og leveringsvilkår</a></li><li><a href="#">Personvern</a></li><li><a href="#">Priser</a></li></ul></div>
-        <div><h4>Besøk oss</h4><ul>
-          <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3. etasje<br>4014 Stavanger</span></li>
+        <div><h4>Shop</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+        <div><h4>Clinic</h4><ul>${clinicLinks.slice(0,4).map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book now</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+        <div><h4>Visit</h4><ul>
+          <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3rd floor<br>4014 Stavanger</span></li>
           <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
           <li style="display:flex;gap:.8rem">${ic('mail','icon-sm')}<a href="mailto:info@nyttsyn.no">info@nyttsyn.no</a></li></ul>
           <ul class="hours" style="margin-top:1.8rem">${days.map(([d,h],i)=>`<li class="${i===t?'today':''}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul></div>
       </div>
-      <div class="footer__bottom"><span>© 2026 NyttSyn · Optometri i Stavanger</span><span style="opacity:.6">Prototype av Kilowott</span>
+      <div class="footer__bottom"><span>© 2026 NyttSyn</span><span style="opacity:.6">Prototype by Kilowott</span>
         <div class="pay"><span>VISA</span><span>MC</span><span>Vipps</span><span>Klarna</span><span>Apple Pay</span></div></div>
     </div>
     <div class="footer__giant" aria-hidden="true">NyttSyn</div>
@@ -176,83 +176,83 @@ function footerHTML() {
 }
 
 function chromeHTML() {
-  const cols = [['Optiske briller','collection.html?type=optical',NS.media+'cat-optical.jpg'],['Solbriller','collection.html?type=sun',NS.media+'cat-sun.jpg'],['Nyheter','collection.html?sort=new',NS.media+'cat-women.jpg']];
+  const cols = [['Optical','collection.html?type=optical',NS.media+'cat-optical.jpg'],['Sunglasses','collection.html?type=sun',NS.media+'cat-sun.jpg'],['New in','collection.html?sort=new',NS.media+'cat-women.jpg']];
   return `
   <div class="overlay" data-close></div>
-  <aside class="drawer" id="cart" aria-label="Handlekurv">
-    <div class="drawer__head"><h3>Handlekurv <span data-cart-count2 style="color:var(--ink-2);font-size:1.6rem"></span></h3><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+  <aside class="drawer" id="cart" aria-label="Cart">
+    <div class="drawer__head"><h3>Cart <span data-cart-count2 style="color:var(--ink-2);font-size:1.6rem"></span></h3><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="drawer__body">
-      <div class="coupon">Bruk koden <b>NYTTSYN10</b> for 10 % på første bestilling</div>
+      <div class="coupon">Code <b>NYTTSYN10</b>: 10% off your first order</div>
       <div class="ship" data-ship></div>
       <div data-cart-items></div>
-      <div class="cart-empty" data-cart-empty>${ic('bag')}<h4>Handlekurven er tom</h4><a class="btn" href="collection.html">Fortsett å handle</a>
+      <div class="cart-empty" data-cart-empty>${ic('bag')}<h4>Your cart is empty</h4><a class="btn" href="collection.html">Continue shopping</a>
         <div class="cart-cols">${cols.map(([t,h,i])=>`<a href="${h}"><div class="media"><img src="${i}" alt="" loading="lazy"></div><span>${t}</span></a>`).join('')}</div></div>
       <div class="upsell" data-upsell></div>
     </div>
     <div class="drawer__foot" data-cart-foot>
-      <div class="cart-tools"><button class="cart-tool" data-panel="note">${ic('note')} Notat</button><button class="cart-tool" data-panel="gift">${ic('gift')} Gave</button><button class="cart-tool" data-panel="coupon">${ic('tag')} Rabatt</button></div>
-      <label class="cart-check"><input type="checkbox" data-case checked> Legg ved brilleetui og pussesett (gratis)</label>
-      <div class="cart-sub"><span>Delsum</span><b data-cart-total>0 kr</b></div>
-      <p class="cart-note-txt">Inkl. mva. Frakt beregnes i kassen. Gratis tilpasning i butikken.</p>
-      <div class="cart-btns"><a class="btn btn--outline" href="#">Se handlekurv</a><button class="btn" data-checkout>Til kassen ${ic('lock','icon-sm')}</button></div>
+      <div class="cart-tools"><button class="cart-tool" data-panel="note">${ic('note')} Note</button><button class="cart-tool" data-panel="gift">${ic('gift')} Gift</button><button class="cart-tool" data-panel="coupon">${ic('tag')} Discount</button></div>
+      <label class="cart-check"><input type="checkbox" data-case checked> Add free case and cloth</label>
+      <div class="cart-sub"><span>Subtotal</span><b data-cart-total>0 kr</b></div>
+      <p class="cart-note-txt">Incl. VAT. Shipping at checkout.</p>
+      <div class="cart-btns"><a class="btn btn--outline" href="#">View cart</a><button class="btn" data-checkout>Checkout ${ic('lock','icon-sm')}</button></div>
       <div class="cart-panel" data-panel-box>
-        <h5 data-panel-title>Notat</h5><div data-panel-body></div>
-        <div class="row"><button class="btn btn--outline btn--sm" data-panel-close>Avbryt</button><button class="btn btn--sm" data-panel-save>Lagre</button></div>
+        <h5 data-panel-title>Note</h5><div data-panel-body></div>
+        <div class="row"><button class="btn btn--outline btn--sm" data-panel-close>Cancel</button><button class="btn btn--sm" data-panel-save>Save</button></div>
       </div>
     </div>
   </aside>
-  <aside class="drawer drawer--left mmenu" id="mmenu" aria-label="Meny">
-    <div class="drawer__head"><img src="assets/brand/lockup-dark.png" alt="NyttSyn" style="height:3.2rem"><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+  <aside class="drawer drawer--left mmenu" id="mmenu" aria-label="Menu">
+    <div class="drawer__head"><img src="assets/brand/lockup-dark.png" alt="NyttSyn" style="height:3.2rem"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="drawer__body">
-      <div class="mmenu__tabs"><button class="is-active" data-mtab="0">Butikk</button><button data-mtab="1">Klinikk</button></div>
+      <div class="mmenu__tabs"><button class="is-active" data-mtab="0">Shop</button><button data-mtab="1">Clinic</button></div>
       <div class="mmenu__pane on">${shopLinks.map(([t,h])=>`<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
       <div class="mmenu__pane">${clinicLinks.concat(eyeLinks).map(([t,h])=>`<a href="${h}" data-close-nav>${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
     </div>
-    <div class="mmenu__foot"><a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill synsundersøkelse</a><a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
+    <div class="mmenu__foot"><a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a><a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
   </aside>
-  <div class="search" id="search" role="dialog" aria-label="Søk">
-    <div class="search__bar">${ic('search')}<input type="search" placeholder="Søk etter briller, solbriller eller undersøkelser …" data-search-input aria-label="Søk"><button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button></div>
+  <div class="search" id="search" role="dialog" aria-label="Search">
+    <div class="search__bar">${ic('search')}<input type="search" placeholder="Search eyewear or services" data-search-input aria-label="Search"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="search__body">
-      <h4>Populære søk</h4>
-      <div class="search__tags">${['Solbriller','Rund','Titan','Progressive','Synsundersøkelse','Kontaktlinser','Gull'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
-      <h4 data-search-h>Mest populære</h4>
+      <h4>Popular</h4>
+      <div class="search__tags">${['Sunglasses','Round','Titanium','Gold','Eye exam'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
+      <h4 data-search-h>Most popular</h4>
       <div class="search__res" data-search-res></div>
     </div>
   </div>
-  <div class="modal" id="qv" role="dialog" aria-label="Hurtigvisning"><button class="x-btn modal__x" data-close aria-label="Lukk">${ic('x')}</button><div data-qv-body></div></div>
-  <div class="popup" id="popup" role="dialog" aria-label="Velkomsttilbud">
-    <button class="x-btn" data-close aria-label="Lukk">${ic('x')}</button>
+  <div class="modal" id="qv" role="dialog" aria-label="Quick view"><button class="x-btn modal__x" data-close aria-label="Close">${ic('x')}</button><div data-qv-body></div></div>
+  <div class="popup" id="popup" role="dialog" aria-label="Welcome offer">
+    <button class="x-btn" data-close aria-label="Close">${ic('x')}</button>
     <div class="popup__media"><img src="${NS.media}hero-optical.jpg" alt=""></div>
-    <div class="popup__body"><span class="eyebrow" style="opacity:.75">Velkommen til NyttSyn</span>
-      <h3>10 % på dine første briller</h3>
-      <ul><li>${ic('check')} Gjelder alle innfatninger og solbriller</li><li>${ic('check')} Gratis tilpasning hos optiker</li><li>${ic('check')} Nyheter om øyehelse og kolleksjoner</li></ul>
-      <form class="newsletter" data-news><input type="email" required placeholder="Din e-postadresse" aria-label="E-post"><button class="btn btn--light btn--sm">Få koden</button></form>
-      <button class="popup__skip" data-close>Nei takk</button></div>
+    <div class="popup__body"><span class="eyebrow" style="opacity:.75">Welcome</span>
+      <h3>10% off your first pair</h3>
+      <ul><li>${ic('check')} All frames and sunglasses</li><li>${ic('check')} Free fitting by an optician</li></ul>
+      <form class="newsletter" data-news><input type="email" required placeholder="Din e-postadresse" aria-label="E-post"><button class="btn btn--light btn--sm">Get code</button></form>
+      <button class="popup__skip" data-close>No thanks</button></div>
   </div>
-  <div class="sidetab" id="sidetab"><button class="x" aria-label="Skjul">${ic('x')}</button><button class="t" data-open="popup">10 % rabatt</button></div>
-  <a class="btn btn--green book-fab" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Bestill time</a>
-  <button class="totop" aria-label="Til toppen"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>${ic('up')}</button>
+  <div class="sidetab" id="sidetab"><button class="x" aria-label="Hide">${ic('x')}</button><button class="t" data-open="popup">10% off</button></div>
+  <a class="btn btn--green book-fab" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book</a>
+  <button class="totop" aria-label="Back to top"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>${ic('up')}</button>
   <div class="toast" id="toast">${ic('check')}<span></span></div>`;
 }
 
 /* ---------------- product card ---------------- */
 NS.card = (p, opts = {}) => {
   const sale = p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : `<span>${kr(p.price)}</span>`;
-  const badge = p.badge === 'sale' ? `<span class="badge badge--sale">-${Math.round((1 - p.price / p.compare) * 100)}%</span>` : p.badge === 'new' ? `<span class="badge">Nyhet</span>` : '';
+  const badge = p.badge === 'sale' ? `<span class="badge badge--sale">-${Math.round((1 - p.price / p.compare) * 100)}%</span>` : p.badge === 'new' ? `<span class="badge">New</span>` : '';
   const sw = p.colors.slice(0, 4).map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" title="${c}" aria-label="${c}"></button>`).join('') + (p.colors.length > 4 ? `<span class="sw-more">+${p.colors.length - 4}</span>` : '');
   const inWish = NS.wish.includes(p.id);
   return `<div class="pcard" data-pid="${p.id}">
     <a class="pcard__media" href="product.html?id=${p.id}">
       <img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy">
-      ${badge}${p.type==='sun' ? `<span class="badge badge--rx">${ic('sun')} Kan fås med styrke</span>` : `<span class="badge badge--rx">${ic('glasses')} Med eller uten styrke</span>`}
+      ${badge}<span class="badge badge--rx">${ic(p.type==='sun'?'sun':'glasses')} Rx available</span>
       ${opts.feat !== false ? `<div class="pcard__feat"><div>${p.feat.concat(p.feat).map(f=>`<span>${f}</span>`).join('')}</div></div>` : ''}
     </a>
     <div class="pcard__actions">
-      <button class="pcard__act ${inWish?'is-on':''}" data-wish="${p.id}" aria-label="Ønskeliste">${ic('heart')}</button>
-      <button class="pcard__act" data-qv="${p.id}" aria-label="Hurtigvisning">${ic('eye')}</button>
-      <button class="pcard__act" data-add="${p.id}" aria-label="Legg i handlekurv">${ic('bag')}</button>
+      <button class="pcard__act ${inWish?'is-on':''}" data-wish="${p.id}" aria-label="Wishlist">${ic('heart')}</button>
+      <button class="pcard__act" data-qv="${p.id}" aria-label="Quick view">${ic('eye')}</button>
+      <button class="pcard__act" data-add="${p.id}" aria-label="Add to cart">${ic('bag')}</button>
     </div>
-    <div class="pcard__qv"><button class="btn" data-qv="${p.id}">Hurtigvisning</button></div>
+    <div class="pcard__qv"><button class="btn" data-qv="${p.id}">Quick view</button></div>
     <div class="pcard__body">
       <span class="pcard__vendor">${esc(p.vendor)}</span>
       <a class="pcard__title" href="product.html?id=${p.id}">${esc(p.name)}</a>
@@ -288,20 +288,20 @@ function renderCart() {
     const p = NS.byId(i.id);
     return `<div class="citem"><a class="citem__img" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt=""></a>
       <div class="citem__info"><b>${esc(p.name)}</b><small>${esc(i.color)} · ${esc(i.lens.name)}${i.lens.price ? ' (+' + kr(i.lens.price) + ')' : ''}</small>${i.rx ? `<small>${esc(i.rx)}</small>` : ''}
-        <div class="citem__row"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Færre">${ic('minus','icon-sm')}</button><input value="${i.qty}" readonly aria-label="Antall"><button data-q="${k}" data-d="1" aria-label="Flere">${ic('plus','icon-sm')}</button></div><b>${kr(lineTotal(i))}</b></div>
-        <button class="citem__rm" data-rm="${k}">Fjern</button></div></div>`;
+        <div class="citem__row"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Decrease">${ic('minus','icon-sm')}</button><input value="${i.qty}" readonly aria-label="Quantity"><button data-q="${k}" data-d="1" aria-label="Increase">${ic('plus','icon-sm')}</button></div><b>${kr(lineTotal(i))}</b></div>
+        <button class="citem__rm" data-rm="${k}">Remove</button></div></div>`;
   }).join('');
   $('[data-cart-empty]').style.display = count ? 'none' : '';
   $('[data-cart-foot]').style.display = count ? '' : 'none';
   $('[data-cart-total]').textContent = kr(total);
   const left = Math.max(0, FREE_SHIP - total), pct = Math.min(100, total / FREE_SHIP * 100);
-  $('[data-ship]').innerHTML = count ? `<p>${left ? `Handle for <b>${kr(left)}</b> til og få <b>fri frakt</b>` : `${ic('check','icon-sm')} Gratulerer! Du har fått <b>fri frakt</b>`}</p><div class="ship__bar"><i style="width:${pct}%"></i><em style="left:${pct}%">${ic('truck')}</em></div>` : '';
+  $('[data-ship]').innerHTML = count ? `<p>${left ? `<b>${kr(left)}</b> away from <b>free shipping</b>` : `${ic('check','icon-sm')} You get <b>free shipping</b>`}</p><div class="ship__bar"><i style="width:${pct}%"></i><em style="left:${pct}%">${ic('truck')}</em></div>` : '';
   const ups = $('[data-upsell]');
   if (count) {
     const inCart = NS.cart.map(i => i.id);
     const recs = NS.products.filter(p => !inCart.includes(p.id)).slice(0, 2);
-    ups.innerHTML = `<h5>Du vil kanskje også like</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Legg til</button></div>`).join('') +
-      `<div class="upsell__item" style="background:var(--bg-cream);border-color:transparent">${ic('eyecheck')}<div><b>Synsundersøkelse hos NyttSyn</b>Trenger du ny styrke? Bestill time.</div><a class="btn btn--xs btn--green" href="${NS.booking}" target="_blank" rel="noopener">Bestill</a></div>`;
+    ups.innerHTML = `<h5>You may also like</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Add</button></div>`).join('') +
+      `<div class="upsell__item" style="background:var(--bg-cream);border-color:transparent">${ic('eyecheck')}<div><b>Need a new prescription?</b>Book an eye exam.</div><a class="btn btn--xs btn--green" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div>`;
   } else ups.innerHTML = '';
 }
 
@@ -312,7 +312,7 @@ function toggleWish(id, btn) {
   store.set('wish', NS.wish);
   $$(`[data-wish="${id}"]`).forEach(b => b.classList.toggle('is-on', NS.wish.includes(id)));
   $$('[data-wish-count]').forEach(e => e.textContent = NS.wish.length);
-  toast(i > -1 ? 'Fjernet fra ønskelisten' : 'Lagt til i ønskelisten');
+  toast(i > -1 ? 'Removed from wishlist' : 'Added to wishlist');
 }
 
 /* ---------------- panels ---------------- */
@@ -352,16 +352,16 @@ function quickView(id) {
     <div class="qv__info pinfo">
       <span class="pinfo__vendor">${esc(p.vendor)}</span>
       <h2 class="pinfo__title">${esc(p.name)}</h2>
-      <div class="pinfo__rating"><span class="stars">★★★★★</span> ${p.rating} · ${p.reviews} omtaler</div>
+      <div class="pinfo__rating"><span class="stars">★★★★★</span> ${p.rating} · ${p.reviews} reviews</div>
       <div class="price">${p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : kr(p.price)}</div>
       <p class="pinfo__desc">${esc(p.desc)}</p>
-      <div class="opt"><div class="opt__label"><span>Farge: <b data-qv-color>${p.colors[0]}</b></span></div>
+      <div class="opt"><div class="opt__label"><span>Colour: <b data-qv-color>${p.colors[0]}</b></span></div>
         <div class="swatches">${p.colors.map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" data-qv-sw="${c}" aria-label="${c}"></button>`).join('')}</div></div>
-      <div class="opt"><div class="opt__label"><span>Glass</span></div>
+      <div class="opt"><div class="opt__label"><span>Lenses</span></div>
         <div class="pills">${lensSet.map((l, i) => `<button class="pill ${i ? '' : 'is-active'}" data-qv-lens="${l.id}">${l.name}${l.price ? ' +' + kr(l.price) : ''}</button>`).join('')}</div></div>
-      <div class="buy"><div class="qty"><button data-qv-q="-1" aria-label="Færre">${ic('minus','icon-sm')}</button><input value="1" data-qv-qty aria-label="Antall"><button data-qv-q="1" aria-label="Flere">${ic('plus','icon-sm')}</button></div>
-        <button class="btn" data-qv-add="${p.id}">Legg i handlekurv</button><button class="btn-wish ${NS.wish.includes(p.id)?'is-on':''}" data-wish="${p.id}" aria-label="Ønskeliste">${ic('heart')}</button></div>
-      <a class="link-u" href="product.html?id=${p.id}" style="font-size:1.4rem;font-weight:500">Se alle detaljer og velg styrke →</a>
+      <div class="buy"><div class="qty"><button data-qv-q="-1" aria-label="Decrease">${ic('minus','icon-sm')}</button><input value="1" data-qv-qty aria-label="Quantity"><button data-qv-q="1" aria-label="Increase">${ic('plus','icon-sm')}</button></div>
+        <button class="btn" data-qv-add="${p.id}">Add to cart</button><button class="btn-wish ${NS.wish.includes(p.id)?'is-on':''}" data-wish="${p.id}" aria-label="Wishlist">${ic('heart')}</button></div>
+      <a class="link-u" href="product.html?id=${p.id}" style="font-size:1.4rem;font-weight:500">Full details →</a>
     </div></div>`;
   openPanel('qv');
 }
@@ -371,12 +371,12 @@ function renderSearch(q = '') {
   q = q.trim().toLowerCase();
   const res = $('[data-search-res]'), h = $('[data-search-h]');
   let list = NS.products;
-  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'solbriller sol' : 'optiske briller', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
-  const svc = q ? NS.services.filter(s => (s.name + ' ' + s.desc).toLowerCase().includes(q.replace('synstest', 'syn'))) : [];
-  h.textContent = q ? `${list.length + svc.length} treff for «${q}»` : 'Mest populære';
-  res.innerHTML = svc.map(s => `<a class="mega__card" href="index.html#klinikk"><div class="media"><img src="${s.img}" alt=""></div><b>${s.name}</b><span>Klinikk · ${s.price}</span></a>`).join('') +
+  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
+  const svc = q ? NS.services.filter(s => s.name.toLowerCase().includes(q)) : [];
+  h.textContent = q ? `${list.length + svc.length} results for “${q}”` : 'Most popular';
+  res.innerHTML = svc.map(s => `<a class="mega__card" href="index.html#clinic"><div class="media"><img src="${s.img}" alt=""></div><b>${s.name}</b><span>Clinic</span></a>`).join('') +
     list.slice(0, q ? 12 : 6).map(p => `<a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt=""></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('') +
-    (!list.length && !svc.length ? `<p class="search__empty">Ingen treff. Prøv «solbriller» eller «rund».</p>` : '');
+    (!list.length && !svc.length ? `<p class="search__empty">No results.</p>` : '');
 }
 
 /* ---------------- carousels ---------------- */
@@ -412,7 +412,7 @@ NS.initCountdowns = () => {
   $$('[data-countdown]').forEach(el => {
     const days = +el.dataset.countdown || 3;
     const end = Date.now() + days * 864e5 + 3600e3 * 5 + 60e3 * 47;
-    const lab = el.dataset.short ? ['Dager','Timer','Min','Sek'] : ['Dager','Timer','Minutter','Sekunder'];
+    const lab = el.dataset.short ? ['Days','Hrs','Min','Sec'] : ['Days','Hours','Minutes','Seconds'];
     el.classList.add('cd');
     el.innerHTML = lab.map(l => `<div class="cd__u"><b>00</b><small>${l}</small></div>`).join('');
     const b = $$('b', el);
@@ -471,7 +471,7 @@ function boot() {
     if (t.matches('[data-open]')) { e.preventDefault(); openPanel(t.dataset.open); if (t.dataset.open === 'popup') $('#sidetab').classList.add('gone'); return; }
     if (t.matches('[data-close]')) { e.preventDefault(); closePanel(); return; }
     if (t.matches('[data-close-nav]')) { closePanel(); return; }
-    if (t.matches('[data-add]')) { e.preventDefault(); NS.addToCart(t.dataset.add, { silent: t.hasAttribute('data-silent') }); if (t.hasAttribute('data-silent')) toast('Lagt i handlekurven'); return; }
+    if (t.matches('[data-add]')) { e.preventDefault(); NS.addToCart(t.dataset.add, { silent: t.hasAttribute('data-silent') }); if (t.hasAttribute('data-silent')) toast('Added to cart'); return; }
     if (t.matches('[data-wish]')) { e.preventDefault(); toggleWish(t.dataset.wish); return; }
     if (t.matches('[data-wish-open]')) { location.href = 'collection.html?wish=1'; return; }
     if (t.matches('[data-qv]')) { e.preventDefault(); quickView(t.dataset.qv); return; }
@@ -487,12 +487,12 @@ function boot() {
     }
     if (t.matches('[data-tag]')) { const i = $('[data-search-input]'); i.value = t.dataset.tag; renderSearch(i.value); return; }
     if (t.matches('[data-panel]')) {
-      const map = { note: ['Notat til bestillingen', '<textarea rows="4" placeholder="F.eks. ønsker om levering eller tilpasning"></textarea>'], gift: ['Gaveinnpakning', '<label class="cart-check"><input type="checkbox" checked> Pakk inn som gave (+49 kr)</label><textarea rows="2" placeholder="Hilsen på gavekortet"></textarea>'], coupon: ['Rabattkode', '<input placeholder="Skriv inn rabattkode" value="NYTTSYN10">'] };
+      const map = { note: ['Order note', '<textarea rows="4"></textarea>'], gift: ['Gift wrap', '<label class="cart-check"><input type="checkbox" checked> Gift wrap (+49 kr)</label><textarea rows="2" placeholder="Message"></textarea>'], coupon: ['Discount code', '<input value="NYTTSYN10">'] };
       const [ti, bo] = map[t.dataset.panel]; $('[data-panel-title]').textContent = ti; $('[data-panel-body]').innerHTML = bo; $('[data-panel-box]').classList.add('on'); return;
     }
     if (t.matches('[data-panel-close]')) { $('[data-panel-box]').classList.remove('on'); return; }
-    if (t.matches('[data-panel-save]')) { $('[data-panel-box]').classList.remove('on'); toast('Lagret'); return; }
-    if (t.matches('[data-checkout]')) { toast('Prototype: kassen er ikke koblet til ennå'); return; }
+    if (t.matches('[data-panel-save]')) { $('[data-panel-box]').classList.remove('on'); toast('Saved'); return; }
+    if (t.matches('[data-checkout]')) { toast('Prototype: checkout not connected'); return; }
     if (t.matches('[data-mtab]')) { $$('[data-mtab]').forEach(b => b.classList.toggle('is-active', b === t)); $$('.mmenu__pane').forEach((p, i) => p.classList.toggle('on', i === +t.dataset.mtab)); return; }
     if (t.matches('.sw') && t.closest('.pcard')) {
       e.preventDefault(); const sws = $$('.sw', t.parentElement); sws.forEach(s => s.classList.toggle('is-active', s === t));
@@ -501,7 +501,7 @@ function boot() {
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
   $('[data-search-input]').addEventListener('input', e => renderSearch(e.target.value));
-  $$('[data-news]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.reset(); closePanel(); toast('Takk! Rabattkoden er sendt til e-posten din'); }));
+  $$('[data-news]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.reset(); closePanel(); toast('Thanks! Check your inbox'); }));
 
   // side tab + popup (once per session)
   const st = $('#sidetab'); $('.x', st).addEventListener('click', () => st.classList.add('gone'));

@@ -18,11 +18,11 @@ const cmp = $('[data-compare]'); NS.renderCompare(cmp, cmp.dataset.compare.split
 $$('[data-marquee]').forEach(t => { t.innerHTML += t.innerHTML; t.innerHTML += t.innerHTML; });
 
 /* ---------- feed (reels) ---------- */
-const feed = [['feed-1', 'sola', '12,4k'], ['feed-2', 'lysefjord', '8,1k'], ['feed-3', 'ulsnes', '21k'], ['card-2', 'preikestolen', '5,6k'], ['card-1', 'kjerag', '9,9k'], ['feed-2', 'madla', '3,2k']];
+const feed = [['feed-1', 'sola', '12.4k'], ['feed-2', 'lysefjord', '8.1k'], ['feed-3', 'ulsnes', '21k'], ['card-2', 'preikestolen', '5.6k'], ['card-1', 'kjerag', '9.9k'], ['feed-2', 'madla', '3.2k']];
 $('[data-feed]').innerHTML = feed.map(([v, id, views], i) => { const p = NS.byId(id); return `<div class="reel">
   <video data-auto muted loop playsinline preload="none" poster="${NS.media}${v}.jpg" data-src="${NS.media}${v}.mp4"></video>
-  <span class="reel__views">${ic('play','icon-sm')} ${views}</span><button class="reel__mute" aria-label="Lyd">${ic('vol')}</button>
-  <div class="reel__prod"><img src="${p.img[0]}" alt=""><span><b>${esc(p.name)}</b><span>${kr(p.price)}</span></span><button class="pcard__act" data-qv="${p.id}" aria-label="Hurtigvisning">${ic('bag')}</button></div></div>`; }).join('');
+  <span class="reel__views">${ic('play','icon-sm')} ${views}</span><button class="reel__mute" aria-label="Sound">${ic('vol')}</button>
+  <div class="reel__prod"><img src="${p.img[0]}" alt=""><span><b>${esc(p.name)}</b><span>${kr(p.price)}</span></span><button class="pcard__act" data-qv="${p.id}" aria-label="Quick view">${ic('bag')}</button></div></div>`; }).join('');
 $$('.reel__mute').forEach(b => b.addEventListener('click', () => { const v = b.parentElement.querySelector('video'); v.muted = !v.muted; b.innerHTML = ic(v.muted ? 'vol' : 'volon'); }));
 
 /* ---------- social ---------- */
@@ -36,24 +36,24 @@ $('[data-bundle-list]').innerHTML = bundleIds.map(id => { const p = NS.byId(id);
   <a class="pcard__media" href="product.html?id=${p.id}"><img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy">
   <div class="pcard__feat"><div>${p.feat.concat(p.feat).map(f => `<span>${f}</span>`).join('')}</div></div></a>
   <div class="pcard__body"><span class="pcard__vendor">${esc(p.vendor)}</span><a class="pcard__title" href="product.html?id=${p.id}">${esc(p.name)}</a><div class="price">${p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : kr(p.price)}</div></div>
-  <select class="bundle__select" aria-label="Farge">${p.colors.map(c => `<option>${c}</option>`).join('')}</select>
-  <button class="btn btn--sm bundle__add" data-bundle="${p.id}">${ic('plus','icon-sm')} Legg til i pakken</button></div>`; }).join('');
+  <select class="bundle__select" aria-label="Colour">${p.colors.map(c => `<option>${c}</option>`).join('')}</select>
+  <button class="btn btn--sm bundle__add" data-bundle="${p.id}">${ic('plus','icon-sm')} Add</button></div>`; }).join('');
 const renderBundle = () => {
   const slots = $('[data-bundle-slots]');
   slots.innerHTML = Array.from({ length: MAX }, (_, i) => { const it = pick[i]; if (!it) return `<div class="bslot"><div class="bslot__img"></div><div class="bslot__lines"><i></i><i></i></div></div>`; const p = NS.byId(it.id);
-    return `<div class="bslot filled"><div class="bslot__img"><img src="${p.img[0]}" alt=""></div><div style="flex:1"><b>${esc(p.name)}</b><small>${esc(it.color)} · ${kr(p.price)}</small></div><button class="bslot__rm" data-brm="${i}" aria-label="Fjern">${ic('x','icon-sm')}</button></div>`; }).join('');
+    return `<div class="bslot filled"><div class="bslot__img"><img src="${p.img[0]}" alt=""></div><div style="flex:1"><b>${esc(p.name)}</b><small>${esc(it.color)} · ${kr(p.price)}</small></div><button class="bslot__rm" data-brm="${i}" aria-label="Remove">${ic('x','icon-sm')}</button></div>`; }).join('');
   const sum = pick.reduce((a, i) => a + NS.byId(i.id).price, 0), full = pick.length === MAX;
   $('[data-bundle-bar]').style.transform = `scaleX(${pick.length / MAX})`;
   $('[data-bundle-was]').textContent = full ? kr(sum) : '';
   $('[data-bundle-total]').textContent = kr(Math.round(full ? sum * (1 - OFF) : sum));
   const b = $('[data-bundle-cart]'); b.disabled = !full; b.style.opacity = full ? 1 : .45;
-  $$('[data-bundle]').forEach(btn => { const on = pick.some(i => i.id === btn.dataset.bundle); btn.classList.toggle('is-added', on); btn.innerHTML = on ? `${ic('check','icon-sm')} Lagt til` : `${ic('plus','icon-sm')} Legg til i pakken`; });
+  $$('[data-bundle]').forEach(btn => { const on = pick.some(i => i.id === btn.dataset.bundle); btn.classList.toggle('is-added', on); btn.innerHTML = on ? `${ic('check','icon-sm')} Added` : `${ic('plus','icon-sm')} Add`; });
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-bundle]'), r = e.target.closest('[data-brm]'), c = e.target.closest('[data-bundle-cart]');
-  if (a) { const id = a.dataset.bundle; const ix = pick.findIndex(i => i.id === id); if (ix > -1) pick.splice(ix, 1); else { if (pick.length >= MAX) { NS.toast('Pakken er full: fjern en for å bytte'); return; } pick.push({ id, color: a.parentElement.querySelector('select').value }); } renderBundle(); }
+  if (a) { const id = a.dataset.bundle; const ix = pick.findIndex(i => i.id === id); if (ix > -1) pick.splice(ix, 1); else { if (pick.length >= MAX) { NS.toast('Bundle full: remove one to swap'); return; } pick.push({ id, color: a.parentElement.querySelector('select').value }); } renderBundle(); }
   if (r) { pick.splice(+r.dataset.brm, 1); renderBundle(); }
-  if (c && pick.length === MAX) { pick.forEach(i => NS.addToCart(i.id, { color: i.color, silent: true })); pick.length = 0; renderBundle(); NS.toast('Brillepakken er lagt i handlekurven (-20 % i kassen)'); NS.openPanel('cart'); }
+  if (c && pick.length === MAX) { pick.forEach(i => NS.addToCart(i.id, { color: i.color, silent: true })); pick.length = 0; renderBundle(); NS.toast('Bundle added to cart (-20% at checkout)'); NS.openPanel('cart'); }
 });
 renderBundle();
 
