@@ -1029,3 +1029,15 @@ h1,h2,h3,h4,h5,.h-xxl,.h-xl,.h-lg,.h-md{letter-spacing:-.05em;line-height:1.02}
 @media (max-width:560px){.cats__car .carousel__track{grid-auto-columns:72vw;--gap:1.4rem}}
 .cats__car .carousel__track{grid-auto-columns:calc((min(100vw,var(--page)) - 2*var(--gutter) - 3*var(--gap) - 4rem) / 4)}
 @media (max-width:990px){.cats__car .carousel__track{grid-auto-columns:calc((100vw - var(--gutter) - 2*var(--gap)) / 2.3)}}@media (max-width:560px){.cats__car .carousel__track{grid-auto-columns:72vw}}
+
+/* category cards sized like the theme: full-bleed, 48px left margin, sliver of the 5th card */
+@media (min-width:991px){
+  .cats__car{padding-left:4.8rem}
+  .cats__car .carousel__track{--gap:2.4rem;grid-auto-columns:calc((100vw - 4.8rem - 4 * 2.4rem - 4rem) / 4)}
+  .cats__arrow.carousel__arrow--prev{left:6.4rem}
+  .cats__arrow.carousel__arrow--next{right:6.4rem}
+}
+/* shorter hero arrow pills */
+.hero__arrow{height:2.6rem;width:4.4rem}
+.hero__arrow .icon{width:1.5rem;height:1.5rem}
+.hero__arrows{padding:.3rem}
