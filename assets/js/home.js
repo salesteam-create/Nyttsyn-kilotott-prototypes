@@ -11,7 +11,7 @@ $('[data-grid="look"]').innerHTML = ['sola', 'ulsnes', 'hafrsfjord', 'revtangen'
 $$('[data-look]').forEach(s => { const p = NS.byId(s.dataset.look); s.insertAdjacentHTML('beforeend', `<a class="spot__card" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt=""><span><b>${esc(p.name)}</b><span>${kr(p.price)}</span></span></a>`); });
 
 /* ---------- featured product + compare ---------- */
-const fp = $('[data-featured]'); NS.renderPDP(fp, NS.byId(fp.dataset.featured));
+const fp = $('[data-featured]'); if (fp) NS.renderPDP(fp, NS.byId(fp.dataset.featured));
 const cmp = $('[data-compare]'); if (cmp) NS.renderCompare(cmp, cmp.dataset.compare.split(','));
 
 /* ---------- marquees: duplicate content for seamless loop ---------- */
