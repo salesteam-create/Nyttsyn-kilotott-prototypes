@@ -31,7 +31,7 @@ $('[data-social]').innerHTML = Array.from({ length: 8 }, (_, i) => `<a class="so
 /* ---------- bundle builder ---------- */
 const bundleIds = ['hillevag', 'madla', 'storhaug', 'hafrsfjord', 'lysefjord', 'preikestolen', 'kjerag', 'sola', 'eiganes', 'ulsnes'];
 const pick = [];
-const MAX = 2, OFF = .2;
+const MAX = 3, OFF = .2;
 $('[data-bundle-list]').innerHTML = bundleIds.map(id => { const p = NS.byId(id); return `<div class="pcard bundle__card" data-pid="${p.id}">
   <a class="pcard__media" href="product.html?id=${p.id}"><img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy"></a>
   <div class="bcard">

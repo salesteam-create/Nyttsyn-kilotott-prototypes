@@ -1101,3 +1101,12 @@ body{overflow-x:clip}
 .cbanner .cd__u{background:rgba(12,16,14,.55);border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 /* promo cards: buttons always visible (hover reveal removed) */
 @media (hover:hover) and (min-width:991px){.promo h3,.promo:hover h3{transform:none}.promo .btn,.promo:hover .btn{opacity:1;transform:none}}
+
+/* bundle: 3-pick, product list scrolls vertically */
+.bundle__list .carousel__track{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;max-height:min(72vh,62rem);gap:2.8rem 2rem;padding-right:1rem;scrollbar-width:thin;scrollbar-color:rgba(22,32,27,.25) transparent;overscroll-behavior:contain}
+.bundle__list .carousel__track::-webkit-scrollbar{display:block;width:6px}
+.bundle__list .carousel__track::-webkit-scrollbar-thumb{background:rgba(22,32,27,.25);border-radius:9px}
+.bundle__list .carousel__arrow{display:none}
+.bundle__list{position:relative}
+.bundle__list::after{content:"";position:absolute;left:0;right:1rem;bottom:0;height:5rem;background:linear-gradient(transparent,#fff);pointer-events:none}
+@media (max-width:990px){.bundle__list .carousel__track{grid-template-columns:repeat(2,minmax(0,1fr));--per:auto!important;max-height:70vh}}
