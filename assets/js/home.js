@@ -142,3 +142,29 @@ document.querySelectorAll('.ccard').forEach(c => {
   });
   c.addEventListener('mouseleave', () => { inner.style.transition = ''; inner.style.transform = ''; });
 });
+
+/* horizontal parallax cards: vertical scroll drives the track sideways */
+(() => {
+  const sec = document.getElementById('hs2'); if (!sec) return;
+  const track = sec.querySelector('.hs2__track'), cards = [...track.children], sticky = sec.querySelector('.hs2__sticky');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const run = () => {
+    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - sticky.offsetHeight;
+    const p = clamp((parseFloat(getComputedStyle(sticky).top) - r.top) / total);
+    const cw = sticky.clientWidth - parseFloat(getComputedStyle(sticky).paddingLeft) * 2;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    const base = innerWidth > 990 ? .78 : .86;
+    // last card grows to full width as it arrives
+    const grow = ease(clamp((p - .62) / .38));
+    cards.forEach((c, i) => c.style.width = (i === cards.length - 1 ? cw * (base + (1 - base) * grow) : cw * base) + 'px');
+    const widths = cards.map(c => parseFloat(c.style.width));
+    const span = widths.reduce((a, w) => a + w, 0) + gap * (cards.length - 1) - cw;
+    const x = span * ease(p);
+    track.style.transform = `translate3d(${-x}px,0,0)`;
+    // parallax: images drift opposite to the card movement
+    let left = -x;
+    cards.forEach((c, i) => { const centre = left + widths[i] / 2 - cw / 2; const img = c.querySelector('img'); if (img) img.style.transform = `translate3d(${(-centre * .14).toFixed(1)}px,0,0)`; left += widths[i] + gap; });
+  };
+  addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+})();

@@ -1115,3 +1115,13 @@ body{overflow-x:clip}
 .bundle__list::after{display:none}
 .bundle__box{position:sticky;top:calc(var(--header-h) + 2rem)}
 .bundle{align-items:start}
+
+/* ===== Horizontal parallax cards (pinned, scroll-driven) ===== */
+.hs2{position:relative;height:320vh;margin-bottom:4rem}
+.hs2__sticky{position:sticky;top:calc(var(--header-h) + 1.6rem);height:calc(100vh - var(--header-h) - 3.2rem);overflow:hidden;padding:0 var(--gutter)}
+.hs2__track{display:flex;gap:2rem;height:100%;will-change:transform}
+.hs2__card{flex:0 0 auto;height:100%;width:78%;border-radius:var(--radius);overflow:hidden;position:relative}
+.hs2__card>img{position:absolute;top:0;left:-12%;width:124%;height:100%;object-fit:cover;will-change:transform}
+.hs2__card .stack__content{position:relative;z-index:2}
+@media (max-width:990px){.hs2{height:260vh}.hs2__card{width:86%}}
+.hs2__card>img{max-width:none}
