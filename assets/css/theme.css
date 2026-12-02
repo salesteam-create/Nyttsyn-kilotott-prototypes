@@ -996,3 +996,9 @@ body[data-popup="off"] .sidetab{display:none}
 .hero__duo{border-top:0;padding-top:0}
 h1,h2,h3,h4,h5,.h-xxl,.h-xl,.h-lg,.h-md{letter-spacing:-.05em;line-height:1.02}
 .h-lg,.h-md,h3,h4,h5{line-height:1.08}
+/* hero arrows: dark pills in a frosted capsule */
+.hero__arrows{gap:.4rem;padding:.4rem;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero__arrow{width:4.8rem;height:3.2rem;border-radius:99px;display:grid;place-items:center;background:rgba(18,20,19,.82);color:#fff;transition:background .25s,transform .25s}
+.hero__arrow:hover{background:#000;transform:scale(1.05)}
+.hero__arrow .icon{width:1.7rem;height:1.7rem;stroke-width:2}
+.hero.is-light-nav .hero__arrows{background:rgba(22,32,27,.08)}
