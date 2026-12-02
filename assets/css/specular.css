@@ -87,3 +87,5 @@
 /* carousel arrows keep their absolute placement (bundle, feed, related products) */
 .carousel__arrow{position:absolute}
 .carousel__arrow:active{transform:translateY(-50%) scale(.97)}
+.xcards .sec-head .btn{--sb-body:#141a17;--sb-text:#fff;--sb-line:#fff;--sb-base-solid:#6e6e6e;color:#fff;border-color:transparent}
+.xcards .sec-head .btn:hover{--sb-body:#1d2521;color:#fff}
