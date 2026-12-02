@@ -171,7 +171,7 @@ function footerHTML() {
       <div class="footer__bottom"><span>© 2026 NyttSyn</span><span style="opacity:.6">Prototype by KILOWOTT</span>
         <div class="pay"><span>VISA</span><span>MC</span><span>Vipps</span><span>Klarna</span><span>Apple Pay</span></div></div>
     </div>
-    <div class="footer__giant" aria-hidden="true">NyttSyn</div>
+    
   </footer>`;
 }
 

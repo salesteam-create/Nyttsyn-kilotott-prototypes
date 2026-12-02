@@ -1149,3 +1149,4 @@ body{overflow-x:clip}
 .pcard__media img.main{transition:transform 1s var(--ease-out)}
 /* clinic hotspot: edge to edge */
 .hs-full .hs--fit{border-radius:0}
+.footer__giant{display:none}
