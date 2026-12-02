@@ -1260,3 +1260,17 @@ body{overflow-x:clip}
 .lang__menu button.is-on small{color:var(--ink)}
 .lang__menu small{font-size:1.15rem;color:var(--ink-2);font-weight:600}
 @media (max-width:990px){.lang__btn span{display:none}.lang__btn{padding:0 .8rem}}
+
+/* modern thin scrollbars (filters panel, drawers, menus) */
+.filters,.drawer__body,.search,.gallery__thumbs,.modal{scrollbar-width:thin;scrollbar-color:rgba(22,32,27,.18) transparent}
+.filters::-webkit-scrollbar,.drawer__body::-webkit-scrollbar,.search::-webkit-scrollbar,.modal::-webkit-scrollbar{width:6px}
+.filters::-webkit-scrollbar-track,.drawer__body::-webkit-scrollbar-track,.search::-webkit-scrollbar-track,.modal::-webkit-scrollbar-track{background:transparent}
+.filters::-webkit-scrollbar-thumb,.drawer__body::-webkit-scrollbar-thumb,.search::-webkit-scrollbar-thumb,.modal::-webkit-scrollbar-thumb{background:rgba(22,32,27,.16);border-radius:99px}
+.filters:hover::-webkit-scrollbar-thumb{background:rgba(22,32,27,.32)}
+.filters::-webkit-scrollbar-button{display:none;height:0}
+.filters{padding-right:1.2rem}
+/* matching modern checkboxes */
+.fcheck input,.cart-check input{appearance:none;-webkit-appearance:none;width:1.8rem;height:1.8rem;border:1.5px solid rgba(22,32,27,.28);border-radius:.5rem;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s;flex:none}
+.fcheck input:hover,.cart-check input:hover{border-color:var(--ink)}
+.fcheck input:checked,.cart-check input:checked{background:var(--ink);border-color:var(--ink)}
+.fcheck input:checked::after,.cart-check input:checked::after{content:"";width:.9rem;height:.5rem;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
