@@ -1328,3 +1328,19 @@ body{overflow-x:clip}
   .promo .btn{height:3.4rem;padding:0 1.4rem;font-size:1.2rem}
 }
 @media (min-width:991px) and (max-width:1200px){.bundle__list .carousel__track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== Our services: tabs ===== */
+.xhead__sub{color:var(--ink-2);font-size:1.45rem;margin-top:.6rem}
+.xtabs{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.xtabs .pill{height:4rem;padding:0 1.8rem}
+.xcards .sec-head--row{align-items:flex-end}
+.xcard--product .fcard__media{background:var(--card-bg)}
+.xcard--product .fcard__media img{object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.xcards__track{transition:opacity .3s}
+.xcards__track.is-swapping{opacity:0}
+
+.xtabs .pill em{font-style:normal;font-size:1.15rem;opacity:.65;margin-left:.4rem}
+.xchips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.2rem}
+.xchips button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:99px;color:var(--ink-2);transition:background .2s,color .2s}
+.xchips button:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.xchips button.is-on{color:var(--ink);background:#fff;font-weight:600}

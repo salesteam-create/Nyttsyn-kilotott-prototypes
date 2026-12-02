@@ -220,3 +220,65 @@ document.querySelectorAll('.ccard').forEach(c => {
   root.querySelectorAll('[data-rv]').forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.rv)));
   show(0);
 })();
+
+/* Our services: tabs (15 clinical services from nyttsyn.no, grouped) · shop & products */
+(() => {
+  const sec = document.getElementById('xcards'); if (!sec) return;
+  const track = sec.querySelector('.xcards__track'), cta = sec.querySelector('[data-xcta]'), chips = sec.querySelector('[data-xchips]');
+  const A = '<svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const BK = NS.booking, C = NS.clinic, M = NS.media;
+  const svc = (g, lab, h, d, img) => ({ g, lab, h, d, img, btn: 'Book', href: BK, ext: true });
+  const CLINIC = [
+    svc('exams', 'Exam', 'Eye health exam', 'Vision, eye health and how your eyes team up.', C + 'exam-phoropter.jpg'),
+    svc('exams', 'Exam', 'Neuro-optometry', 'For headaches, dizziness and visual strain.', C + 'exam-slitlamp.jpg'),
+    svc('exams', 'Exam', 'Vision & learning', 'When reading and focus are harder than they should be.', C + 'reading-glasses.jpg'),
+    svc('exams', 'Exam', "Children's eye exam", 'Calm, thorough checks for growing eyes.', M + 'svc-children.jpg'),
+    svc('treat', 'Treatment', 'Neuro-optometric rehabilitation', 'Visual recovery after concussion or stroke.', C + 'exam-autorefractor.jpg'),
+    svc('treat', 'Treatment', 'Vision therapy', 'Training that teaches the eyes and brain to work together.', C + 'eye-prism.jpg'),
+    svc('treat', 'Treatment', 'Amblyopia', 'Binocular treatment for lazy eye, at any age.', M + 'svc-amblyopia.jpg'),
+    svc('treat', 'Treatment', 'Strabismus', 'Non-surgical treatment for squint.', C + 'eye-closeup.jpg'),
+    svc('treat', 'Treatment', 'Syntonics', 'Optometric light therapy for visual function.', C + 'exam-trial-frame.jpg'),
+    svc('health', 'Eye health', 'Dry eyes', 'Lasting relief, treated as a whole.', C + 'dry-eye.jpg'),
+    svc('health', 'Eye health', 'AMD', 'Prevention and care for macular degeneration.', M + 'cat-lenses.jpg'),
+    svc('lenses', 'Contact lenses', 'Contact lens fitting', 'Soft lenses, fitted to your eyes.', C + 'contact-lens.jpg'),
+    svc('lenses', 'Contact lenses', 'Scleral lenses', 'For keratoconus and complex corneas.', C + 'scleral-lens.jpg'),
+    svc('lenses', 'Contact lenses', 'Myopia control', 'Slows short-sightedness in children.', C + 'myopia-glasses.jpg'),
+    svc('lenses', 'Contact lenses', 'Ortho-K night lenses', 'Wear at night, see clearly all day.', M + 'card-3.jpg')
+  ];
+  const prod = (lab, h, d, img, btn, href) => ({ lab, h, d, img, btn, href, prod: 1 });
+  const SHOP = [
+    prod('Eyewear', 'Optical frames', 'Acetate, titanium and metal. With your prescription.', M + 'p04-a.jpg?v=3', 'Shop now', 'collection.html?type=optical'),
+    prod('Eyewear', 'Sunglasses', 'UV400 and polarised lenses for Nordic light.', M + 'p10-a.jpg?v=3', 'Shop now', 'collection.html?type=sun'),
+    prod('Eyewear', 'Prescription sunglasses', 'Any sunglass, made with your prescription.', M + 'p11-a.jpg?v=3', 'Shop now', 'collection.html?type=sun&rx=1'),
+    prod('Contact lenses', 'Order contact lenses', 'Reorder your lenses, delivered to your door.', M + 'care-lens.jpg', 'Order', BK),
+    prod('Eye care', 'Eye care products', 'Drops, cleaning spray, cloths and cases.', M + 'care-04.jpg?v=1', 'Shop now', 'collection.html?type=care')
+  ];
+  const esc = NS.esc;
+  let tab = 'clinic', group = 'all';
+  const render = () => {
+    const list = tab === 'clinic' ? CLINIC.filter(x => group === 'all' || x.g === group) : SHOP;
+    track.innerHTML = list.map(x => `<article class="fcard xcard${x.prod ? ' xcard--product' : ''}">
+      <div class="fcard__media"><img src="${x.img}" alt="" loading="lazy"></div>
+      <div class="fcard__body"><small>${esc(x.lab)}</small><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p>
+      <a class="btn btn--sm" href="${x.href}"${x.ext || x.href === BK ? ' target="_blank" rel="noopener"' : ''}>${esc(x.btn)} ${A}</a></div></article>`).join('');
+    chips.hidden = tab !== 'clinic';
+    if (cta) {
+      const c = tab === 'clinic' ? ['See available times', BK, 1] : ['Shop all eyewear', 'collection.html'];
+      const tn = [...cta.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); if (tn) tn.nodeValue = c[0] + ' '; cta.href = c[1];
+      if (c[2]) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+    }
+    dispatchEvent(new Event('scroll'));
+  };
+  const swap = fn => { track.classList.add('is-swapping'); setTimeout(() => { fn(); render(); track.scrollLeft = 0; track.classList.remove('is-swapping'); }, 220); };
+  sec.querySelectorAll('[data-xtab]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.xtab === tab) return;
+    sec.querySelectorAll('[data-xtab]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-selected', x === b); });
+    swap(() => { tab = b.dataset.xtab; });
+  }));
+  chips.querySelectorAll('[data-xg]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.xg === group) return;
+    chips.querySelectorAll('[data-xg]').forEach(x => x.classList.toggle('is-on', x === b));
+    swap(() => { group = b.dataset.xg; });
+  }));
+  render();
+})();
