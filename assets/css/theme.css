@@ -1243,3 +1243,4 @@ body{overflow-x:clip}
 .rv__bar{width:4.4rem;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .rv__bar i{display:block;height:100%;background:var(--ink);transition:transform .5s var(--ease-out),width .3s}
 @media (max-width:990px){.rv{grid-template-columns:1fr;gap:4rem;padding:5rem 2.4rem}.rv__stack{max-width:28rem;margin:0 auto}}
+.rv__card img{object-position:60% 30%}
