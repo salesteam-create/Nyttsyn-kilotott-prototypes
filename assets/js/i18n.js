@@ -50,6 +50,8 @@
     'Frame only':'Kun innfatning','Single vision':'Enkeltstyrke','Progressive':'Progressive glass','Screen & office':'Data- og kontorglass','Included':'Inkludert',
     'Prototype by KILOWOTT':'Prototype av KILOWOTT'
   };
+  const css = '/* language switcher */\n.lang{position:relative}\n.lang__btn{display:flex;align-items:center;gap:.5rem;height:4rem;padding:0 1.1rem;border-radius:99px;font-size:1.3rem;font-weight:600;transition:background .25s}\n.lang__btn:hover,.lang.open .lang__btn{background:var(--bg-soft)}\n.lang__btn .icon{width:1.9rem;height:1.9rem}\n.lang__menu{position:absolute;right:0;top:calc(100% + .8rem);min-width:17rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:0 20px 40px -20px rgba(0,0,0,.25);padding:.6rem;opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease-out);z-index:70}\n.lang.open .lang__menu{opacity:1;visibility:visible;transform:none}\n.lang__menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-radius:.8rem;font-size:1.4rem}\n.lang__menu button:hover{background:var(--bg-soft)}\n.lang__menu button.is-on{font-weight:600}\n.lang__menu button.is-on small{color:var(--ink)}\n.lang__menu small{font-size:1.15rem;color:var(--ink-2);font-weight:600}\n@media (max-width:990px){.lang__btn span{display:none}.lang__btn{padding:0 .8rem}}';
+  if (!document.getElementById('ns-lang-css')) { const st = document.createElement('style'); st.id = 'ns-lang-css'; st.textContent = css; document.head.appendChild(st); }
   const LANG_KEY = 'ns_lang';
   let lang = 'en'; try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch {}
   const orig = new WeakMap();
