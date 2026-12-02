@@ -1065,3 +1065,4 @@ body{overflow-x:clip}
   .search__bar,.search__body{max-width:none}
   .cats__car{padding-left:4.8rem}
 }
+.fc__img{transform:translateY(40px) scale(.85)}

@@ -90,11 +90,13 @@ document.addEventListener('ns:ready', () => {
     const p = clamp(-r.top / total);
     const H = innerHeight;
     fimgs.forEach(im => {
-      const t = (p - +im.dataset.start) / TRAVEL;          // 0 → enters at bottom, 1 → leaves at top
-      if (t <= 0 || t >= 1) { im.style.opacity = 0; im.style.transform = `translateY(${H}px)`; return; }
-      const y = H * 1.05 - t * (H * 1.05 + im.offsetHeight * 1.2);
-      im.style.transform = `translateY(${y.toFixed(1)}px) scale(${(.9 + t * .15).toFixed(3)})`;
-      im.style.opacity = Math.min(1, t / .15, (1 - t) / .25).toFixed(3);
+      const t = (p - +im.dataset.start) / TRAVEL;          // lifetime of this image: spawn → fade out
+      if (t <= 0 || t >= 1) { im.style.opacity = 0; im.style.transform = 'translateY(40px) scale(.85)'; return; }
+      const grow = ease(clamp(t / .35, 0, 1));
+      const y = 40 - t * 120;                               // gentle upward drift around its own spot
+      im.style.transform = `translateY(${y.toFixed(1)}px) scale(${(.85 + grow * .17).toFixed(3)})`;
+      im.style.opacity = Math.min(1, t / .2, (1 - t) / .25).toFixed(3);
+      im.style.filter = `blur(${((1 - grow) * 8).toFixed(1)}px)`;
     });
     // title fades in early, out as the circle starts
     title.style.opacity = Math.min(clamp((p - .03) / .08), 1 - clamp((p - .74) / .06)).toFixed(3);
