@@ -1150,3 +1150,8 @@ body{overflow-x:clip}
 /* clinic hotspot: edge to edge */
 .hs-full .hs--fit{border-radius:0}
 .footer__giant{display:none}
+
+/* footer contact rows: icons sit on the first text line, text shares one left edge */
+.footer li[style*="display:flex"]{align-items:flex-start;gap:1.2rem;line-height:1.6;margin-bottom:1.2rem}
+.footer li[style*="display:flex"] .icon{width:1.6rem;height:1.6rem;flex:0 0 1.6rem;margin-top:.32rem}
+.footer li[style*="display:flex"] a,.footer li[style*="display:flex"] span{display:block}
