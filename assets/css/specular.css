@@ -84,3 +84,6 @@
 .sb-gl .btn::after,.sb-gl .ccard__btn::after,.sb-gl .hero__arrow::after,.sb-gl .cats__arrow::after,.sb-gl .circle-btn::after,.sb-gl .pill::after{display:none}
 /* white shine only, on every button */
 .btn,.ccard__btn,.hero__arrow,.cats__arrow,.circle-btn,.pill,.btn--outline,.pill.is-active,.pcard__qv .btn{--sb-line:#ffffff}
+/* carousel arrows keep their absolute placement (bundle, feed, related products) */
+.carousel__arrow{position:absolute}
+.carousel__arrow:active{transform:translateY(-50%) scale(.97)}
