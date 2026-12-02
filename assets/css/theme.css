@@ -1193,3 +1193,4 @@ body{overflow-x:clip}
 .marquee__logo img[alt="Maui Jim"]{height:130%}
 .marquee__logo img[alt="Rodenstock"]{height:75%}
 @media (max-width:990px){.marquee--brands .marquee__track{gap:5rem;padding-right:5rem}.marquee__logo{height:3.2rem}}
+.xcards__sticky{background-image:url(../media/bg-wave.jpg)}
