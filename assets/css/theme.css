@@ -1097,3 +1097,5 @@ body{overflow-x:clip}
 @media (max-width:1200px){.mega__inner{grid-template-columns:18rem 1fr}.mega__inner>.mega__promo{display:none}}
 /* darker tint on the "New collection" hero video, like the first slide */
 .hero__slide:nth-child(3) .hero__media::after{background:linear-gradient(90deg,rgba(8,16,12,.68) 0%,rgba(8,16,12,.42) 45%,rgba(8,16,12,.25) 100%)}
+/* darker countdown boxes on photo banners */
+.cbanner .cd__u{background:rgba(12,16,14,.55);border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
