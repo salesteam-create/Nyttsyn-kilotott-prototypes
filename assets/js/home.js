@@ -185,7 +185,8 @@ document.querySelectorAll('.ccard').forEach(c => {
     const top = parseFloat(getComputedStyle(sticky).top) || 0;
     const r = sec.getBoundingClientRect(), total = sec.offsetHeight - sticky.offsetHeight;
     const p = Math.min(1, Math.max(0, (top - r.top) / total));
-    const max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    const last = track.lastElementChild, gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const max = Math.max(0, last.offsetLeft + last.offsetWidth + gutter - vp.clientWidth);
     track.style.transform = `translate3d(${(-max * p).toFixed(1)}px,0,0)`;
   };
   addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
