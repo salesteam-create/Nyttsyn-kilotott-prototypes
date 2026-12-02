@@ -1177,3 +1177,9 @@ body{overflow-x:clip}
 .xcards__track{padding:0 var(--gutter)}
 @media (max-width:990px){.xcards{height:auto}.xcards__sticky{position:static;height:auto;padding:5rem 0}.xcards__track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.xcard{scroll-snap-align:start}}
 .xcards__sticky>.container{width:100%;align-self:stretch}.xcards .sec-head--row{width:100%;justify-content:space-between}
+/* exams cards: larger type like the theme reference */
+.xcard .fcard__body{padding:4.8rem 4.4rem;gap:1.6rem}
+.xcard .fcard__body small{align-self:flex-start;font-size:1.5rem;font-weight:500;padding:.8rem 1.6rem;border:1px solid var(--line);border-radius:99px}
+.xcard .fcard__body h3{font-size:clamp(2.8rem,2.6vw,3.8rem);line-height:1.1}
+.xcard .fcard__body p{font-size:1.5rem;line-height:1.6;max-width:38rem}
+.xcard .fcard__body .btn{height:4.4rem;padding:0 2.4rem;font-size:1.45rem}
