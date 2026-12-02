@@ -1183,3 +1183,13 @@ body{overflow-x:clip}
 .xcard .fcard__body h3{font-size:clamp(2.8rem,2.6vw,3.8rem);line-height:1.1}
 .xcard .fcard__body p{font-size:1.5rem;line-height:1.6;max-width:38rem}
 .xcard .fcard__body .btn{height:4.4rem;padding:0 2.4rem;font-size:1.45rem}
+
+/* brand logo marquee (brands NyttSyn stocks) */
+.marquee--brands{padding:3.2rem 0;border-block:1px solid var(--line);background:#fff}
+.marquee--brands .marquee__track{gap:9rem;padding-right:9rem;align-items:center}
+.marquee__logo{display:inline-flex;align-items:center;height:4.4rem}
+.marquee__logo img{height:100%;width:auto;max-width:20rem;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.72;transition:opacity .3s}
+.marquee__logo:hover img{opacity:1}
+.marquee__logo img[alt="Maui Jim"]{height:130%}
+.marquee__logo img[alt="Rodenstock"]{height:75%}
+@media (max-width:990px){.marquee--brands .marquee__track{gap:5rem;padding-right:5rem}.marquee__logo{height:3.2rem}}
