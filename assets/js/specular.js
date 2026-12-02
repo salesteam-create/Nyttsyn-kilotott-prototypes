@@ -5,7 +5,7 @@
 (() => {
   const SEL = '.btn,.ccard__btn,.hero__arrow,.cats__arrow,.circle-btn,.pill';
   const PAD = 24;
-  const CFG = { intensity: 1.8, idleIntensity: .4, shineSize: 12, shineFade: 40, thickness: 1.6, glow: 1.7, proximity: 260 };
+  const CFG = { intensity: 1.2, idleIntensity: .35, shineSize: 11, shineFade: 36, thickness: 1.3, glow: 1.1, proximity: 250 };
 
   const VERTEX = `#version 300 es
 in vec2 aPosition;void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;

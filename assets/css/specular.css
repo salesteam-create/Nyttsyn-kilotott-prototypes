@@ -82,3 +82,5 @@
 .btn--outline,.pill{--sb-base-solid:#aeb4b0}
 .pill.is-active,.pcard__qv .btn{--sb-base-solid:#6e6e6e}
 .sb-gl .btn::after,.sb-gl .ccard__btn::after,.sb-gl .hero__arrow::after,.sb-gl .cats__arrow::after,.sb-gl .circle-btn::after,.sb-gl .pill::after{display:none}
+/* white shine only, on every button */
+.btn,.ccard__btn,.hero__arrow,.cats__arrow,.circle-btn,.pill,.btn--outline,.pill.is-active,.pcard__qv .btn{--sb-line:#ffffff}
