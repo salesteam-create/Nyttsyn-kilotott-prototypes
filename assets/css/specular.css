@@ -70,3 +70,15 @@
 .btn--light:hover,.btn--outline-light:hover,.ccard__btn:hover,.cats__arrow:hover,.circle-btn:not(.circle-btn--dark):hover{--sb-body:rgba(16,20,18,.42)}
 /* a touch more presence on the lit edge */
 .btn::before,.btn:hover::before,.ccard__btn::before,.hero__arrow::before,.cats__arrow::before,.circle-btn::before,.pill::before{padding:1.5px;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--sb-line) 85%,transparent))}
+
+/* ===== WebGL specular light (assets/js/specular.js) ===== */
+.sb-light{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:1;pointer-events:none;display:block}
+.sb-gl .btn::before,.sb-gl .btn:hover::before,.sb-gl .ccard__btn::before,.sb-gl .hero__arrow::before,.sb-gl .cats__arrow::before,.sb-gl .circle-btn::before,.sb-gl .pill::before{display:none}
+.sb-gl .btn,.sb-gl .ccard__btn,.sb-gl .hero__arrow,.sb-gl .cats__arrow,.sb-gl .circle-btn,.sb-gl .pill{border-color:transparent}
+/* solid base-line colour the shader draws when the light is away */
+.btn,.hero__arrow,.circle-btn--dark{--sb-base-solid:#6e6e6e}
+.btn--green{--sb-base-solid:#6f9a80}
+.btn--light,.btn--outline-light,.ccard__btn,.cats__arrow,.circle-btn:not(.circle-btn--dark){--sb-base-solid:#cfcfcf}
+.btn--outline,.pill{--sb-base-solid:#aeb4b0}
+.pill.is-active,.pcard__qv .btn{--sb-base-solid:#6e6e6e}
+.sb-gl .btn::after,.sb-gl .ccard__btn::after,.sb-gl .hero__arrow::after,.sb-gl .cats__arrow::after,.sb-gl .circle-btn::after,.sb-gl .pill::after{display:none}
