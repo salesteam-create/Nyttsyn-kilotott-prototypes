@@ -191,3 +191,32 @@ document.querySelectorAll('.ccard').forEach(c => {
   };
   addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
 })();
+
+/* reviews slider: front photo changes, back photos peek rotated */
+(() => {
+  const root = document.getElementById('reviews'); if (!root) return;
+  const R = [
+    { q: 'Finally a truly thorough eye exam. Great premises and a great selection of glasses. Highly recommended.', n: 'Ståle H.', i: ['Byhaug', 'byhaug'], img: 'assets/media/promo-card-optical.jpg?v=2' },
+    { q: 'The most spectacular glasses I have ever had. I see with more clarity, brightness and colour than ever before.', n: 'Julian', i: ['Kjerag', 'kjerag'], img: 'assets/media/promo-card-sun.jpg' },
+    { q: 'Thorough and patient with our daughter, walking her and us through every step. Modern, welcoming clinic.', n: 'Ryan S.', i: ["Children's eye exam", ''], img: 'assets/media/promo-card-exam.jpg' }
+  ];
+  const stack = root.querySelector('[data-rv-stack]');
+  stack.innerHTML = R.map((r, k) => `<div class="rv__card" data-k="${k}"><img src="${r.img}" alt="" loading="lazy"></div>`).join('');
+  const cards = [...stack.children], q = root.querySelector('[data-rv-quote]');
+  let cur = 0, timer;
+  const show = i => {
+    cur = (i + R.length) % R.length; const r = R[cur];
+    cards.forEach((c, k) => c.dataset.pos = (k - cur + R.length) % R.length);
+    q.style.opacity = 0;
+    setTimeout(() => {
+      q.textContent = r.q; root.querySelector('[data-rv-name]').textContent = r.n;
+      const it = root.querySelector('[data-rv-item]'); it.textContent = '';
+      if (r.i[1]) { it.append('Purchased: '); const a = document.createElement('a'); a.href = 'product.html?id=' + r.i[1]; a.textContent = r.i[0]; it.append(a); } else it.textContent = r.i[0];
+      q.style.opacity = 1;
+    }, 200);
+    const bar = root.querySelector('[data-rv-bar]'); bar.style.width = (100 / R.length) + '%'; bar.style.transform = `translateX(${cur * 100}%)`;
+    clearTimeout(timer); timer = setTimeout(() => show(cur + 1), 7000);
+  };
+  root.querySelectorAll('[data-rv]').forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.rv)));
+  show(0);
+})();

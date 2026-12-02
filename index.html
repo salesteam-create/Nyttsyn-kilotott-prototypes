@@ -248,7 +248,15 @@
 <!-- FAQ -->
 <section class="section" id="faq">
   <div class="container faq">
-    <div class="faq__intro reveal"><h2 class="h-lg">FAQ</h2><p>Still have questions?</p><a class="btn" href="mailto:info@nyttsyn.no">Contact us</a></div>
+    <div class="faq__intro reveal">
+      <h2 class="h-lg">Frequently asked questions</h2>
+      <p>Answers about ordering glasses and visiting the clinic.</p>
+      <div class="faq__help">
+        <img src="assets/media/cat-exam.jpg?v=3" alt="" loading="lazy">
+        <div><b>Still looking for an answer?</b><span>Our opticians reply within a day.</span></div>
+        <div class="faq__help-actions"><a class="btn btn--sm" href="mailto:info@nyttsyn.no">Contact us <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="faq__phone" href="tel:+4793210600">+47 932 10 600</a></div>
+      </div>
+    </div>
     <div class="reveal reveal-d1">
       <div class="faq__tabs"><button class="pill is-active" data-faq="shop">Shop</button><button class="pill" data-faq="clinic">Clinic</button></div>
       <div data-faq-pane="shop">
@@ -265,14 +273,19 @@
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="section" style="padding-top:2rem">
+<!-- REVIEWS (stacked photo slider, dark green) -->
+<section class="section" id="reviews">
   <div class="container">
-    <div class="sec-head sec-head--row reveal"><h2 class="h-lg">What patients say</h2><span class="gbadge"><span class="stars">★★★★★</span> Real reviews</span></div>
-    <div class="testi">
-      <article class="tcard reveal"><div class="tcard__top"><span class="stars">★★★★★</span><span class="tcard__q">“</span></div><p>Finally a truly thorough eye exam. Great premises and a great selection of glasses.</p><div class="tcard__who"><img src="assets/media/review-1.jpg" alt="" loading="lazy"><div><b>Ståle H.</b><small>Bought: <a href="product.html?id=byhaug">Byhaug</a></small></div></div></article>
-      <article class="tcard reveal reveal-d1"><div class="tcard__top"><span class="stars">★★★★★</span><span class="tcard__q">“</span></div><p>The most spectacular glasses I have ever had. I see with more clarity than ever before.</p><div class="tcard__who"><img src="assets/media/review-2.jpg" alt="" loading="lazy"><div><b>Julian</b><small>Bought: <a href="product.html?id=kjerag">Kjerag</a></small></div></div></article>
-      <article class="tcard reveal reveal-d2"><div class="tcard__top"><span class="stars">★★★★★</span><span class="tcard__q">“</span></div><p>Thorough and patient with our daughter, explaining every step. We couldn't recommend him more.</p><div class="tcard__who"><img src="assets/media/review-3.jpg" alt="" loading="lazy"><div><b>Ryan S.</b><small>Children's eye exam</small></div></div></article>
+    <div class="rv reveal">
+      <div class="rv__stack" data-rv-stack></div>
+      <div class="rv__body">
+        <svg class="rv__mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20Q0 5 14 0l3 5Q9 9 9 18h9v18H0Zm28 0V20Q28 5 42 0l3 5q-8 4-8 13h9v18H28Z"/></svg>
+        <div class="rv__stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote class="rv__quote" data-rv-quote></blockquote>
+        <div class="rv__who"><span class="rv__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><b data-rv-name></b></div>
+        <div class="rv__item" data-rv-item></div>
+        <div class="rv__nav"><button data-rv="-1" aria-label="Previous review"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="rv__bar"><i data-rv-bar></i></span><button data-rv="1" aria-label="Next review"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
     </div>
   </div>
 </section>
