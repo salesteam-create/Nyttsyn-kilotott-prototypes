@@ -992,3 +992,4 @@ body[data-popup="off"] .sidetab{display:none}
 .look__cap h3{font-size:2.8rem}
 .hero__text{font-size:1.7rem}
 [hidden]{display:none!important}
+.eyebrow,.pcard__vendor,.pinfo__vendor,.mega__col h4,.cat-card__tag,.promo__badge{letter-spacing:0}
