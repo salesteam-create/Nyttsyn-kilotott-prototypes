@@ -1194,3 +1194,8 @@ body{overflow-x:clip}
 .marquee__logo img[alt="Rodenstock"]{height:75%}
 @media (max-width:990px){.marquee--brands .marquee__track{gap:5rem;padding-right:5rem}.marquee__logo{height:3.2rem}}
 .xcards__sticky{background-image:url(../media/bg-wave.jpg)}
+/* brand marquee: dark band, gap above, flush with the section below (theme style) */
+.marquee--brands{background:#16181a;border:0;margin-top:6rem;padding:3rem 0}
+.marquee--brands .marquee__logo img{filter:grayscale(1) brightness(0) invert(1);opacity:.62}
+.marquee--brands .marquee__logo:hover img{opacity:.95}
+.marquee--brands+.xcards{margin-top:0}
