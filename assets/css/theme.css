@@ -1099,3 +1099,5 @@ body{overflow-x:clip}
 .hero__slide:nth-child(3) .hero__media::after{background:linear-gradient(90deg,rgba(8,16,12,.68) 0%,rgba(8,16,12,.42) 45%,rgba(8,16,12,.25) 100%)}
 /* darker countdown boxes on photo banners */
 .cbanner .cd__u{background:rgba(12,16,14,.55);border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* promo cards: buttons always visible (hover reveal removed) */
+@media (hover:hover) and (min-width:991px){.promo h3,.promo:hover h3{transform:none}.promo .btn,.promo:hover .btn{opacity:1;transform:none}}
