@@ -1067,3 +1067,4 @@ body{overflow-x:clip}
 }
 .fc__img{transform:translateY(40px) scale(.85)}
 .fc{height:560vh}
+.promo__badge{background:rgba(16,20,18,.32);border-color:rgba(255,255,255,.35);color:#fff}
