@@ -26,7 +26,7 @@ $('[data-feed]').innerHTML = feed.map(([v, id, views], i) => { const p = NS.byId
 $$('.reel__mute').forEach(b => b.addEventListener('click', () => { const v = b.parentElement.querySelector('video'); v.muted = !v.muted; b.innerHTML = ic(v.muted ? 'vol' : 'volon'); }));
 
 /* ---------- social ---------- */
-$('[data-social]').innerHTML = Array.from({ length: 8 }, (_, i) => `<a class="social-tile" href="#"><img src="${NS.media}social-${i + 1}.jpg" alt="" loading="lazy">${ic('ig')}</a>`).join('');
+const socialEl = $('[data-social]'); if (socialEl) socialEl.innerHTML = Array.from({ length: 8 }, (_, i) => `<a class="social-tile" href="#"><img src="${NS.media}social-${i + 1}.jpg" alt="" loading="lazy">${ic('ig')}</a>`).join('');
 
 /* ---------- bundle builder ---------- */
 const bundleIds = ['hillevag', 'madla', 'storhaug', 'hafrsfjord', 'lysefjord', 'preikestolen', 'kjerag', 'sola', 'eiganes', 'ulsnes'];
