@@ -1245,3 +1245,4 @@ body{overflow-x:clip}
 @media (max-width:990px){.rv{grid-template-columns:1fr;gap:4rem;padding:5rem 2.4rem}.rv__stack{max-width:28rem;margin:0 auto}}
 .rv__card img{object-position:60% 30%}
 .rv__card img{object-position:50% 40%}
+.hero__duo{max-width:84rem;gap:3.6rem}

@@ -81,7 +81,7 @@ const FREE_SHIP = 1500;
 /* ---------------- shared markup ---------------- */
 const shopLinks = [
   ['All eyewear','collection.html'],['Optical','collection.html?type=optical'],['Sunglasses','collection.html?type=sun'],
-  ['Prescription sunglasses','collection.html?type=sun&rx=1'],['New in','collection.html?sort=new'],['Sale','collection.html?sale=1']
+  ['Prescription sunglasses','collection.html?type=sun&rx=1'],['Eye care','collection.html?type=care'],['New in','collection.html?sort=new'],['Sale','collection.html?sale=1']
 ];
 const shapeLinks = ['Round','Square','Rectangle','Browline'];
 const clinicLinks = [
@@ -130,7 +130,7 @@ function headerHTML() {
       <div class="nav__item"><a class="nav__link" href="collection.html">Eyewear ${ic('chev')}</a>${megaShop()}</div>
       <div class="nav__item"><a class="nav__link" href="collection.html?type=sun">Sunglasses</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#clinic">Clinic ${ic('chev')}</a>${megaClinic()}</div>
-      <div class="nav__item"><a class="nav__link" href="index.html#clinic">Contact lenses</a></div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?type=care">Eye care</a></div>
       <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Sale <span class="nav__tag">-20%</span></a></div>
     </nav>
     <button class="hicon burger" data-open="mmenu" aria-label="Menu">${ic('menu')}</button>
@@ -254,8 +254,8 @@ NS.card = (p, opts = {}) => {
 function saveCart() { store.set('cart', NS.cart); renderCart(); }
 NS.addToCart = (id, o = {}) => {
   const p = NS.byId(id); if (!p) return;
-  const color = o.color || p.colors[0];
-  const lens = o.lens || (p.type === 'sun' ? NS.lensOptions.sun[0] : NS.lensOptions.optical[0]);
+  const color = o.color || p.colors[0] || '';
+  const lens = o.lens || NS.lensOptions[p.type][0];
   const key = [id, color, lens.id, o.rx || ''].join('|');
   const ex = NS.cart.find(i => i.key === key);
   if (ex) ex.qty += o.qty || 1;
@@ -275,7 +275,7 @@ function renderCart() {
   list.innerHTML = NS.cart.map((i, k) => {
     const p = NS.byId(i.id);
     return `<div class="citem"><a class="citem__img" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt=""></a>
-      <div class="citem__info"><b>${esc(p.name)}</b><small>${esc(i.color)} · ${esc(i.lens.name)}${i.lens.price ? ' (+' + kr(i.lens.price) + ')' : ''}</small>${i.rx ? `<small>${esc(i.rx)}</small>` : ''}
+      <div class="citem__info"><b>${esc(p.name)}</b><small>${p.type === 'care' ? 'Eye care' : `${esc(i.color)} · ${esc(i.lens.name)}${i.lens.price ? ' (+' + kr(i.lens.price) + ')' : ''}`}</small>${i.rx ? `<small>${esc(i.rx)}</small>` : ''}
         <div class="citem__row"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Decrease">${ic('minus','icon-sm')}</button><input value="${i.qty}" readonly aria-label="Quantity"><button data-q="${k}" data-d="1" aria-label="Increase">${ic('plus','icon-sm')}</button></div><b>${kr(lineTotal(i))}</b></div>
         <button class="citem__rm" data-rm="${k}">Remove</button></div></div>`;
   }).join('');
@@ -287,8 +287,8 @@ function renderCart() {
   const ups = $('[data-upsell]');
   if (count) {
     const inCart = NS.cart.map(i => i.id);
-    const recs = NS.products.filter(p => !inCart.includes(p.id)).slice(0, 2);
-    ups.innerHTML = `<h5>You may also like</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Add</button></div>`).join('') +
+    const recs = NS.products.filter(p => p.type === 'care' && !inCart.includes(p.id)).slice(0, 3);
+    ups.innerHTML = `<h5>Care for your eyes &amp; glasses</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Add</button></div>`).join('') +
       `<div class="upsell__item" style="background:var(--bg-cream);border-color:transparent">${ic('eyecheck')}<div><b>Need a new prescription?</b>Book an eye exam.</div><a class="btn btn--xs btn--green" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div>`;
   } else ups.innerHTML = '';
 }
@@ -359,7 +359,7 @@ function renderSearch(q = '') {
   q = q.trim().toLowerCase();
   const res = $('[data-search-res]'), h = $('[data-search-h]');
   let list = NS.products;
-  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
+  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : p.type === 'care' ? 'eye care cleaning drops case' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
   const svc = q ? NS.services.filter(s => s.name.toLowerCase().includes(q)) : [];
   h.textContent = q ? `${list.length + svc.length} results for “${q}”` : 'Most popular';
   res.innerHTML = svc.map(s => `<a class="mega__card" href="index.html#clinic"><div class="media"><img src="${s.img}" alt=""></div><b>${s.name}</b><span>Clinic</span></a>`).join('') +

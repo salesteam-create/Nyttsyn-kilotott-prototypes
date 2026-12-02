@@ -25,7 +25,18 @@ NS.products = [
   {id:'hafrsfjord', name:'Hafrsfjord', vendor:'NyttSyn Studio', type:'sun', shape:'Round', material:'Metal', colors:['Silver','Gold'], price:2390, compare:2790, badge:'sale', feat:['UV400','Gradient lenses'], size:'50-21-145', weight:'19 g', face:['Square','Oval'], rating:4.8, reviews:33},
   {id:'revtangen', name:'Revtangen', vendor:'Atelier Nord', type:'sun', shape:'Browline', material:'Acetate', colors:['Black','Tortoise'], price:2890, feat:['UV400','Gradient lenses'], size:'55-18-145', weight:'21 g', face:['Round','Oval','Heart'], rating:5.0, reviews:15}
 ];
+/* eye care products (images: assets/media/care-NN.jpg) */
+const CARE = [
+  {id:'clear-spray', name:'Clear Lens Spray', desc:'Streak-free cleaning spray for all lens coatings. 30 ml.', price:149, feat:['All coatings','30 ml'], badge:'new'},
+  {id:'micro-cloth', name:'Microfibre Cloth', desc:'Ultra-soft cloth that lifts smudges without scratching.', price:99, feat:['Washable','Scratch-free']},
+  {id:'hard-case', name:'Signature Case', desc:'Slim hard case that protects your frames on the go.', price:299, feat:['Hard shell','Fits most frames']},
+  {id:'hydra-drops', name:'Hydra Eye Drops', desc:'Preservative-free drops for tired, dry eyes. 10 ml.', price:189, feat:['Preservative-free','10 ml']},
+  {id:'lens-solution', name:'Contact Lens Solution', desc:'All-in-one solution to clean, rinse and store soft lenses.', price:179, feat:['All-in-one','360 ml']},
+  {id:'warm-mask', name:'Warm Eye Mask', desc:'Reusable warm compress that soothes dry eyes.', price:349, feat:['Reusable','Dry eye relief']}
+];
+CARE.forEach((c,i)=>NS.products.push(Object.assign({vendor:'NyttSyn Care', type:'care', colors:[], rating:4.8, reviews:12+i*7, img:[M+`care-${String(i+1).padStart(2,'0')}.jpg?v=1`]}, c)));
 NS.products.forEach((p,i)=>{
+  if (p.type === 'care') { p.img = [p.img[0], p.img[0]]; return; }
   const n=String(i+1).padStart(2,'0');
   p.img=[M+`p${n}-a.jpg?v=3`,M+`p${n}-b.jpg?v=3`];
   p.desc = p.type==='sun'
@@ -35,6 +46,7 @@ NS.products.forEach((p,i)=>{
 NS.byId = id => NS.products.find(p=>p.id===id);
 
 NS.lensOptions = {
+  care:[{id:'plano', name:'Standard', desc:'', price:0}],
   optical:[
     {id:'frame', name:'Frame only', desc:'No lenses.', price:0},
     {id:'single', name:'Single vision', desc:'Distance or reading.', price:990},

@@ -18,18 +18,18 @@ NS.renderPDP = (el, p, { full = false } = {}) => {
       </div>
     </div>
     <div class="pinfo reveal reveal-d1">
-      <span class="pinfo__vendor">${esc(p.vendor)} · ${p.type === 'sun' ? 'Sunglasses' : 'Optical'}</span>
+      <span class="pinfo__vendor">${esc(p.vendor)} · ${p.type === 'sun' ? 'Sunglasses' : p.type === 'care' ? 'Eye care' : 'Optical'}</span>
       <${H} class="pinfo__title">${esc(p.name)}</${H}>
       <div class="pinfo__rating"><span class="stars">★★★★★</span>${p.rating} · ${p.reviews} reviews</div>
       <div class="price" data-pprice></div>
       <p class="pinfo__desc">${esc(p.desc)}</p>
       ${p.badge === 'sale' ? `<div class="deal"><div class="deal__l"><b>Deal ends soon</b><span class="deal__code">SUN20 <button data-copy="SUN20">Copy</button></span></div><div data-countdown="2" data-short="1" class="cd--dark cd--sm"></div></div>` : ''}
-      ${full ? `<div class="vto">${ic('camera')}<div><b>Virtual try-on</b></div><button class="btn btn--xs btn--outline" data-vto>Try</button></div>` : ''}
-      <div class="opt"><div class="opt__label"><span>Colour: <b data-pcolor>${p.colors[0]}</b></span></div>
+      ${full && p.type !== 'care' ? `<div class="vto">${ic('camera')}<div><b>Virtual try-on</b></div><button class="btn btn--xs btn--outline" data-vto>Try</button></div>` : ''}
+      <div class="opt" ${p.colors.length ? '' : 'hidden'}><div class="opt__label"><span>Colour: <b data-pcolor>${p.colors[0]}</b></span></div>
         <div class="swatches">${p.colors.map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" data-pcsw="${c}" aria-label="${c}"></button>`).join('')}</div></div>
-      ${full ? `<div class="opt"><div class="opt__label"><span>Size: <b>${p.size}</b></span><a href="#" data-sizeguide>Size guide</a></div>
+      ${full && p.size ? `<div class="opt"><div class="opt__label"><span>Size: <b>${p.size}</b></span><a href="#" data-sizeguide>Size guide</a></div>
         <div class="size-guide" data-sg hidden><div><b>${p.size.split('-')[0]}</b><small>Lens mm</small></div><div><b>${p.size.split('-')[1]}</b><small>Bridge mm</small></div><div><b>${p.size.split('-')[2]}</b><small>Temple mm</small></div></div></div>` : ''}
-      <div class="opt"><div class="opt__label"><span>Lenses</span></div>
+      <div class="opt" ${p.type === 'care' ? 'hidden' : ''}><div class="opt__label"><span>Lenses</span></div>
         <div class="lens-opts">${lenses.map((l, i) => `<button class="lens ${i ? '' : 'is-active'}" data-lens="${l.id}"><span class="lens__radio"></span><span class="lens__txt"><b>${l.name}</b><small>${l.desc}</small></span><span class="lens__price">${l.price ? '+' + kr(l.price) : 'Included'}</span></button>`).join('')}</div>
         <div class="rx" data-rx>
           <div class="rx__tabs"><button class="pill is-active" data-rxt="0">Enter prescription</button><button class="pill" data-rxt="1">Upload</button><button class="pill" data-rxt="2">Need an eye exam</button></div>
