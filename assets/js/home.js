@@ -5,7 +5,7 @@ const { ic, esc, kr } = NS;
 
 /* ---------- product grids ---------- */
 $('[data-grid="best"]').innerHTML = ['preikestolen', 'lysefjord', 'sola', 'kjerag'].map(id => NS.card(NS.byId(id))).join('');
-$('[data-grid="look"]').innerHTML = ['sola', 'ulsnes', 'hafrsfjord', 'revtangen'].map(id => NS.card(NS.byId(id), { feat: false })).join('');
+const lookEl = $('[data-grid="look"]'); if (lookEl) lookEl.innerHTML = ['sola', 'ulsnes', 'hafrsfjord', 'revtangen'].map(id => NS.card(NS.byId(id), { feat: false })).join('');
 
 /* look hotspot card */
 $$('[data-look]').forEach(s => { const p = NS.byId(s.dataset.look); s.insertAdjacentHTML('beforeend', `<a class="spot__card" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt=""><span><b>${esc(p.name)}</b><span>${kr(p.price)}</span></span></a>`); });
