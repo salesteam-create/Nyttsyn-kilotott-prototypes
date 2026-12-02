@@ -10,14 +10,14 @@ NS.colors = {
 };
 
 NS.products = [
-  {id:'lysefjord', name:'Lysefjord', vendor:'NyttSyn Studio', type:'optical', shape:'Round', material:'Acetate', colors:['Black','Crystal'], price:2490, badge:'new', feat:['Handmade acetate','Rx ready'], size:'49-21-145', weight:'24 g', face:['Square','Heart'], rating:4.9, reviews:38},
-  {id:'byhaug', name:'Byhaug', vendor:'Atelier Nord', type:'optical', shape:'Round', material:'Acetate', colors:['Black','Grey'], price:1990, feat:['Slim acetate','Progressive ready'], size:'48-21-145', weight:'18 g', face:['Square','Oval'], rating:4.8, reviews:17},
-  {id:'eiganes', name:'Eiganes', vendor:'Atelier Nord', type:'optical', shape:'Round', material:'Acetate', colors:['Black','Silver'], price:2190, badge:'new', feat:['Clear acetate','Rx ready'], size:'50-20-145', weight:'22 g', face:['Square','Heart'], rating:4.8, reviews:19},
+  {id:'lysefjord', name:'Lysefjord', vendor:'NyttSyn Studio', type:'optical', shape:'Round', material:'Acetate', colors:['Black','Silver'], price:2490, badge:'new', feat:['Handmade acetate','Rx ready'], size:'49-21-145', weight:'24 g', face:['Square','Heart'], rating:4.9, reviews:38},
+  {id:'byhaug', name:'Byhaug', vendor:'Atelier Nord', type:'optical', shape:'Rectangle', material:'Acetate', colors:['Grey','Black'], price:1990, feat:['Slim acetate','Progressive ready'], size:'48-21-145', weight:'18 g', face:['Square','Oval'], rating:4.8, reviews:17},
+  {id:'eiganes', name:'Eiganes', vendor:'Atelier Nord', type:'optical', shape:'Square', material:'Acetate', colors:['Black','Grey'], price:2190, badge:'new', feat:['Clear acetate','Rx ready'], size:'50-20-145', weight:'22 g', face:['Square','Heart'], rating:4.8, reviews:19},
   {id:'kjerag', name:'Kjerag', vendor:'Atelier Nord', type:'optical', shape:'Round', material:'Titanium', colors:['Black','Gold'], price:3490, feat:['Titanium','12 grams'], size:'47-22-140', weight:'12 g', face:['Square','Oval'], rating:5.0, reviews:21},
   {id:'hillevag', name:'Hillevåg', vendor:'NyttSyn Studio', type:'optical', shape:'Round', material:'Titanium', colors:['Black','Gold'], price:2990, feat:['Thin titanium','Hypoallergenic'], size:'51-19-140', weight:'10 g', face:['Square','Heart','Oval'], rating:4.9, reviews:23},
   {id:'storhaug', name:'Storhaug', vendor:'Atelier Nord', type:'optical', shape:'Round', material:'Metal', colors:['Black','Silver'], price:2290, feat:['Thin metal','Flexible'], size:'50-20-145', weight:'13 g', face:['Round','Square'], rating:4.9, reviews:26},
   {id:'vagen', name:'Vågen', vendor:'NyttSyn Studio', type:'optical', shape:'Square', material:'Acetate', colors:['Black','Grey'], price:2190, feat:['Italian acetate','Rx ready'], size:'52-19-145', weight:'25 g', face:['Round','Oval'], rating:4.6, reviews:44},
-  {id:'tungenes', name:'Tungenes', vendor:'Atelier Nord', type:'optical', shape:'Rectangle', material:'Acetate', colors:['Black','Havana'], price:2390, feat:['Patterned temples','Progressive ready'], size:'54-18-145', weight:'27 g', face:['Round','Oval'], rating:4.7, reviews:12},
+  {id:'tungenes', name:'Tungenes', vendor:'Atelier Nord', type:'sun', shape:'Round', material:'Acetate', colors:['Havana','Black'], price:2390, feat:['UV400','Polarised'], size:'54-18-145', weight:'27 g', face:['Round','Oval'], rating:4.7, reviews:12},
   {id:'madla', name:'Madla', vendor:'NyttSyn Studio', type:'sun', shape:'Square', material:'Acetate', colors:['Green','Black'], price:1990, feat:['UV400','G-15 lenses'], size:'54-19-145', weight:'30 g', face:['Round','Oval'], rating:4.6, reviews:41},
   {id:'preikestolen', name:'Preikestolen', vendor:'NyttSyn Studio', type:'sun', shape:'Square', material:'Acetate', colors:['Tortoise','Havana','Black'], price:2790, compare:3290, badge:'sale', feat:['UV400','Polarised'], size:'52-20-145', weight:'31 g', face:['Round','Oval'], rating:4.8, reviews:52},
   {id:'sola', name:'Sola', vendor:'NyttSyn Studio', type:'sun', shape:'Round', material:'Metal', colors:['Gold','Rose'], price:2190, feat:['UV400','G-15 lenses'], size:'58-14-140', weight:'22 g', face:['Square','Heart','Oval'], rating:4.7, reviews:64},
@@ -27,7 +27,7 @@ NS.products = [
 ];
 NS.products.forEach((p,i)=>{
   const n=String(i+1).padStart(2,'0');
-  p.img=[M+`p${n}-a.jpg`,M+`p${n}-b.jpg`];
+  p.img=[M+`p${n}-a.jpg?v=3`,M+`p${n}-b.jpg?v=3`];
   p.desc = p.type==='sun'
     ? `${p.material} sunglasses with UV400. Available with your prescription.`
     : `A ${p.shape.toLowerCase()} ${p.material.toLowerCase()} frame. Lenses fitted to your prescription, adjustments free in store.`;
