@@ -57,10 +57,10 @@
   const id = new URLSearchParams(location.search).get('id') || 'lysefjord';
   const p = NS.byId(id) || NS.products[0];
   document.title = p.name + ' – NyttSyn';
-  $('[data-crumbs]').innerHTML = `<a href="index.html">Home</a><span>/</span><a href="collection.html?type=${p.type}">${p.type === 'sun' ? 'Sunglasses' : 'Optical'}</a><span>/</span><span>${NS.esc(p.name)}</span>`;
+  $('[data-crumbs]').innerHTML = `<a href="index.html">Home</a><span>/</span><a href="collection.html?type=${p.type}">${p.type === 'sun' ? 'Sunglasses' : p.type === 'care' ? 'Eye care' : 'Optical'}</a><span>/</span><span>${NS.esc(p.name)}</span>`;
   NS.renderPDP($('[data-pdp]'), p, { full: true });
   $('[data-desc]').innerHTML = `<p>${NS.esc(p.desc)} ${p.feat.join(' · ')}.</p>`;
-  const spec = [['Type', p.type === 'sun' ? 'Sunglasses' : 'Optical'], ['Shape', p.shape], ['Material', p.material], ['Size', p.size + ' mm'], ['Weight', p.weight], ['Face shape', p.face.join(', ')]];
+  const spec = p.type === 'care' ? [['Type', 'Eye care'], ['Use', p.feat.join(' · ')]] : [['Type', p.type === 'sun' ? 'Sunglasses' : 'Optical'], ['Shape', p.shape], ['Material', p.material], ['Size', p.size + ' mm'], ['Weight', p.weight], ['Face shape', p.face.join(', ')]];
   $('[data-spec]').innerHTML = spec.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
   const rel = NS.products.filter(x => x.id !== p.id).sort((a, b) => (b.type === p.type) - (a.type === p.type)).slice(0, 8);
   $('[data-related]').innerHTML = rel.map(x => NS.card(x)).join('');

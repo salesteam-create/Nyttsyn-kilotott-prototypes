@@ -31,8 +31,7 @@ const CARE = [
   {id:'micro-cloth', name:'Microfibre Cloth', desc:'Ultra-soft cloth that lifts smudges without scratching.', price:99, feat:['Washable','Scratch-free']},
   {id:'hard-case', name:'Signature Case', desc:'Slim hard case that protects your frames on the go.', price:299, feat:['Hard shell','Fits most frames']},
   {id:'hydra-drops', name:'Hydra Eye Drops', desc:'Preservative-free drops for tired, dry eyes. 10 ml.', price:189, feat:['Preservative-free','10 ml']},
-  {id:'lens-solution', name:'Contact Lens Solution', desc:'All-in-one solution to clean, rinse and store soft lenses.', price:179, feat:['All-in-one','360 ml']},
-  {id:'warm-mask', name:'Warm Eye Mask', desc:'Reusable warm compress that soothes dry eyes.', price:349, feat:['Reusable','Dry eye relief']}
+  {id:'lens-wipes', name:'Lens Wipes', desc:'Individually wrapped wipes for glasses, screens and sunglasses.', price:129, feat:['30 wipes','On the go']}
 ];
 CARE.forEach((c,i)=>NS.products.push(Object.assign({vendor:'NyttSyn Care', type:'care', colors:[], rating:4.8, reviews:12+i*7, img:[M+`care-${String(i+1).padStart(2,'0')}.jpg?v=1`]}, c)));
 NS.products.forEach((p,i)=>{

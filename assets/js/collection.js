@@ -49,7 +49,7 @@ const apply = () => {
   const res = $('[data-results]');
   res.style.setProperty('--cols', cols);
   const items = list.slice(0, shown).map(p => NS.card(p));
-  if (items.length > 4 && !f.wish) items.splice(4, 0, `<div class="coll-banner"><img src="${NS.media}promo-sun.jpg" alt=""><span class="eyebrow">New</span><h3>Prescription sunglasses</h3><a class="btn btn--light btn--sm" href="collection.html?type=sun&rx=1">Shop now</a></div>`);
+  if (items.length > 4 && !f.wish && !(f.type.length === 1 && f.type[0] === 'care')) items.splice(4, 0, `<div class="coll-banner"><img src="${NS.media}promo-sun.jpg" alt=""><span class="eyebrow">New</span><h3>Prescription sunglasses</h3><a class="btn btn--light btn--sm" href="collection.html?type=sun&rx=1">Shop now</a></div>`);
   res.innerHTML = items.join('') || `<div class="coll-empty" style="grid-column:1/-1"><h3 class="h-sm" style="margin-bottom:1rem">No results</h3><button class="btn btn--sm" style="margin-top:2rem" data-clear>Clear filters</button></div>`;
   const more = $('[data-more]');
   more.innerHTML = list.length > shown ? `<p>${Math.min(shown, list.length)} of ${list.length}</p><div class="bar"><i style="width:${shown / list.length * 100}%"></i></div><button class="btn btn--outline" data-loadmore>Load more</button>` : '';
