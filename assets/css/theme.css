@@ -1075,3 +1075,17 @@ body{overflow-x:clip}
   .promo:hover h3{transform:none}
   .promo:hover .btn{opacity:1;transform:none}
 }
+
+/* ===== Bundle cards: compact, left-aligned ===== */
+.bundle__card .pcard__media{aspect-ratio:1/1}
+.bcard{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem .2rem 0;text-align:left}
+.bcard__vendor{font-size:1.05rem;font-weight:600;text-transform:uppercase;color:var(--ink-2)}
+.bcard__row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:0}
+.bcard__name{font-weight:500;font-size:1.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcard__name:hover{text-decoration:underline;text-underline-offset:3px}
+.bcard__price{font-size:1.4rem;white-space:nowrap}
+.bcard__price b{font-weight:500}.bcard__price s{color:var(--ink-2);font-size:1.25rem}.bcard__price .sale{color:var(--sale)}
+.bcard .swatches{margin:0;gap:.5rem}
+.bcard .sw{width:1.8rem;height:1.8rem}
+.bcard .bundle__add{height:3rem;padding:0 1.3rem;font-size:1.25rem;width:auto;margin:0;flex:none}
+.bcard__row+.bcard__row{margin-top:.4rem}

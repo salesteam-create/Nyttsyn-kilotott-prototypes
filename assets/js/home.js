@@ -33,11 +33,13 @@ const bundleIds = ['lysefjord', 'preikestolen', 'kjerag', 'sola', 'eiganes', 'ul
 const pick = [];
 const MAX = 2, OFF = .2;
 $('[data-bundle-list]').innerHTML = bundleIds.map(id => { const p = NS.byId(id); return `<div class="pcard bundle__card" data-pid="${p.id}">
-  <a class="pcard__media" href="product.html?id=${p.id}"><img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy">
-  <div class="pcard__feat"><div>${p.feat.concat(p.feat).map(f => `<span>${f}</span>`).join('')}</div></div></a>
-  <div class="pcard__body"><span class="pcard__vendor">${esc(p.vendor)}</span><a class="pcard__title" href="product.html?id=${p.id}">${esc(p.name)}</a><div class="price">${p.compare ? `<s>${kr(p.compare)}</s><span class="sale">${kr(p.price)}</span>` : kr(p.price)}</div></div>
-  <select class="bundle__select" aria-label="Colour">${p.colors.map(c => `<option>${c}</option>`).join('')}</select>
-  <button class="btn btn--sm bundle__add" data-bundle="${p.id}">${ic('plus','icon-sm')} Add</button></div>`; }).join('');
+  <a class="pcard__media" href="product.html?id=${p.id}"><img class="main" src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.img[1]}" alt="" loading="lazy"></a>
+  <div class="bcard">
+    <span class="bcard__vendor">${esc(p.vendor)}</span>
+    <div class="bcard__row"><a class="bcard__name" href="product.html?id=${p.id}">${esc(p.name)}</a><span class="bcard__price">${p.compare ? `<s>${kr(p.compare)}</s> <b class="sale">${kr(p.price)}</b>` : `<b>${kr(p.price)}</b>`}</span></div>
+    <div class="bcard__row"><div class="swatches" role="radiogroup" aria-label="Colour">${p.colors.map((c, i) => `<button class="sw ${i ? '' : 'is-active'}" style="--c:${NS.colors[c]}" data-c="${c}" title="${c}" aria-label="${c}"></button>`).join('')}</div>
+      <button class="btn btn--xs bundle__add" data-bundle="${p.id}">${ic('plus','icon-sm')} Add</button></div>
+  </div></div>`; }).join('');
 const renderBundle = () => {
   const slots = $('[data-bundle-slots]');
   slots.innerHTML = Array.from({ length: MAX }, (_, i) => { const it = pick[i]; if (!it) return `<div class="bslot"><div class="bslot__img"></div><div class="bslot__lines"><i></i><i></i></div></div>`; const p = NS.byId(it.id);
@@ -51,7 +53,7 @@ const renderBundle = () => {
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-bundle]'), r = e.target.closest('[data-brm]'), c = e.target.closest('[data-bundle-cart]');
-  if (a) { const id = a.dataset.bundle; const ix = pick.findIndex(i => i.id === id); if (ix > -1) pick.splice(ix, 1); else { if (pick.length >= MAX) { NS.toast('Bundle full: remove one to swap'); return; } pick.push({ id, color: a.parentElement.querySelector('select').value }); } renderBundle(); }
+  if (a) { const id = a.dataset.bundle; const ix = pick.findIndex(i => i.id === id); if (ix > -1) pick.splice(ix, 1); else { if (pick.length >= MAX) { NS.toast('Bundle full: remove one to swap'); return; } pick.push({ id, color: a.closest('.bundle__card').querySelector('.sw.is-active').dataset.c }); } renderBundle(); }
   if (r) { pick.splice(+r.dataset.brm, 1); renderBundle(); }
   if (c && pick.length === MAX) { pick.forEach(i => NS.addToCart(i.id, { color: i.color, silent: true })); pick.length = 0; renderBundle(); NS.toast('Bundle added to cart (-20% at checkout)'); NS.openPanel('cart'); }
 });
