@@ -29,7 +29,7 @@ $$('.reel__mute').forEach(b => b.addEventListener('click', () => { const v = b.p
 $('[data-social]').innerHTML = Array.from({ length: 8 }, (_, i) => `<a class="social-tile" href="#"><img src="${NS.media}social-${i + 1}.jpg" alt="" loading="lazy">${ic('ig')}</a>`).join('');
 
 /* ---------- bundle builder ---------- */
-const bundleIds = ['lysefjord', 'preikestolen', 'kjerag', 'sola', 'eiganes', 'ulsnes', 'hillevag', 'madla', 'storhaug', 'hafrsfjord'];
+const bundleIds = ['hillevag', 'madla', 'storhaug', 'hafrsfjord', 'lysefjord', 'preikestolen', 'kjerag', 'sola', 'eiganes', 'ulsnes'];
 const pick = [];
 const MAX = 2, OFF = .2;
 $('[data-bundle-list]').innerHTML = bundleIds.map(id => { const p = NS.byId(id); return `<div class="pcard bundle__card" data-pid="${p.id}">
