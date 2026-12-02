@@ -168,3 +168,16 @@ document.querySelectorAll('.ccard').forEach(c => {
   };
   addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
 })();
+
+/* exams & treatment: cards drift left as the section scrolls through the viewport */
+(() => {
+  const sec = document.getElementById('xcards'); if (!sec) return;
+  const track = sec.querySelector('.xcards__track'), vp = sec.querySelector('.xcards__viewport');
+  const run = () => {
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    const max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    track.style.transform = `translate3d(${(-max * p).toFixed(1)}px,0,0)`;
+  };
+  addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+})();

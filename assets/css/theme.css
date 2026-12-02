@@ -1155,3 +1155,13 @@ body{overflow-x:clip}
 .footer li[style*="display:flex"]{align-items:flex-start;gap:1.2rem;line-height:1.6;margin-bottom:1.2rem}
 .footer li[style*="display:flex"] .icon{width:1.6rem;height:1.6rem;flex:0 0 1.6rem;margin-top:.32rem}
 .footer li[style*="display:flex"] a,.footer li[style*="display:flex"] span{display:block}
+
+/* ===== Exams & treatment: glass background, cards drift sideways with scroll ===== */
+.xcards{position:relative;padding:7rem 0 8rem;background:url(../media/bg-glass.jpg) center/cover no-repeat;overflow:hidden;margin:4rem 0}
+.xcards .sec-head{margin-bottom:4rem}
+.xcards__viewport{overflow:hidden}
+.xcards__track{display:flex;gap:2.4rem;padding:0 var(--gutter);will-change:transform}
+.xcard.fcard{flex:0 0 min(46vw,72rem);background:#fff;min-height:36rem;box-shadow:0 30px 60px -40px rgba(20,40,60,.35)}
+.xcard .fcard__body{padding:3.6rem 3.2rem}
+.xcard .fcard__body h3{font-size:2.6rem}
+@media (max-width:990px){.xcard.fcard{flex-basis:84vw;grid-template-columns:1fr;min-height:0}.xcard .fcard__media{aspect-ratio:16/10}}
