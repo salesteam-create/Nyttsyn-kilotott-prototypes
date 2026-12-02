@@ -505,8 +505,9 @@ function boot() {
 
   // side tab + popup (once per session)
   const st = $('#sidetab'); $('.x', st).addEventListener('click', () => st.classList.add('gone'));
-  if (!sessionStorage.getItem('ns_popup') && document.body.dataset.popup !== 'off') {
-    setTimeout(() => { if (!openId) { openPanel('popup'); sessionStorage.setItem('ns_popup', 1); } }, 9000);
+  let seen = false; try { seen = !!sessionStorage.getItem('ns_popup'); } catch {}
+  if (!seen && document.body.dataset.popup !== 'off') {
+    setTimeout(() => { if (!openId) { openPanel('popup'); try { sessionStorage.setItem('ns_popup', 1); } catch {} } }, 9000);
   }
 
   NS.initCarousels(); NS.initCountdowns(); NS.initReveal(); NS.initVideos(); NS.initSpots(); NS.initAcc();
