@@ -1165,3 +1165,6 @@ body{overflow-x:clip}
 .xcard .fcard__body{padding:3.6rem 3.2rem}
 .xcard .fcard__body h3{font-size:2.6rem}
 @media (max-width:990px){.xcard.fcard{flex-basis:84vw;grid-template-columns:1fr;min-height:0}.xcard .fcard__media{aspect-ratio:16/10}}
+/* exams & treatment: full screen height, content centred */
+.xcards{min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:0;padding:6rem 0}
+.xcard.fcard{min-height:min(52vh,48rem)}
