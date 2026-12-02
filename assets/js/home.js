@@ -12,7 +12,7 @@ $$('[data-look]').forEach(s => { const p = NS.byId(s.dataset.look); s.insertAdja
 
 /* ---------- featured product + compare ---------- */
 const fp = $('[data-featured]'); NS.renderPDP(fp, NS.byId(fp.dataset.featured));
-const cmp = $('[data-compare]'); NS.renderCompare(cmp, cmp.dataset.compare.split(','));
+const cmp = $('[data-compare]'); if (cmp) NS.renderCompare(cmp, cmp.dataset.compare.split(','));
 
 /* ---------- marquees: duplicate content for seamless loop ---------- */
 $$('[data-marquee]').forEach(t => { t.innerHTML += t.innerHTML; t.innerHTML += t.innerHTML; });
