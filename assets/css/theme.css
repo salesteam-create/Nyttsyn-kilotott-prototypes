@@ -1110,3 +1110,8 @@ body{overflow-x:clip}
 .bundle__list{position:relative}
 .bundle__list::after{content:"";position:absolute;left:0;right:1rem;bottom:0;height:5rem;background:linear-gradient(transparent,#fff);pointer-events:none}
 @media (max-width:990px){.bundle__list .carousel__track{grid-template-columns:repeat(2,minmax(0,1fr));--per:auto!important;max-height:70vh}}
+/* bundle grid scrolls with the page (no inner scroll area) */
+.bundle__list .carousel__track{max-height:none;overflow:visible;padding-right:0;scroll-snap-type:none}
+.bundle__list::after{display:none}
+.bundle__box{position:sticky;top:calc(var(--header-h) + 2rem)}
+.bundle{align-items:start}
