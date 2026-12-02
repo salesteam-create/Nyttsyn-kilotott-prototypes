@@ -1147,3 +1147,5 @@ body{overflow-x:clip}
 .pcard__media img.alt{display:none}
 .pcard:hover .pcard__media img.main{opacity:1;transform:scale(1.05)}
 .pcard__media img.main{transition:transform 1s var(--ease-out)}
+/* clinic hotspot: edge to edge */
+.hs-full .hs--fit{border-radius:0}
