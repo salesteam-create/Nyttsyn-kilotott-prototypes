@@ -1125,3 +1125,4 @@ body{overflow-x:clip}
 .hs2__card .stack__content{position:relative;z-index:2}
 @media (max-width:990px){.hs2{height:260vh}.hs2__card{width:86%}}
 .hs2__card>img{max-width:none}
+.hs2__card{width:100%}

@@ -154,7 +154,7 @@ document.querySelectorAll('.ccard').forEach(c => {
     const p = clamp((parseFloat(getComputedStyle(sticky).top) - r.top) / total);
     const cw = sticky.clientWidth - parseFloat(getComputedStyle(sticky).paddingLeft) * 2;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
-    const base = innerWidth > 990 ? .78 : .86;
+    const base = 1;
     // last card grows to full width as it arrives
     const grow = ease(clamp((p - .62) / .38));
     cards.forEach((c, i) => c.style.width = (i === cards.length - 1 ? cw * (base + (1 - base) * grow) : cw * base) + 'px');
