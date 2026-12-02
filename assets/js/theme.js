@@ -95,8 +95,8 @@ function megaShop() {
   return `<div class="mega"><div class="mega__inner">
     <div class="mega__col"><h4>Shop</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
       <h4 style="margin-top:2.6rem">Shape</h4><ul>${shapeLinks.map(s=>`<li><a href="collection.html?shape=${encodeURIComponent(s)}">${s}</a></li>`).join('')}</ul></div>
-    <div><div class="mega__col"><h4>Most popular</h4></div><div class="mega__products">${picks.map(p=>`
-      <a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('')}</div></div>
+    <div class="mega__trio">${[['Men','collection.html',NS.media+'cat-men.jpg'],['Women','collection.html',NS.media+'cat-women.jpg'],['Children','index.html#clinic',NS.media+'cat-kids.jpg']].map(([t,h,i])=>`
+      <a class="mega__promo" href="${h}"><img src="${i}" alt="" loading="lazy"><div><span class="eyebrow">Shop</span><h3>${t}</h3><span class="btn btn--light btn--sm">Shop now ${ic('arrow','icon-arrow')}</span></div></a>`).join('')}</div>
     <a class="mega__promo" href="collection.html?type=sun&rx=1"><img src="${NS.media}promo-sun.jpg" alt="" loading="lazy"><div><span class="eyebrow">New</span><h3>Prescription sunglasses</h3><span class="btn btn--light btn--sm">Shop now ${ic('arrow','icon-arrow')}</span></div></a>
   </div></div>`;
 }

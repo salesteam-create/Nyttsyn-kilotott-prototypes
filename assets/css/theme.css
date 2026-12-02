@@ -1090,3 +1090,10 @@ body{overflow-x:clip}
 .bcard .bundle__add{height:3rem;padding:0 1.3rem;font-size:1.25rem;width:auto;margin:0;flex:none}
 .bcard__row+.bcard__row{margin-top:.4rem}
 .ccard{perspective:700px}
+
+/* mega menu: Men / Women / Children cards in place of "Most popular" */
+.mega__trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.mega__trio .mega__promo{display:flex;min-height:100%}
+@media (max-width:1200px){.mega__inner{grid-template-columns:18rem 1fr}.mega__inner>.mega__promo{display:none}}
+/* darker tint on the "New collection" hero video, like the first slide */
+.hero__slide:nth-child(3) .hero__media::after{background:linear-gradient(90deg,rgba(8,16,12,.68) 0%,rgba(8,16,12,.42) 45%,rgba(8,16,12,.25) 100%)}
