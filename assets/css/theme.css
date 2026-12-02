@@ -993,3 +993,6 @@ body[data-popup="off"] .sidetab{display:none}
 .hero__text{font-size:1.7rem}
 [hidden]{display:none!important}
 .eyebrow,.pcard__vendor,.pinfo__vendor,.mega__col h4,.cat-card__tag,.promo__badge{letter-spacing:0}
+.hero__duo{border-top:0;padding-top:0}
+h1,h2,h3,h4,h5,.h-xxl,.h-xl,.h-lg,.h-md{letter-spacing:-.05em;line-height:1.02}
+.h-lg,.h-md,h3,h4,h5{line-height:1.08}
