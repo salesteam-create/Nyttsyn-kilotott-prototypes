@@ -83,7 +83,7 @@ const shopLinks = [
   ['All eyewear','collection.html'],['Optical','collection.html?type=optical'],['Sunglasses','collection.html?type=sun'],
   ['Prescription sunglasses','collection.html?type=sun&rx=1'],['New in','collection.html?sort=new'],['Sale','collection.html?sale=1']
 ];
-const shapeLinks = ['Round','Square','Oval','Geometric','Aviator','Oversized'];
+const shapeLinks = ['Round','Square','Rectangle','Browline'];
 const clinicLinks = [
   ['Eye exam','index.html#clinic'],['Neuro-optometry','index.html#clinic'],['Vision & learning','index.html#clinic'],
   ['Children & myopia','index.html#clinic'],['Vision therapy','index.html#clinic'],['Strabismus & amblyopia','index.html#clinic']
