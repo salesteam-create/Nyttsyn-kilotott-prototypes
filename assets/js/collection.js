@@ -12,7 +12,7 @@ const heads = {
   sun: [q.get('rx') ? 'Prescription sunglasses' : 'Sunglasses', 'UV400. All available with prescription.', 'hero-sun.jpg']
 };
 const setHead = () => {
-  let [t, s, img] = f.type.length === 1 ? heads[f.type[0]] : ['All eyewear', 'Frames and sunglasses, fitted by our opticians.', 'hero-optical.jpg'];
+  let [t, s, img] = f.type.length === 1 ? heads[f.type[0]] : ['All eyewear', 'Frames, sunglasses and eye care.', 'hero-optical.jpg'];
   if (f.sale) t = 'Sale'; if (f.wish) t = 'Wishlist';
   $('[data-title]').textContent = t; $('[data-crumb]').textContent = t; $('[data-sub]').textContent = s; $('[data-hero-img]').src = NS.media + img;
   document.title = t + ' – NyttSyn';
@@ -20,8 +20,7 @@ const setHead = () => {
 
 /* category pills */
 const cats = [['All', null, 'p01-a.jpg'], ['Optical', 'optical', 'p03-a.jpg'], ['Sunglasses', 'sun', 'p10-a.jpg'], ['Eye care', 'care', 'care-01.jpg?v=1']];
-const renderCats = () => $('[data-cats]').innerHTML = cats.map(([t, v, i]) => `<button class="coll-cat ${(v ? f.type.length === 1 && f.type[0] === v : !f.type.length) ? 'is-active' : ''}" data-cat="${v || ''}"><img src="${NS.media + i}" alt="">${t}</button>`).join('') +
-  `<a class="coll-cat" href="${NS.booking}" target="_blank" rel="noopener"><img src="${NS.clinic}exam-phoropter.jpg" alt="">Need an eye exam?</a>`;
+const renderCats = () => $('[data-cats]').innerHTML = cats.map(([t, v, i]) => `<button class="coll-cat ${(v ? f.type.length === 1 && f.type[0] === v : !f.type.length) ? 'is-active' : ''}" data-cat="${v || ''}"><img src="${NS.media + i}" alt="">${t}</button>`).join('');
 
 /* filters */
 const uniq = k => [...new Set(NS.products.flatMap(p => [].concat(p[k])).filter(Boolean))];
@@ -35,7 +34,7 @@ const renderFilters = () => {
     <div class="fgroup"><button class="fgroup__h">Colour ${ic('chev')}</button><div class="fgroup__b"><div class="fswatches">${uniq('colors').map(c => `<button class="sw ${f.color.includes(c) ? 'is-active' : ''}" style="--c:${NS.colors[c]}" data-fc="${c}" title="${c}" aria-label="${c}"></button>`).join('')}</div></div></div>
     <div class="fgroup"><button class="fgroup__h">Price ${ic('chev')}</button><div class="fgroup__b frange"><input type="range" min="1500" max="4000" step="100" value="${f.max}" data-fmax aria-label="Max price"><div><span>1,500 kr</span><span data-fmaxv>Up to ${kr(f.max)}</span></div></div></div>
     <div class="fgroup"><button class="fgroup__h">Offers ${ic('chev')}</button><div class="fgroup__b"><label class="fcheck"><input type="checkbox" data-fsale ${f.sale ? 'checked' : ''}> On sale <em>${NS.products.filter(p => p.compare).length}</em></label></div></div>
-    <div class="coll-banner" style="margin-top:2.4rem;min-height:30rem"><img src="${NS.clinic}exam-trial-frame.jpg" alt=""><span class="eyebrow">Clinic</span><h3>Not sure of your prescription?</h3><a class="btn btn--light btn--sm" href="${NS.booking}" target="_blank" rel="noopener">Book eye exam</a></div>`;
+    <div class="coll-banner" style="margin-top:2.4rem;min-height:30rem"><img src="${NS.media}cat-care.jpg?v=1" alt=""><span class="eyebrow">Eye care</span><h3>Drops, cloths and cases</h3><a class="btn btn--light btn--sm" href="collection.html?type=care">Shop eye care</a></div>`;
 };
 
 const apply = () => {

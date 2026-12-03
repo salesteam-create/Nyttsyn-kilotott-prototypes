@@ -95,7 +95,7 @@ function megaShop() {
   return `<div class="mega"><div class="mega__inner">
     <div class="mega__col"><h4>Shop</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
       <h4 style="margin-top:2.6rem">Shape</h4><ul>${shapeLinks.map(s=>`<li><a href="collection.html?shape=${encodeURIComponent(s)}">${s}</a></li>`).join('')}</ul></div>
-    <div class="mega__trio">${[['Men','collection.html',NS.media+'cat-men.jpg'],['Women','collection.html',NS.media+'cat-women.jpg'],['Children','index.html#clinic',NS.media+'cat-kids.jpg']].map(([t,h,i])=>`
+    <div class="mega__trio">${[['Men','collection.html',NS.media+'cat-men.jpg'],['Women','collection.html',NS.media+'cat-women.jpg'],['Children','collection.html',NS.media+'cat-kids.jpg']].map(([t,h,i])=>`
       <a class="mega__promo" href="${h}"><img src="${i}" alt="" loading="lazy"><div><span class="eyebrow">Shop</span><h3>${t}</h3><span class="btn btn--light btn--sm">Shop now ${ic('arrow','icon-arrow')}</span></div></a>`).join('')}</div>
     <a class="mega__promo" href="collection.html?type=sun&rx=1"><img src="${NS.media}promo-sun.jpg" alt="" loading="lazy"><div><span class="eyebrow">New</span><h3>Prescription sunglasses</h3><span class="btn btn--light btn--sm">Shop now ${ic('arrow','icon-arrow')}</span></div></a>
   </div></div>`;
@@ -133,7 +133,7 @@ function megaInfo() {
 function headerHTML() {
   const shop = MODE === 'shop';
   const announce = shop
-    ? [`${ic('truck','icon-sm')} Free shipping over 1,500 kr`, `${ic('eyecheck','icon-sm')} Every pair checked and fitted by an optician`, `${ic('sun','icon-sm')} Prescription sunglasses <a class="announce__pill" href="collection.html?type=sun&rx=1">Shop</a>`]
+    ? [`${ic('truck','icon-sm')} Free shipping over 1,500 kr`, `${ic('ret','icon-sm')} 30-day returns on frames`, `${ic('sun','icon-sm')} Prescription sunglasses <a class="announce__pill" href="collection.html?type=sun&rx=1">Shop</a>`]
     : [`${ic('eyecheck','icon-sm')} Eye exams available this week <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Book</a>`, `${ic('pin','icon-sm')} Kvitsøygata 10, Stavanger · Free parking outside`, `${ic('clock','icon-sm')} Thorough exams. Always time.`];
   const nav = shop ? `
       <div class="nav__item"><a class="nav__link" href="collection.html">Eyewear ${ic('chev')}</a>${megaShop()}</div>
@@ -153,7 +153,7 @@ function headerHTML() {
   <div class="announce"><div class="container">
     <div class="announce__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a></div>
     <div class="announce__msg"><div class="announce__track">${announce.map((m, i) => `<div class="announce__item${i ? '' : ' is-active'}">${m}</div>`).join('')}</div></div>
-    <div class="announce__links">${shop ? '<a href="index.html">The clinic</a><a href="shop.html#faq">Help</a>' : '<a href="tel:+4793210600">+47 932 10 600</a><a href="shop.html">Shop</a>'}</div>
+    <div class="announce__links">${shop ? '<a href="shop.html#faq">Help</a><a href="mailto:info@nyttsyn.no">Contact</a>' : '<a href="tel:+4793210600">+47 932 10 600</a><a href="shop.html">Shop</a>'}</div>
   </div></div>
   <header class="header header--${MODE}" id="header"><div class="container header__inner">
     <a class="logo" href="${shop ? 'shop.html' : 'index.html'}" aria-label="NyttSyn ${shop ? 'Shop' : 'home'}"><img src="assets/brand/lockup-dark.png" alt="NyttSyn">${shop ? '<span class="logo__tag">Shop</span>' : ''}</a>
@@ -162,9 +162,9 @@ function headerHTML() {
     <div class="header__actions">
       <button class="hicon" data-open="search" aria-label="Search">${ic('search')}</button>
       ${shop ? `<button class="hicon hicon--hide-m" data-wish-open aria-label="Wishlist">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>` : ''}
-      <button class="hicon${shop ? '' : ' hicon--cart-quiet'}" data-open="cart" aria-label="Cart">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
+      ${shop ? `<button class="hicon" data-open="cart" aria-label="Cart">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>` : ''}
       ${portal}
-      <a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a>
+      ${shop ? '' : `<a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a>`}
     </div>
   </div></header>`;
 }
@@ -179,13 +179,13 @@ function footerHTML() {
         <div class="footer__news footer__brand">
           <img src="assets/brand/logo-light.png" alt="NyttSyn">
           <h4>Newsletter</h4>
-          <p>Eye health tips and clinic news, a few times a year.</p>
+          <p>${MODE === 'shop' ? 'New arrivals and offers, a few times a month.' : 'Eye health tips and clinic news, a few times a year.'}</p>
           <form class="newsletter" data-news><input type="email" required placeholder="Email address" aria-label="Email"><button class="btn btn--light btn--sm">Subscribe</button></form>
           <div class="footer__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div>
         </div>
-        <div><h4>Services</h4><ul>${groups().map(g => `<li><a href="index.html#services">${esc(g.name)}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book an exam</a></li></ul></div>
-        <div><h4>NyttSyn</h4><ul><li><a href="about.html">About</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="knowledge.html#faq">FAQ</a></li><li><a href="contact.html#prices">Prices</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div><h4>Shop</h4><ul><li><a href="shop.html">Shop home</a></li>${shopLinks.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+        ${MODE === 'shop' ? `<div><h4>Shop</h4><ul><li><a href="shop.html">Shop home</a></li>${shopLinks.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+        <div><h4>Help</h4><ul><li><a href="shop.html#faq">FAQ</a></li><li><a href="shop.html#faq">Delivery &amp; returns</a></li><li><a href="mailto:info@nyttsyn.no">Contact</a></li><li><a href="index.html">NyttSyn Clinic</a></li></ul></div>` : `<div><h4>Services</h4><ul>${groups().map(g => `<li><a href="index.html#services">${esc(g.name)}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book an exam</a></li></ul></div>
+        <div><h4>NyttSyn</h4><ul><li><a href="about.html">About</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="knowledge.html#faq">FAQ</a></li><li><a href="contact.html#prices">Prices</a></li><li><a href="contact.html">Contact</a></li><li><a href="shop.html">Shop</a></li></ul></div>`}
         <div><h4>Visit</h4><ul>
           <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3rd floor<br>4014 Stavanger</span></li>
           <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
@@ -232,17 +232,16 @@ function chromeHTML() {
         const clinicPane = `<div class="mmenu__group"><b>Services</b>${groups().map(g => `<details><summary>${esc(g.name)} ${ic('chev','icon-sm')}</summary>${svcIn(g.id).map(x => `<a href="${svcUrl(x.slug)}">${esc(x.nav_label || x.name)}</a>`).join('')}</details>`).join('')}</div>
           <a href="about.html">About ${ic('chevr','icon-sm')}</a><a href="knowledge.html">Knowledge ${ic('chevr','icon-sm')}</a><a href="contact.html#prices">Prices ${ic('chevr','icon-sm')}</a><a href="contact.html">Contact ${ic('chevr','icon-sm')}</a>`;
         const shopPane = `<a href="shop.html">Shop home ${ic('chevr','icon-sm')}</a>${shopLinks.map(([t,h]) => `<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}`;
-        const panes = MODE === 'shop' ? [['Shop', shopPane], ['Clinic', clinicPane]] : [['Clinic', clinicPane], ['Shop', shopPane]];
-        return `<div class="mmenu__tabs">${panes.map(([t], i) => `<button class="${i ? '' : 'is-active'}" data-mtab="${i}">${t}</button>`).join('')}</div>` + panes.map(([, h], i) => `<div class="mmenu__pane${i ? '' : ' on'}">${h}</div>`).join('');
+        return MODE === 'shop' ? `<div class="mmenu__pane on">${shopPane}<a href="index.html">${ic('left','icon-sm')} NyttSyn Clinic</a></div>` : `<div class="mmenu__pane on">${clinicPane}<a href="shop.html">${ic('bag','icon-sm')} Shop &amp; products ${ic('chevr','icon-sm')}</a></div>`;
       })()}
     </div>
-    <div class="mmenu__foot"><a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a><a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
+    <div class="mmenu__foot">${MODE === 'shop' ? `<a class="btn btn--green btn--block" href="collection.html">${ic('bag')} Shop all eyewear</a>` : `<a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a>`}<a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
   </aside>
   <div class="search" id="search" role="dialog" aria-label="Search">
-    <div class="search__bar">${ic('search')}<input type="search" placeholder="Search eyewear or services" data-search-input aria-label="Search"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
+    <div class="search__bar">${ic('search')}<input type="search" placeholder="${MODE === 'shop' ? 'Search eyewear and eye care' : 'Search symptoms or services'}" data-search-input aria-label="Search"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="search__body">
       <h4>Popular</h4>
-      <div class="search__tags">${['Headaches','Dry eyes','Children','Contact lenses','Sunglasses'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
+      <div class="search__tags">${(MODE === 'shop' ? ['Sunglasses','Round','Titanium','Gold','Eye drops'] : ['Headaches','Dry eyes','Children','Reading','Contact lenses']).map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
       <h4 data-search-h>Most popular</h4>
       <div class="search__res" data-search-res></div>
     </div>
@@ -258,7 +257,7 @@ function chromeHTML() {
       <button class="popup__skip" data-close>No thanks</button></div>
   </div>
   <div class="sidetab" id="sidetab"><button class="x" aria-label="Hide">${ic('x')}</button><button class="t" data-open="popup">10% off</button></div>
-  <a class="btn btn--green book-fab" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book</a>
+  ${MODE === 'shop' ? '' : `<a class="btn btn--green book-fab" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book</a>`}
   <button class="totop" aria-label="Back to top"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>${ic('up')}</button>
   <div class="toast" id="toast">${ic('check')}<span></span></div>`;
 }
@@ -316,8 +315,7 @@ function renderCart() {
   if (count) {
     const inCart = NS.cart.map(i => i.id);
     const recs = NS.products.filter(p => p.type === 'care' && !inCart.includes(p.id)).slice(0, 3);
-    ups.innerHTML = `<h5>Care for your eyes &amp; glasses</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Add</button></div>`).join('') +
-      `<div class="upsell__item" style="background:var(--bg-cream);border-color:transparent">${ic('eyecheck')}<div><b>Need a new prescription?</b>Book an eye exam.</div><a class="btn btn--xs btn--green" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div>`;
+    ups.innerHTML = `<h5>Care for your eyes &amp; glasses</h5>` + recs.map(p => `<div class="upsell__item"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b>${kr(p.price)}</div><button class="btn btn--xs btn--outline" data-add="${p.id}" data-silent>Add</button></div>`).join('');
   } else ups.innerHTML = '';
 }
 
@@ -386,10 +384,10 @@ function quickView(id) {
 function renderSearch(q = '') {
   q = q.trim().toLowerCase();
   const res = $('[data-search-res]'), h = $('[data-search-h]');
-  let list = NS.products;
-  if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : p.type === 'care' ? 'eye care cleaning drops case' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
-  const svc = q ? ((NS.content && NS.content.services) || []).filter(s => [s.name, s.summary, (s.for_whom || []).join(' ')].join(' ').toLowerCase().includes(q)) : [];
-  h.textContent = q ? `${list.length + svc.length} results for “${q}”` : 'Most popular';
+  let list = MODE === 'shop' ? NS.products : [];
+  if (q && MODE === 'shop') list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : p.type === 'care' ? 'eye care cleaning drops case' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
+  const svc = q && MODE !== 'shop' ? ((NS.content && NS.content.services) || []).filter(s => [s.name, s.summary, (s.for_whom || []).join(' ')].join(' ').toLowerCase().includes(q)) : [];
+  h.textContent = q ? `${list.length + svc.length} results for “${q}”` : (MODE === 'shop' ? 'Most popular' : 'Try a symptom or service');
   res.innerHTML = svc.slice(0, 6).map(s => `<a class="mega__card" href="service.html?s=${s.slug}"><div class="media"><img src="${NS.svcImg ? NS.svcImg(s.slug) : ''}" alt=""></div><b>${esc(s.name)}</b><span>Clinic service</span></a>`).join('') +
     list.slice(0, q ? 12 : 6).map(p => `<a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt=""></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('') +
     (!list.length && !svc.length ? `<p class="search__empty">No results.</p>` : '');

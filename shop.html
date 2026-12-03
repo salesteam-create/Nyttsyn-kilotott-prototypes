@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/brand/mark-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/theme.css?v=70">
+<link rel="stylesheet" href="assets/css/theme.css?v=72">
 <link rel="stylesheet" href="assets/css/specular.css?v=63">
 </head>
 <body data-mode="shop">
@@ -24,13 +24,13 @@
     <div class="hero__content">
       <span class="hero__eyebrow eyebrow" data-anim="1"><i class="dot"></i> NyttSyn Shop</span>
       <h1 class="hero__title h-xxl" data-anim="2">See better.<br>Live better.</h1>
-      <p class="hero__text" data-anim="3">Frames, sunglasses, contact lenses and eye care, chosen and fitted by opticians.</p>
+      <p class="hero__text" data-anim="3">Frames, sunglasses and eye care, ready for your prescription.</p>
       <div class="hero__ctas" data-anim="4">
         <a class="btn btn--light" href="collection.html">Shop eyewear <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a class="btn btn--outline-light" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener">Book eye exam</a>
+        <a class="btn btn--outline-light" href="collection.html?type=sun">Sunglasses</a>
       </div>
       <div class="hero__duo" data-anim="5">
-        <div><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg><span><b>Clinic</b>Eye exams & neuro-optometry</span></div>
+        <div><svg class="icon" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span><b>Free shipping</b>On orders over 1,500 kr</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c1.2-1 2.8-1 4 0M3 14l1-6h2M21 14l-1-6h-2"/></svg><span><b>Shop</b>Frames & sunglasses, Rx ready</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg><span><b>Eye care</b>Drops, cleaning &amp; cases</span></div>
       </div>
@@ -55,15 +55,14 @@
 
 <!-- CATEGORIES -->
 <section class="section cats">
-  <div class="sec-head reveal"><h2 class="h-lg">How can we help?</h2></div>
+  <div class="sec-head reveal"><h2 class="h-lg">Shop by category</h2></div>
   <div class="carousel cats__car reveal">
     <div class="carousel__track">
         <a class="ccard" href="collection.html?type=optical"><div class="ccard__in"><img src="assets/media/cat-optical.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Optical</span><span class="ccard__btn">Shop now</span></div></div></a>
         <a class="ccard" href="collection.html?type=sun"><div class="ccard__in"><img src="assets/media/cat-sun.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Sunglasses</span><span class="ccard__btn">Shop now</span></div></div></a>
-        <a class="ccard" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener"><div class="ccard__in"><img src="assets/media/cat-exam.jpg?v=3" alt="Optician performing an eye exam" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Eye exam</span><span class="ccard__btn">Book now</span></div></div></a>
         <a class="ccard" href="collection.html?type=sun&rx=1"><div class="ccard__in"><img src="assets/media/cat-women.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Rx sunglasses</span><span class="ccard__btn">Shop now</span></div></div></a>
-        <a class="ccard" href="index.html#clinic"><div class="ccard__in"><img src="assets/clinic/scleral-lens.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Contact lenses</span><span class="ccard__btn">Learn more</span></div></div></a>
-        <a class="ccard" href="index.html#clinic"><div class="ccard__in"><img src="assets/media/cat-kids.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Children</span><span class="ccard__btn">Learn more</span></div></div></a>
+        <a class="ccard" href="collection.html"><div class="ccard__in"><img src="assets/media/cat-men.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Men</span><span class="ccard__btn">Shop now</span></div></div></a>
+        <a class="ccard" href="collection.html?sort=new"><div class="ccard__in"><img src="assets/media/cat-kids.jpg" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Children</span><span class="ccard__btn">Shop now</span></div></div></a>
         <a class="ccard" href="collection.html?type=care"><div class="ccard__in"><img src="assets/media/cat-care.jpg?v=1" alt="" loading="lazy"><div class="ccard__txt"><span class="ccard__name">Eye care</span><span class="ccard__btn">Shop now</span></div></div></a>
     </div>
     <button class="cats__arrow carousel__arrow--prev" aria-label="Previous"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -95,7 +94,7 @@
 <section class="section">
   <div class="container promo-grid">
     <a class="promo reveal" href="collection.html?type=sun"><img src="assets/media/promo-card-sun.jpg" alt="Black sunglasses" loading="lazy"><span class="promo__badge">Shop</span><h3>Sunglasses</h3><span class="btn btn--light btn--sm">Shop now <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="promo reveal reveal-d1" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener"><img src="assets/media/promo-card-exam.jpg" alt="Optometrist trial frame" loading="lazy"><span class="promo__badge">Clinic</span><h3>Eye exam</h3><span class="btn btn--light btn--sm">Book now <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="promo reveal reveal-d1" href="collection.html?type=care"><img src="assets/media/cat-care.jpg?v=1" alt="Eye care products" loading="lazy"><span class="promo__badge">Shop</span><h3>Eye care</h3><span class="btn btn--light btn--sm">Shop now <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     <a class="promo reveal reveal-d2" href="collection.html?type=optical"><img src="assets/media/promo-card-optical.jpg?v=2" alt="Gold titanium optical frame" loading="lazy"><span class="promo__badge">Shop</span><h3>Optical</h3><span class="btn btn--light btn--sm">Shop now <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
   </div>
 </section>
@@ -149,22 +148,22 @@
     <div class="hs2__track">
       <div class="stack__card hs2__card"><img src="assets/media/stack-1b.jpg" alt="Woman in tinted glasses in the sun" loading="lazy"><div class="stack__content"><h2 class="h-xl">Made for long<br>summer days</h2><p>Polarised. UV400. Rx available.</p><a class="btn btn--light" href="collection.html?type=sun">Shop sunglasses <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><span class="stack__num">01 / 03</span></div>
       <div class="stack__card hs2__card"><img src="assets/media/stack-2.jpg" alt="" loading="lazy"><div class="stack__content"><h2 class="h-xl">Sharp in the city</h2><p>Light frames for every day.</p><a class="btn btn--light" href="collection.html">Shop eyewear <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><span class="stack__num">02 / 03</span></div>
-      <div class="stack__card hs2__card"><img src="assets/media/stack-3b.jpg" alt="Cyclist wearing sports glasses" loading="lazy"><div class="stack__content"><h2 class="h-xl">Built for the<br>outdoors</h2><p>Sports lenses with your prescription.</p><a class="btn btn--light" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener">Talk to an optician <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><span class="stack__num">03 / 03</span></div>
+      <div class="stack__card hs2__card"><img src="assets/media/stack-3b.jpg" alt="Cyclist wearing sports glasses" loading="lazy"><div class="stack__content"><h2 class="h-xl">Built for the<br>outdoors</h2><p>Sports lenses with your prescription.</p><a class="btn btn--light" href="collection.html?type=sun">Shop sport sunglasses <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><span class="stack__num">03 / 03</span></div>
     </div>
   </div>
 </section>
 
-<!-- CLINIC OFFER -->
+<!-- OFFER BANNER -->
 <section class="section-sm">
   <div class="container">
     <div class="cbanner cbanner--center reveal">
       <img src="assets/media/banner-deal-2.jpg" alt="" loading="lazy">
       <div class="cbanner__inner">
         <span class="cbanner__pill">This month</span>
-        <h2 class="h-xl">Eye exam + new glasses</h2>
-        <p>Exam fee deducted when you buy glasses.</p>
+        <h2 class="h-xl">20% off selected frames</h2>
+        <p>Optical and sunglasses, while stock lasts.</p>
         <div data-countdown="12" style="margin:3rem 0"></div>
-        <a class="btn btn--light" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener">Book now <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn--light" href="collection.html?sale=1">Shop the sale <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </div>
@@ -189,25 +188,21 @@
   <div class="container faq">
     <div class="faq__intro reveal">
       <h2 class="h-lg">Frequently asked questions</h2>
-      <p>Answers about ordering glasses and visiting the clinic.</p>
+      <p>Answers about ordering, delivery and returns.</p>
       <div class="faq__help">
-        <img src="assets/media/cat-exam.jpg?v=3" alt="" loading="lazy">
-        <div><b>Still looking for an answer?</b><span>Our opticians reply within a day.</span></div>
+        <img src="assets/media/cat-optical.jpg" alt="" loading="lazy">
+        <div><b>Still looking for an answer?</b><span>Our team replies within a day.</span></div>
         <div class="faq__help-actions"><a class="btn btn--sm" href="mailto:info@nyttsyn.no">Contact us <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="faq__phone" href="tel:+4793210600">+47 932 10 600</a></div>
       </div>
     </div>
     <div class="reveal reveal-d1">
       
       <div data-faq-pane="shop">
-        <div class="acc open"><button class="acc__q" aria-expanded="true"><span class="pm"></span>Can I order prescription glasses online?</button><div class="acc__a"><div><p>Yes. Choose a frame and lenses, then enter or upload your prescription, or book an eye exam with us.</p></div></div></div>
+        <div class="acc open"><button class="acc__q" aria-expanded="true"><span class="pm"></span>Can I order prescription glasses online?</button><div class="acc__a"><div><p>Yes. Choose a frame and lenses, then enter or upload your prescription. We check it before lenses are made.</p></div></div></div>
         <div class="acc"><button class="acc__q"><span class="pm"></span>How long does delivery take?</button><div class="acc__a"><div><p>Frames: 1–2 days. Prescription glasses: 7–10 days.</p></div></div></div>
         <div class="acc"><button class="acc__q"><span class="pm"></span>Can I return my glasses?</button><div class="acc__a"><div><p>30-day returns on frames without prescription. Prescription glasses come with a fit guarantee.</p></div></div></div>
       </div>
-      <div data-faq-pane="clinic" hidden>
-        <div class="acc"><button class="acc__q"><span class="pm"></span>What is vision therapy?</button><div class="acc__a"><div><p>A personal training programme, guided by an optometrist, that teaches the eyes and brain to work together.</p></div></div></div>
-        <div class="acc"><button class="acc__q"><span class="pm"></span>How is a functional exam different?</button><div class="acc__a"><div><p>It goes beyond sharpness to test how your eyes team up and how your brain uses what they see.</p></div></div></div>
-        <div class="acc"><button class="acc__q"><span class="pm"></span>What does an initial assessment cost?</button><div class="acc__a"><div><p>2,000 kr, followed by a personal treatment plan.</p></div></div></div>
-      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -234,12 +229,10 @@
 <div id="site-footer"></div>
 
 <script src="assets/js/data.js?v=63"></script>
-<script src="assets/js/content.js?v=70"></script>
-<script src="assets/js/theme.js?v=70"></script>
-<script src="assets/js/clinic.js?v=71"></script>
+<script src="assets/js/theme.js?v=72"></script>
 <script src="assets/js/specular.js?v=63"></script>
 <script src="assets/js/i18n.js?v=66"></script>
-<script src="assets/js/pdp.js?v=63"></script>
-<script src="assets/js/home.js?v=68"></script>
+<script src="assets/js/pdp.js?v=72"></script>
+<script src="assets/js/home.js?v=72"></script>
 </body>
 </html>

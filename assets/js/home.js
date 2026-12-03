@@ -196,9 +196,9 @@ document.querySelectorAll('.ccard').forEach(c => {
 (() => {
   const root = document.getElementById('reviews'); if (!root) return;
   const R = [
-    { q: 'Finally a truly thorough eye exam. Great premises and a great selection of glasses. Highly recommended.', n: 'Ståle H.', i: ['Byhaug', 'byhaug'], img: 'assets/media/rv-1.jpg' },
+    { q: 'A great selection of glasses and honest advice on what actually suits me. Highly recommended.', n: 'Ståle H.', i: ['Byhaug', 'byhaug'], img: 'assets/media/rv-1.jpg' },
     { q: 'The most spectacular glasses I have ever had. I see with more clarity, brightness and colour than ever before.', n: 'Julian', i: ['Kjerag', 'kjerag'], img: 'assets/media/rv-2.jpg' },
-    { q: 'Thorough and patient with our daughter, walking her and us through every step. Modern, welcoming clinic.', n: 'Ryan S.', i: ["Children's eye exam", ''], img: 'assets/media/rv-3.jpg' }
+    { q: 'Ordered prescription sunglasses online and they arrived perfectly fitted. Easy from start to finish.', n: 'Ryan S.', i: ['Sola', 'sola'], img: 'assets/media/rv-3.jpg' }
   ];
   const stack = root.querySelector('[data-rv-stack]');
   stack.innerHTML = R.map((r, k) => `<div class="rv__card" data-k="${k}"><img src="${r.img}" alt="" loading="lazy"></div>`).join('');

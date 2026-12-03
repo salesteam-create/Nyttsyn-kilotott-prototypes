@@ -32,7 +32,7 @@ NS.renderPDP = (el, p, { full = false } = {}) => {
       <div class="opt" ${p.type === 'care' ? 'hidden' : ''}><div class="opt__label"><span>Lenses</span></div>
         <div class="lens-opts">${lenses.map((l, i) => `<button class="lens ${i ? '' : 'is-active'}" data-lens="${l.id}"><span class="lens__radio"></span><span class="lens__txt"><b>${l.name}</b><small>${l.desc}</small></span><span class="lens__price">${l.price ? '+' + kr(l.price) : 'Included'}</span></button>`).join('')}</div>
         <div class="rx" data-rx>
-          <div class="rx__tabs"><button class="pill is-active" data-rxt="0">Enter prescription</button><button class="pill" data-rxt="1">Upload</button><button class="pill" data-rxt="2">Need an eye exam</button></div>
+          <div class="rx__tabs"><button class="pill is-active" data-rxt="0">Enter prescription</button><button class="pill" data-rxt="1">Upload</button><button class="pill" data-rxt="2">Send later</button></div>
           <div class="rx__pane on">
             <div class="rx__grid"><span></span><span>SPH</span><span>CYL</span><span>Axis</span>
               <span>R (OD)</span><select aria-label="Right SPH">${opts(-8, 6, .25, sgn)}</select><select aria-label="Right CYL">${opts(-4, 0, .25, sgn)}</select><select aria-label="Right axis">${opts(0, 180, 5, v => v + '°')}</select>
@@ -41,7 +41,7 @@ NS.renderPDP = (el, p, { full = false } = {}) => {
             <p class="rx__note">${ic('shield','icon-sm')} Checked by our optician before lenses are made.</p>
           </div>
           <div class="rx__pane"><label class="rx__upload">${ic('upload')}<br><b>Upload prescription</b> (PDF or image)<input type="file" hidden></label></div>
-          <div class="rx__pane"><div class="rx__book">${ic('eyecheck')}<p>Book an exam. We add your prescription after.</p><a class="btn btn--light btn--xs" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div></div>
+          <div class="rx__pane"><div class="rx__book">${ic('mail')}<p>Order now and email us your prescription within 14 days. We hold your order until it arrives.</p></div></div>
         </div>
       </div>
       <div class="stock"><i></i> Only <b>&nbsp;6&nbsp;</b> left <span class="stock__bar"><span></span></span></div>
@@ -82,7 +82,7 @@ NS.renderPDP = (el, p, { full = false } = {}) => {
       if (!['frame', 'plano'].includes(state.lens.id)) {
         const tab = +$('[data-rxt].is-active').dataset.rxt;
         if (tab === 0) { const s = $$('.rx__grid select').map(x => x.value); rx = `R ${s[0]} / ${s[1]} · L ${s[3]} / ${s[4]} · PD ${s[6]}`; }
-        else rx = tab === 1 ? 'Prescription to upload' : 'Prescription from NyttSyn eye exam';
+        else rx = tab === 1 ? 'Prescription to upload' : 'Prescription to follow by email';
       }
       NS.addToCart(p.id, { color: state.color, lens: state.lens, qty: +$('[data-pqty]').value || 1, rx });
     }
