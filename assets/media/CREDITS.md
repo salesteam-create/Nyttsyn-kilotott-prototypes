@@ -100,3 +100,6 @@ Notes: products.txt describes each catalogue shot. Most p-NN -b images are a clo
 - b-migraine.jpg: Venti Views, photo-1627687579653-1a7eacb78c82
 - b-screens.jpg: Alondra Lucia, photo-1649119162006-304b172c12d8
 - b-dyslexia.jpg: Michał Parzuchowski, photo-1599689868384-59cb2b01bb21
+
+## Map
+- clinic/map-static.jpg: map data © OpenStreetMap contributors (ODbL), restyled. Shown only where Google Maps embeds are blocked.
