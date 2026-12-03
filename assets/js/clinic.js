@@ -113,24 +113,47 @@ function servicePage() {
       <div class="phero__img"><img src="${NS.svcImg(x.slug)}" alt="${esc(x.name)}"></div>
     </section>
   </div>
-  ${(x.for_whom || []).length ? `<section class="section" style="padding-top:2rem"><div class="container svc-who">
-    <div class="svc-who__img reveal"><img src="${imgs[0]}" alt="" loading="lazy"></div>
-    <div class="reveal reveal-d1"><span class="eyebrow-g">Is this for you?</span><h2 class="h-lg">Who we help</h2><p class="lead">If any of these sound familiar, an assessment is a good first step.</p>
-      <ul class="svc-checks">${x.for_whom.map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul>
-      ${book('Book an assessment', 'btn btn--green btn--sm')}</div></div></section>` : ''}
+  ${(x.for_whom || []).length ? `<section class="section" style="padding-top:2rem"><div class="container svc-who svc-anim" data-motion>
+    <div class="svc-frame svc-who__img"><div class="svc-pz"><img src="${imgs[0]}" alt="" loading="lazy"></div></div>
+    <div class="svc-copy"><span class="eyebrow-g" data-a style="--i:0">Is this for you?</span><h2 class="h-lg" data-a style="--i:1">Who we help</h2><p class="lead" data-a style="--i:2">If any of these sound familiar, an assessment is a good first step.</p>
+      <ul class="svc-checks">${x.for_whom.map((f, i) => `<li style="--i:${i + 3}">${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul>
+      <div data-a style="--i:${x.for_whom.length + 3}">${book('Book an assessment', 'btn btn--green btn--sm')}</div></div></div></section>` : ''}
   ${steps.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--left"><span class="eyebrow-g">How it works</span><h2 class="h-lg">What to expect</h2></div>
     <div class="hsteps" style="--n:${Math.min(steps.length, 4)}">${steps.map((st, i) => `<div class="hstep"><small>Step ${i + 1}</small><b>${esc(st.title)}</b><p>${esc(st.text)}</p></div>`).join('')}</div></div></section>` : ''}
   ${(x.facts || []).length ? `<section class="section-sm"><div class="container"><div class="svc-facts reveal" style="--n:${Math.min(x.facts.length, 3)}">
     <div class="svc-facts__head"><span class="eyebrow-g">Good to know</span><h2 class="h-md">${esc(x.name)} in short</h2></div>
     ${x.facts.slice(0, 3).map(f => `<div class="svc-fact">${ic('sparkle')}<p>${esc(f)}</p></div>`).join('')}</div></div></section>` : ''}
-  ${(x.what_we_check_or_methods || []).length ? `<section class="section"><div class="container svc-meth">
-    <div class="reveal"><span class="eyebrow-g">Methods</span><h2 class="h-lg">What we look at</h2><p class="lead">Modern equipment and proven methods, chosen for your needs.</p>
-      <ol class="svc-meth__list">${x.what_we_check_or_methods.map((m, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${esc(m)}</p></li>`).join('')}</ol></div>
-    <div class="svc-meth__img reveal reveal-d1"><img src="${imgs[1]}" alt="" loading="lazy"></div></div></section>` : ''}
+  ${(x.what_we_check_or_methods || []).length ? `<section class="section"><div class="container svc-meth svc-anim" data-motion>
+    <div class="svc-copy"><span class="eyebrow-g" data-a style="--i:0">Methods</span><h2 class="h-lg" data-a style="--i:1">What we look at</h2><p class="lead" data-a style="--i:2">Modern equipment and proven methods, chosen for your needs.</p>
+      <ol class="svc-meth__list">${x.what_we_check_or_methods.map((m, i) => `<li style="--i:${i + 3}"><span>${String(i + 1).padStart(2, '0')}</span><p>${esc(m)}</p></li>`).join('')}</ol></div>
+    <div class="svc-frame svc-meth__img"><div class="svc-pz"><img src="${imgs[1]}" alt="" loading="lazy"></div></div></div></section>` : ''}
   ${(x.faq || []).length ? `<section class="section"><div class="container faq"><div class="faq__intro"><h2 class="h-lg">Questions about ${esc(x.name.toLowerCase())}</h2><p>Can't find your answer? We're happy to talk it through.</p><a class="btn btn--outline btn--sm" href="contact.html">Contact us</a></div><div data-svc-faq></div></div></section>` : ''}
   <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="contact.html#prices">See prices</a></div></div></div></section>
   ${more.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--row"><h2 class="h-lg">Related services</h2><a class="btn btn--outline btn--sm" href="index.html#services">All services ${ic('arrow','icon-arrow')}</a></div><div class="svcgrid">${more.slice(0, 4).map(card).join('')}</div></div></section>` : ''}`;
   renderFaq($('[data-svc-faq]', root), x.faq || []);
+}
+
+
+/* service sections motion: reveal on enter, parallax while visible, ease back when passing.
+   Shopify: drop-in for any image-with-text section (data-motion on the section wrapper). */
+function svcMotion() {
+  const els = $$('[data-motion]'); if (!els.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('is-in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .22 });
+  els.forEach(e => io.observe(e));
+  let ticking = false;
+  const update = () => {
+    ticking = false; const vh = innerHeight;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      const prog = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+      const out = Math.min(1, Math.max(0, (-r.top - r.height * .25) / (r.height * .6)));
+      el.style.setProperty('--py', (prog * 7).toFixed(2) + '%');
+      el.style.setProperty('--out', out.toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
 }
 
 /* ---------- page: about ---------- */
@@ -193,6 +216,6 @@ function homePage() {
 }
 
 // render content before theme boot binds carousels/accordions/reveals
-homePage(); servicePage(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+homePage(); servicePage(); svcMotion(); aboutPage(); contactPage(); knowledgePage(); fillContact();
 if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
 })();
