@@ -48,27 +48,32 @@ const match = q => {
 };
 const best = q => { const r = match(q); if (!r.length) return null; return (r[0].slug === 'children' && r[1] ? r[1] : r[0]).slug; };
 
-const quick = ['Headaches at the screen', 'My child skips lines', 'Dizzy since concussion', 'Dry, gritty eyes'];
+const quick = ['Screen headaches', 'Child skips lines', 'Dizzy after concussion', 'Dry, gritty eyes'];
 const qEl = $('[data-guide-quick]'), input = $('[data-guide-input]'), form = $('[data-guide-form]'), out = $('[data-guide-out]');
 qEl.innerHTML = quick.map(t => `<button type="button" class="gq">${esc(t)}</button>`).join('');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 let token = 0;
+const res = $('[data-guide-res]');
+const bot = html => `<div class="ga__bot"><span class="ga__av"><img src="assets/brand/mark-dark.png" alt=""></span>${html}</div>`;
+const empty = () => { res.innerHTML = `<div class="gres__empty">${ic('search')}<b>Your recommendation appears here</b><p>Type what you notice, or pick a common concern.</p></div>`; };
 const answer = async (q, delay = 650) => {
   const my = ++token; q = q.trim();
-  if (q.length < 3) { out.innerHTML = ''; out.classList.remove('on'); return; }
-  out.classList.add('on');
-  out.innerHTML = `<div class="ga__bot"><span class="ga__av"><img src="assets/brand/mark-dark.png" alt=""></span><span class="gdots"><i></i><i></i><i></i></span></div>`;
+  if (q.length < 3) { out.innerHTML = ''; return; }
+  out.innerHTML = bot('<span class="gdots"><i></i><i></i><i></i></span>');
   await wait(delay); if (my !== token) return;
-  const slug = best(q) || 'eye-health-exam', x = svc(slug), known = !!best(q);
-  out.innerHTML = `<div class="ga__bot"><span class="ga__av"><img src="assets/brand/mark-dark.png" alt=""></span><p>${known ? `This could be linked to <b>${esc(KB[slug][0])}</b>.` : `Hard to say from that. A full eye health exam is the best place to start.`}</p></div>
-    <a class="ga__res" href="service.html?s=${x.slug}">
-      <img src="${NS.svcImg(x.slug)}" alt="">
-      <span class="ga__txt"><small>We recommend · ${esc(gname(x.group))}</small><b>${esc(x.name)}</b></span>
-      <span class="ga__go">${ic('arrow', 'icon-arrow')}</span>
-    </a>
-    <div class="ga__acts"><a class="btn btn--green btn--sm" href="${BK}" target="_blank" rel="noopener">${ic('cal')} Book</a><span>Guidance only, not a diagnosis.</span></div>`;
+  const hit = best(q), slug = hit || 'eye-health-exam', x = svc(slug);
+  out.innerHTML = bot(`<p>${hit ? `This could be linked to <b>${esc(KB[slug][0])}</b>.` : `Hard to say from that. A full eye health exam is the best place to start.`}</p>`);
+  res.classList.add('is-swap');
+  setTimeout(() => {
+    res.innerHTML = `<div class="gres__img"><img src="${NS.svcImg(x.slug)}" alt=""><span class="gres__badge">${ic('check', 'icon-sm')} Recommended</span></div>
+      <div class="gres__body"><small>${esc(gname(x.group))}</small><h3 class="gres__name">${esc(x.name)}</h3><p class="gres__sum">${esc(x.summary || '')}</p>
+        <div class="finder__acts"><a class="btn btn--green btn--sm" href="${BK}" target="_blank" rel="noopener">${ic('cal')} Book</a><a class="btn btn--outline btn--sm" href="service.html?s=${x.slug}">Learn more ${ic('arrow', 'icon-arrow')}</a></div>
+        <p class="gres__note">Guidance only, not a diagnosis.</p></div>`;
+    res.classList.remove('is-swap');
+  }, 160);
 };
+empty();
 
 /* idle auto-demo: types into the bar until the visitor interacts */
 let manual = false, inView = false, running = false;
@@ -84,7 +89,7 @@ const demo = async () => {
   }
 };
 new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) demo(); }, { threshold: .4 }).observe(root);
-const takeOver = () => { if (manual) return; manual = true; input.value = ''; out.innerHTML = ''; out.classList.remove('on'); };
+const takeOver = () => { if (manual) return; manual = true; input.value = ''; out.innerHTML = ''; };
 ['pointerdown', 'keydown', 'focusin'].forEach(ev => root.addEventListener(ev, e => { if (e.isTrusted) takeOver(); }, true));
 
 let deb;

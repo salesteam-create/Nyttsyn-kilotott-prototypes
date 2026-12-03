@@ -1746,3 +1746,16 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (max-width:600px){.guide2__bar{height:5.6rem;padding-left:1.6rem}.guide2__send{width:4.2rem;height:4.2rem}.ga__res,.ga__acts{margin-left:0}.ga__res img{width:5.2rem;height:5.2rem}.ga__txt b{font-size:1.6rem}}
 .guide2__out,.guide2__out.on{max-height:none;margin-top:2rem;min-height:20rem;align-content:start}
 @media (max-width:600px){.guide2__out,.guide2__out.on{min-height:24rem}}
+
+/* symptom guide v3: two columns, only what's needed */
+.guide--v3{align-items:center}
+.guide--v3 .guide2__quick{justify-content:flex-start;margin-bottom:1.4rem}
+.guide--v3 .guide2__bar{background:#fff}
+.guide3__reply{min-height:7rem;padding-top:1.8rem}
+.guide--v3 .gres{min-height:52rem}
+.guide--v3 .gres__img img{aspect-ratio:16/9}
+.gres__name{font-size:2.6rem;line-height:1.15}
+.gres__sum{font-size:1.45rem;color:var(--ink-2)}
+.guide--v3 .gres__body{gap:1rem}
+.guide--v3 .finder__acts{margin-top:.8rem}
+@media (max-width:990px){.guide--v3 .gres{min-height:0}}
