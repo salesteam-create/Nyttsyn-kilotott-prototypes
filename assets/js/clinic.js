@@ -1,0 +1,147 @@
+/* NyttSyn clinic pages: homepage, service template, about, contact, knowledge.
+   All content comes from NS.content (assets/js/content.js), built from nyttsyn.no.
+   Shopify mapping: each block below corresponds to an OS 2.0 section; services = metaobjects. */
+(() => {
+const { ic, esc } = NS;
+const C = NS.content || { services: [], groups: [], clinic: {} };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const IMG = {
+  'oyehelseunderskelse': NS.clinic + 'exam-phoropter.jpg', 'nevrooptometri': NS.clinic + 'exam-slitlamp.jpg',
+  'learevansker': NS.clinic + 'reading-glasses.jpg', 'barn': NS.media + 'svc-children.jpg',
+  'nevrooptometrisk-rehabilitering-stavanger': NS.clinic + 'exam-autorefractor.jpg', 'vt-synterapi': NS.clinic + 'eye-prism.jpg',
+  'binokular-amblyopi-behandling-stavanger': NS.media + 'svc-amblyopia.jpg', 'behandling-av-skjeling': NS.clinic + 'eye-closeup.jpg',
+  'optometrisk-fototerapi-syntonics': NS.clinic + 'exam-trial-frame.jpg', 'torre-oyne': NS.clinic + 'dry-eye.jpg',
+  'amd': NS.media + 'cat-lenses.jpg', 'linser': NS.clinic + 'contact-lens.jpg', 'sklerale-linser': NS.clinic + 'scleral-lens.jpg',
+  'myopikontroll': NS.clinic + 'myopia-glasses.jpg', 'nattlinser-orthok': NS.media + 'card-3.jpg'
+};
+const bySlug = s => C.services.find(x => x.slug === s || x.source === s);
+NS.svcImg = s => { const x = bySlug(s); return IMG[x ? x.source : s] || NS.clinic + 'exam-phoropter.jpg'; };
+const url = x => `service.html?s=${x.slug}`;
+const groupName = id => (C.groups.find(g => g.id === id) || {}).name || '';
+const BK = (C.clinic && C.clinic.booking) || NS.booking;
+const book = (label = 'Book eye exam', cls = 'btn btn--green') => `<a class="${cls}" href="${BK}" target="_blank" rel="noopener">${ic('cal')} ${esc(label)}</a>`;
+const card = x => `<a class="scard" href="${url(x)}"><div class="scard__img"><img src="${NS.svcImg(x.slug)}" alt="" loading="lazy"></div>
+  <div class="scard__body"><small>${esc(groupName(x.group))}</small><h3>${esc(x.name)}</h3><p>${esc(x.summary || '')}</p><span class="scard__more">Learn more ${ic('right')}</span></div></a>`;
+const hoursHTML = () => { const t = (new Date().getDay() + 6) % 7; return `<ul class="hours">${(C.clinic.hours || []).map(([d, h], i) => `<li class="${i === t ? 'today' : ''}"><span>${esc(d)}</span><span>${esc(h)}</span></li>`).join('')}</ul>`; };
+
+/* ---------- shared blocks ---------- */
+function renderServices(root) {
+  const tabs = $('[data-svc-tabs]', root), grid = $('[data-svc-grid]', root); if (!grid) return;
+  const all = [{ id: 'all', name: 'All services' }].concat(C.groups);
+  tabs.innerHTML = all.map((g, i) => `<button class="pill${i ? '' : ' is-active'}" data-g="${g.id}">${esc(g.name)} <em>${g.id === 'all' ? C.services.length : C.services.filter(x => x.group === g.id).length}</em></button>`).join('');
+  const show = id => { grid.innerHTML = C.services.filter(x => id === 'all' || x.group === id).map(card).join(''); };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; $$('[data-g]', tabs).forEach(x => x.classList.toggle('is-active', x === b)); show(b.dataset.g); });
+  show('all');
+}
+function renderFinder(root) {
+  const chips = $('[data-finder-chips]', root), res = $('[data-finder-res]', root); if (!chips) return;
+  const list = (C.symptom_finder || []).filter(f => bySlug(f.slug));
+  chips.innerHTML = list.map((f, i) => `<button class="finder__chip${i ? '' : ' is-on'}" data-i="${i}">${esc(f.symptom)}</button>`).join('');
+  const show = i => { const x = bySlug(list[i].slug); res.classList.add('is-swap'); setTimeout(() => {
+    res.innerHTML = `<img src="${NS.svcImg(x.slug)}" alt=""><div class="finder__body"><small>We recommend · ${esc(groupName(x.group))}</small><h3>${esc(x.name)}</h3><p>${esc(x.summary || '')}</p>
+      <div class="finder__acts">${book('Book this', 'btn btn--green btn--sm')}<a class="btn btn--outline btn--sm" href="${url(x)}">Learn more ${ic('arrow','icon-arrow')}</a></div></div>`;
+    res.classList.remove('is-swap'); }, 180); };
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; $$('[data-i]', chips).forEach(x => x.classList.toggle('is-on', x === b)); show(+b.dataset.i); });
+  if (list.length) show(0);
+}
+function renderTestimonials(root) {
+  const R = (C.testimonials || []).slice(0, 6); const el = $('[data-rv-stack]', root); if (!el || !R.length) return;
+  const imgs = [NS.clinic + 'exam-slitlamp.jpg', NS.clinic + 'exam-trial-frame.jpg', NS.clinic + 'eye-closeup.jpg'];
+  el.innerHTML = imgs.map((s, k) => `<div class="rv__card" data-k="${k}"><img src="${s}" alt=""></div>`).join('');
+  const cards = [...el.children], q = $('[data-rv-quote]', root); let cur = 0, timer;
+  const show = i => { cur = (i + R.length) % R.length; cards.forEach((c, k) => c.dataset.pos = (k - cur % 3 + 3) % 3);
+    q.style.opacity = 0; setTimeout(() => { q.textContent = R[cur].quote; $('[data-rv-name]', root).textContent = R[cur].name; $('[data-rv-item]', root).textContent = 'Patient at NyttSyn'; q.style.opacity = 1; }, 200);
+    const bar = $('[data-rv-bar]', root); bar.style.width = (100 / R.length) + '%'; bar.style.transform = `translateX(${cur * 100}%)`;
+    clearTimeout(timer); timer = setTimeout(() => show(cur + 1), 7000); };
+  $$('[data-rv]', root).forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.rv)));
+  show(0);
+}
+function renderFaq(el, list) { if (!el) return; el.innerHTML = list.map((f, i) => `<div class="acc${i ? '' : ' open'}"><button class="acc__q"><span class="pm"></span>${esc(f.q)}</button><div class="acc__a"><div><p>${esc(f.a)}</p></div></div></div>`).join(''); }
+function renderKnowledge(el, n = 3) { if (!el) return; const list = (C.knowledge || []).concat(C.blog || []).slice(0, n);
+  el.innerHTML = list.map(k => `<a class="kcard" href="${k.source_url || 'knowledge.html'}" target="_blank" rel="noopener"><small>${k.date ? esc(k.date) : 'Knowledge'}</small><h3>${esc(k.title)}</h3><p>${esc(k.summary || '')}</p><span class="scard__more">Read ${ic('right')}</span></a>`).join(''); }
+function fillContact() {
+  $$('[data-hours]').forEach(el => el.innerHTML = hoursHTML());
+  $$('[data-addr]').forEach(el => el.textContent = `${C.clinic.address || ''}${C.clinic.floor ? ', ' + C.clinic.floor : ''}`);
+  $$('[data-parking]').forEach(el => el.textContent = C.clinic.parking || '');
+}
+function heroSlider() {
+  const hero = $('#hero'); if (!hero) return;
+  const slides = $$('.hero__slide', hero), dots = $$('.hero__dot', hero); let cur = 0, timer; const DUR = 7000;
+  const go = i => { slides[cur].classList.remove('is-active'); dots[cur]?.classList.remove('is-active'); const ov = slides[cur].querySelector('video'); ov && ov.pause();
+    cur = (i + slides.length) % slides.length; slides[cur].classList.add('is-active'); const d = dots[cur]; if (d) { void d.offsetWidth; d.classList.add('is-active'); }
+    const v = slides[cur].querySelector('video'); if (v) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    hero.classList.toggle('is-light-nav', slides[cur].dataset.light === '1' && innerWidth > 990); clearTimeout(timer); timer = setTimeout(() => go(cur + 1), DUR); };
+  hero.style.setProperty('--dur', DUR + 'ms'); dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  $$('[data-hero]', hero).forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.hero)));
+  go(0);
+}
+
+/* ---------- page: service ---------- */
+function servicePage() {
+  const root = $('[data-service]'); if (!root) return;
+  const s = new URLSearchParams(location.search).get('s'); const x = bySlug(s) || C.services[0]; if (!x) return;
+  document.title = `${x.name} – NyttSyn Stavanger`;
+  const steps = x.how_it_works || [], rel = (x.related || []).map(bySlug).filter(Boolean);
+  const more = rel.length ? rel : C.services.filter(y => y.group === x.group && y.slug !== x.slug);
+  root.innerHTML = `
+  <div class="container">
+    <nav class="crumbs crumbs--page" aria-label="Breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#services">${esc(groupName(x.group))}</a><span>/</span><span>${esc(x.name)}</span></nav>
+    <section class="phero">
+      <div><span class="eyebrow-g">${esc(groupName(x.group))}</span><h1>${esc(x.headline || x.name)}</h1><p class="lead">${esc(x.summary || '')}</p>
+        <div class="chips">${x.duration ? `<span class="chip">${ic('clock')} ${esc(x.duration)}</span>` : ''}${x.price ? `<span class="chip">${ic('tag')} ${esc(x.price)}</span>` : ''}<span class="chip">${ic('pin')} Stavanger</span></div>
+        <div class="phero__acts">${book('Book an appointment')}<a class="btn btn--outline" href="tel:+4793210600">${ic('phone')} Call us</a></div></div>
+      <div class="phero__img"><img src="${NS.svcImg(x.slug)}" alt="${esc(x.name)}"></div>
+    </section>
+  </div>
+  ${(x.for_whom || []).length ? `<section class="section" style="padding-top:2rem"><div class="container forwho">
+    <div class="sec-head sec-head--left"><span class="eyebrow-g">Is this for you?</span><h2 class="h-lg">Who we help</h2><p>If any of these sound familiar, an assessment is a good first step.</p></div>
+    <ul class="forwho__list">${x.for_whom.map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul></div></section>` : ''}
+  ${steps.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--left"><span class="eyebrow-g">How it works</span><h2 class="h-lg">What to expect</h2></div>
+    <div class="hsteps" style="--n:${Math.min(steps.length, 4)}">${steps.map((st, i) => `<div class="hstep"><small>Step ${i + 1}</small><b>${esc(st.title)}</b><p>${esc(st.text)}</p></div>`).join('')}</div></div></section>` : ''}
+  ${((x.what_we_check_or_methods || []).length || (x.facts || []).length) ? `<section class="section"><div class="container split2">
+    ${(x.what_we_check_or_methods || []).length ? `<div><div class="sec-head sec-head--left"><span class="eyebrow-g">Methods</span><h2 class="h-lg">What we look at</h2></div><ul class="methods">${x.what_we_check_or_methods.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : '<div></div>'}
+    ${(x.facts || []).length ? `<div class="facts">${x.facts.slice(0, 4).map(f => `<div class="fact">${ic('sparkle')}<div>${esc(f)}</div></div>`).join('')}</div>` : ''}
+  </div></section>` : ''}
+  ${(x.faq || []).length ? `<section class="section"><div class="container faq"><div class="faq__intro"><h2 class="h-lg">Questions about ${esc(x.name.toLowerCase())}</h2><p>Can't find your answer? We're happy to talk it through.</p><a class="btn btn--outline btn--sm" href="contact.html">Contact us</a></div><div data-svc-faq></div></div></section>` : ''}
+  <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="contact.html#prices">See prices</a></div></div></div></section>
+  ${more.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--row"><h2 class="h-lg">Related services</h2><a class="btn btn--outline btn--sm" href="index.html#services">All services ${ic('arrow','icon-arrow')}</a></div><div class="svcgrid">${more.slice(0, 4).map(card).join('')}</div></div></section>` : ''}`;
+  renderFaq($('[data-svc-faq]', root), x.faq || []);
+}
+
+/* ---------- page: about ---------- */
+function aboutPage() {
+  const root = $('[data-about]'); if (!root) return; const c = C.clinic;
+  $('[data-about-long]', root).innerHTML = (c.about_long || []).map(p => `<p>${esc(p)}</p>`).join('');
+  $('[data-cred]', root).innerHTML = (c.credentials || []).concat(c.education || []).map(t => `<li>${ic('award')}<span>${esc(t)}</span></li>`).join('');
+}
+/* ---------- page: contact ---------- */
+function contactPage() {
+  const el = $('[data-prices]'); if (el) el.innerHTML = (C.prices || []).map(p => `<tr><td>${esc(p.service)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</td><td>${esc(p.price)}</td></tr>`).join('');
+  const f = $('[data-cform]'); if (f) f.addEventListener('submit', e => { e.preventDefault(); f.reset(); NS.toast('Thanks! We will get back to you shortly.'); });
+}
+/* ---------- page: knowledge ---------- */
+function knowledgePage() {
+  const root = $('[data-khub]'); if (!root) return;
+  const k = $('[data-k="knowledge"]', root), b = $('[data-k="blog"]', root);
+  const cardsOf = list => list.map(x => `<a class="kcard" href="${x.source_url || '#'}" target="_blank" rel="noopener"><small>${x.date ? esc(x.date) : 'Article'}</small><h3>${esc(x.title)}</h3><p>${esc(x.summary || '')}</p><span class="scard__more">Read ${ic('right')}</span></a>`).join('');
+  k.innerHTML = `<div class="kgrid">${cardsOf(C.knowledge || [])}</div>`; b.innerHTML = `<div class="kgrid">${cardsOf(C.blog || [])}</div>`;
+  renderFaq($('[data-k="faq"]', root), C.faq || []);
+  const tabs = $$('[data-ktab]', root);
+  const show = id => { tabs.forEach(t => t.classList.toggle('is-active', t.dataset.ktab === id)); $$('.kpane', root).forEach(p => p.hidden = p.dataset.k !== id); };
+  tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.ktab); history.replaceState(null, '', '#' + t.dataset.ktab); }));
+  const h = location.hash.slice(1); show(['knowledge', 'blog', 'faq'].includes(h) ? h : 'knowledge');
+}
+
+/* ---------- homepage ---------- */
+function homePage() {
+  const root = $('[data-home]'); if (!root) return;
+  renderFinder(root); renderServices(root); renderTestimonials(root);
+  renderFaq($('[data-home-faq]', root), (C.faq || []).slice(0, 5)); renderKnowledge($('[data-home-k]', root), 3);
+  const sb = $('[data-shopband]', root);
+  if (sb) sb.innerHTML = ['kjerag', 'preikestolen', 'hydra-drops'].map(NS.byId).filter(Boolean).map(p => `<a class="shopband__p" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><br><span>${NS.kr(p.price)}</span></div></a>`).join('');
+}
+
+// render content before theme boot binds carousels/accordions/reveals
+homePage(); servicePage(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
+})();

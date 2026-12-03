@@ -114,32 +114,56 @@ function megaClinic() {
   </div></div>`;
 }
 
+const MODE = document.body.dataset.mode === 'shop' ? 'shop' : 'clinic';
+NS.mode = MODE;
+const svcUrl = slug => `service.html?s=${slug}`;
+const groups = () => (NS.content && NS.content.groups) || [];
+const svcIn = g => ((NS.content && NS.content.services) || []).filter(x => x.group === g);
+function megaServices() {
+  const cols = groups().map(g => `<div class="mega__col"><h4>${esc(g.name)}</h4><ul>${svcIn(g.id).map(x => `<li><a href="${svcUrl(x.slug)}">${esc(x.nav_label || x.name)}</a></li>`).join('')}</ul></div>`).join('');
+  return `<div class="mega"><div class="mega__inner mega__inner--svc">
+    <div class="mega__svc">${cols}</div>
+    <a class="mega__promo" href="${NS.booking}" target="_blank" rel="noopener"><img src="${NS.clinic}exam-trial-frame.jpg" alt="" loading="lazy"><div><span class="eyebrow">Not sure where to start?</span><h3>Book an eye health exam</h3><span class="btn btn--light btn--sm">Book now ${ic('arrow','icon-arrow')}</span></div></a>
+  </div></div>`;
+}
+function megaInfo() {
+  const links = [['Knowledge', 'knowledge.html#knowledge'], ['Blog', 'knowledge.html#blog'], ['FAQ', 'knowledge.html#faq']];
+  return `<div class="mega mega--small"><div class="mega__inner mega__inner--small"><div class="mega__col"><ul>${links.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></div></div>`;
+}
 function headerHTML() {
-  return `
-  <div class="announce"><div class="container">
-    <div class="announce__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a></div>
-    <div class="announce__msg"><div class="announce__track">
-      <div class="announce__item is-active">${ic('eyecheck','icon-sm')} Eye exams available this week <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Book</a></div>
-      <div class="announce__item">${ic('truck','icon-sm')} Free shipping over 1,500 kr</div>
-      <div class="announce__item">${ic('sun','icon-sm')} New: prescription sunglasses <a class="announce__pill" href="collection.html?type=sun">Shop</a></div>
-    </div></div>
-    <div class="announce__links"><a href="index.html#clinic">The clinic</a><a href="index.html#faq">Help</a></div>
-  </div></div>
-  <header class="header" id="header"><div class="container header__inner">
-    <nav class="nav" aria-label="Main menu">
+  const shop = MODE === 'shop';
+  const announce = shop
+    ? [`${ic('truck','icon-sm')} Free shipping over 1,500 kr`, `${ic('eyecheck','icon-sm')} Every pair checked and fitted by an optician`, `${ic('sun','icon-sm')} Prescription sunglasses <a class="announce__pill" href="collection.html?type=sun&rx=1">Shop</a>`]
+    : [`${ic('eyecheck','icon-sm')} Eye exams available this week <a class="announce__pill" href="${NS.booking}" target="_blank" rel="noopener">Book</a>`, `${ic('pin','icon-sm')} Kvitsøygata 10, Stavanger · Free parking outside`, `${ic('clock','icon-sm')} Thorough exams. Always time.`];
+  const nav = shop ? `
       <div class="nav__item"><a class="nav__link" href="collection.html">Eyewear ${ic('chev')}</a>${megaShop()}</div>
       <div class="nav__item"><a class="nav__link" href="collection.html?type=sun">Sunglasses</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#clinic">Clinic ${ic('chev')}</a>${megaClinic()}</div>
       <div class="nav__item"><a class="nav__link" href="collection.html?type=care">Eye care</a></div>
-      <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Sale <span class="nav__tag">-20%</span></a></div>
-    </nav>
+      <div class="nav__item"><a class="nav__link" href="${NS.booking}" target="_blank" rel="noopener">Order lenses</a></div>
+      <div class="nav__item"><a class="nav__link" href="collection.html?sale=1">Sale <span class="nav__tag">-20%</span></a></div>` : `
+      <div class="nav__item"><a class="nav__link" href="index.html#services">Services ${ic('chev')}</a>${megaServices()}</div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="knowledge.html">Knowledge ${ic('chev')}</a>${megaInfo()}</div>
+      <div class="nav__item"><a class="nav__link" href="contact.html#prices">Prices</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>`;
+  const portal = shop
+    ? `<a class="portal portal--back" href="index.html">${ic('left','icon-sm')} <span>NyttSyn Clinic</span></a>`
+    : `<a class="portal" href="shop.html">${ic('bag','icon-sm')} <span>Shop</span></a>`;
+  return `
+  <div class="announce"><div class="container">
+    <div class="announce__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a></div>
+    <div class="announce__msg"><div class="announce__track">${announce.map((m, i) => `<div class="announce__item${i ? '' : ' is-active'}">${m}</div>`).join('')}</div></div>
+    <div class="announce__links">${shop ? '<a href="index.html">The clinic</a><a href="shop.html#faq">Help</a>' : '<a href="tel:+4793210600">+47 932 10 600</a><a href="shop.html">Shop</a>'}</div>
+  </div></div>
+  <header class="header header--${MODE}" id="header"><div class="container header__inner">
+    <a class="logo" href="${shop ? 'shop.html' : 'index.html'}" aria-label="NyttSyn ${shop ? 'Shop' : 'home'}"><img src="assets/brand/lockup-dark.png" alt="NyttSyn">${shop ? '<span class="logo__tag">Shop</span>' : ''}</a>
+    <nav class="nav" aria-label="Main menu">${nav}</nav>
     <button class="hicon burger" data-open="mmenu" aria-label="Menu">${ic('menu')}</button>
-    <a class="logo" href="index.html" aria-label="NyttSyn home"><img src="assets/brand/lockup-dark.png" alt="NyttSyn"></a>
     <div class="header__actions">
       <button class="hicon" data-open="search" aria-label="Search">${ic('search')}</button>
-      <a class="hicon hicon--hide-m" href="#" aria-label="Account">${ic('user')}</a>
-      <button class="hicon hicon--hide-m" data-wish-open aria-label="Wishlist">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>
-      <button class="hicon" data-open="cart" aria-label="Cart">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
+      ${shop ? `<button class="hicon hicon--hide-m" data-wish-open aria-label="Wishlist">${ic('heart')}<span class="hicon__count" data-wish-count>0</span></button>` : ''}
+      <button class="hicon${shop ? '' : ' hicon--cart-quiet'}" data-open="cart" aria-label="Cart">${ic('bag')}<span class="hicon__count" data-cart-count>0</span></button>
+      ${portal}
       <a class="btn btn--green btn--sm header__book" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a>
     </div>
   </div></header>`;
@@ -155,13 +179,13 @@ function footerHTML() {
         <div class="footer__news footer__brand">
           <img src="assets/brand/logo-light.png" alt="NyttSyn">
           <h4>Newsletter</h4>
-          <p>10% off your first order.</p>
+          <p>Eye health tips and clinic news, a few times a year.</p>
           <form class="newsletter" data-news><input type="email" required placeholder="Email address" aria-label="Email"><button class="btn btn--light btn--sm">Subscribe</button></form>
           <div class="footer__social"><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="TikTok">${ic('tt')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div>
         </div>
-        <div><h4>Shop</h4><ul>${shopLinks.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-        <div><h4>Clinic</h4><ul>${clinicLinks.slice(0,4).map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book now</a></li></ul></div>
-        <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+        <div><h4>Services</h4><ul>${groups().map(g => `<li><a href="index.html#services">${esc(g.name)}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book an exam</a></li></ul></div>
+        <div><h4>NyttSyn</h4><ul><li><a href="about.html">About</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="knowledge.html#faq">FAQ</a></li><li><a href="contact.html#prices">Prices</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Shop</h4><ul><li><a href="shop.html">Shop home</a></li>${shopLinks.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
         <div><h4>Visit</h4><ul>
           <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3rd floor<br>4014 Stavanger</span></li>
           <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
@@ -204,9 +228,13 @@ function chromeHTML() {
   <aside class="drawer drawer--left mmenu" id="mmenu" aria-label="Menu">
     <div class="drawer__head"><img src="assets/brand/lockup-dark.png" alt="NyttSyn" style="height:3.2rem"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="drawer__body">
-      <div class="mmenu__tabs"><button class="is-active" data-mtab="0">Shop</button><button data-mtab="1">Clinic</button></div>
-      <div class="mmenu__pane on">${shopLinks.map(([t,h])=>`<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
-      <div class="mmenu__pane">${clinicLinks.concat(eyeLinks).map(([t,h])=>`<a href="${h}" data-close-nav>${t} ${ic('chevr','icon-sm')}</a>`).join('')}</div>
+      ${(() => {
+        const clinicPane = `<div class="mmenu__group"><b>Services</b>${groups().map(g => `<details><summary>${esc(g.name)} ${ic('chev','icon-sm')}</summary>${svcIn(g.id).map(x => `<a href="${svcUrl(x.slug)}">${esc(x.nav_label || x.name)}</a>`).join('')}</details>`).join('')}</div>
+          <a href="about.html">About ${ic('chevr','icon-sm')}</a><a href="knowledge.html">Knowledge ${ic('chevr','icon-sm')}</a><a href="contact.html#prices">Prices ${ic('chevr','icon-sm')}</a><a href="contact.html">Contact ${ic('chevr','icon-sm')}</a>`;
+        const shopPane = `<a href="shop.html">Shop home ${ic('chevr','icon-sm')}</a>${shopLinks.map(([t,h]) => `<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}`;
+        const panes = MODE === 'shop' ? [['Shop', shopPane], ['Clinic', clinicPane]] : [['Clinic', clinicPane], ['Shop', shopPane]];
+        return `<div class="mmenu__tabs">${panes.map(([t], i) => `<button class="${i ? '' : 'is-active'}" data-mtab="${i}">${t}</button>`).join('')}</div>` + panes.map(([, h], i) => `<div class="mmenu__pane${i ? '' : ' on'}">${h}</div>`).join('');
+      })()}
     </div>
     <div class="mmenu__foot"><a class="btn btn--green btn--block" href="${NS.booking}" target="_blank" rel="noopener">${ic('cal')} Book eye exam</a><a class="btn btn--outline btn--block" href="tel:+4793210600">${ic('phone')} +47 932 10 600</a></div>
   </aside>
@@ -214,7 +242,7 @@ function chromeHTML() {
     <div class="search__bar">${ic('search')}<input type="search" placeholder="Search eyewear or services" data-search-input aria-label="Search"><button class="x-btn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="search__body">
       <h4>Popular</h4>
-      <div class="search__tags">${['Sunglasses','Round','Titanium','Gold','Eye exam'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
+      <div class="search__tags">${['Headaches','Dry eyes','Children','Contact lenses','Sunglasses'].map(t=>`<button class="pill" data-tag="${t}">${t}</button>`).join('')}</div>
       <h4 data-search-h>Most popular</h4>
       <div class="search__res" data-search-res></div>
     </div>
@@ -360,9 +388,9 @@ function renderSearch(q = '') {
   const res = $('[data-search-res]'), h = $('[data-search-h]');
   let list = NS.products;
   if (q) list = NS.products.filter(p => [p.name, p.shape, p.material, p.type === 'sun' ? 'sunglasses sun' : p.type === 'care' ? 'eye care cleaning drops case' : 'optical glasses', p.colors.join(' '), p.feat.join(' ')].join(' ').toLowerCase().includes(q));
-  const svc = q ? NS.services.filter(s => s.name.toLowerCase().includes(q)) : [];
+  const svc = q ? ((NS.content && NS.content.services) || []).filter(s => [s.name, s.summary, (s.for_whom || []).join(' ')].join(' ').toLowerCase().includes(q)) : [];
   h.textContent = q ? `${list.length + svc.length} results for “${q}”` : 'Most popular';
-  res.innerHTML = svc.map(s => `<a class="mega__card" href="index.html#clinic"><div class="media"><img src="${s.img}" alt=""></div><b>${s.name}</b><span>Clinic</span></a>`).join('') +
+  res.innerHTML = svc.slice(0, 6).map(s => `<a class="mega__card" href="service.html?s=${s.slug}"><div class="media"><img src="${NS.svcImg ? NS.svcImg(s.slug) : ''}" alt=""></div><b>${esc(s.name)}</b><span>Clinic service</span></a>`).join('') +
     list.slice(0, q ? 12 : 6).map(p => `<a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt=""></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('') +
     (!list.length && !svc.length ? `<p class="search__empty">No results.</p>` : '');
 }
