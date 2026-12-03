@@ -2134,3 +2134,12 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .mshop__go{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .25s,transform .25s}
 .mshop:active .mshop__go{transform:scale(.94)}
 .mshop:hover .mshop__go{background:rgba(255,255,255,.22)}
+
+/* hotspot cards stay inside the frame (offset set by theme.js) */
+.spot__card{translate:var(--dx,0px) 0;max-width:calc(100vw - 4.8rem)}
+.spot.open,.spot:hover{z-index:6}
+.spot--below .spot__card{bottom:auto;top:calc(100% + 1.4rem);transform:translate(-50%,-10px)}
+.spot--below.open .spot__card,.spot--below:hover .spot__card{transform:translate(-50%,0)}
+@media (max-width:749px){.spot__card{width:min(24rem,calc(100vw - 6.4rem));padding:1.4rem 1.6rem}.spot__card b{font-size:1.55rem}.spot__card p{font-size:1.3rem}}
+/* touch screens: cards open on tap only (no sticky :hover after closing) */
+@media (hover:none){.spot:not(.open):hover .spot__card{opacity:0;visibility:hidden}.spot:not(.open):hover{z-index:3}}

@@ -478,7 +478,21 @@ NS.initVideos = () => {
 
 /* ---------------- hotspots / accordion ---------------- */
 NS.initSpots = () => {
-  $$('.spot__btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const s = b.closest('.spot'); const was = s.classList.contains('open'); $$('.spot.open').forEach(x => x.classList.remove('open')); if (!was) s.classList.add('open'); }));
+  /* hotspot cards: keep the card inside its image frame (flip below the dot near the top, shift sideways near the edges) */
+  const placeSpot = sp => {
+    const card = sp.querySelector('.spot__card'); if (!card) return;
+    const frame = sp.closest('.hs__stage') || sp.offsetParent || sp.parentElement; if (!frame) return;
+    sp.style.setProperty('--dx', '0px'); sp.classList.remove('spot--below');
+    const f = frame.getBoundingClientRect(), b = sp.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight, gap = 12;
+    const cx = b.left + b.width / 2;
+    if (b.top - f.top < ch + 22 && f.bottom - b.bottom > ch + 22) sp.classList.add('spot--below');
+    const left = cx - cw / 2, min = f.left + gap, max = f.right - gap - cw;
+    const dx = max < min ? (f.left + f.width / 2 - cw / 2) - left : Math.min(Math.max(left, min), max) - left;
+    sp.style.setProperty('--dx', Math.round(dx) + 'px');
+  };
+  $$('.spot').forEach(sp => sp.addEventListener('mouseenter', () => placeSpot(sp)));
+  $$('.spot__btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const s = b.closest('.spot'); const was = s.classList.contains('open'); $$('.spot.open').forEach(x => x.classList.remove('open')); if (!was) { placeSpot(s); s.classList.add('open'); } }));
+  addEventListener('resize', () => $$('.spot.open').forEach(placeSpot));
   document.addEventListener('click', () => $$('.spot.open').forEach(x => x.classList.remove('open')));
 };
 NS.initAcc = () => {
