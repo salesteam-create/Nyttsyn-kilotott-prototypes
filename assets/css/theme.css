@@ -2051,3 +2051,11 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .visit__static:hover .visit__open{background:var(--ink);color:#fff}
 .visit__attr{position:absolute;right:1rem;bottom:.6rem;font-size:1rem;color:rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){.vpin__dot::before{animation:none}}
+
+/* prices page hero */
+.prhero{padding:2.4rem 0 4.8rem;max-width:84rem}
+.prhero h1{font-size:clamp(4rem,5vw,6.4rem);line-height:1.04;letter-spacing:-.04em;margin:1.4rem 0 1.6rem}
+.prhero .lead{max-width:56ch}
+.prhero__facts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.8rem}
+.prhero__facts li{display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 1.5rem;border-radius:99px;background:var(--bg-2,#f3f3f1);font-size:1.35rem;font-weight:500}
+.prhero__facts .icon{width:1.5rem;height:1.5rem;color:var(--accent)}

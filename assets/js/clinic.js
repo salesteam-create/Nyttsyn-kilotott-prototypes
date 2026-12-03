@@ -151,7 +151,7 @@ function servicePage() {
       <ol class="svc-meth__list">${x.what_we_check_or_methods.map((m, i) => `<li style="--i:${i + 3}"><span>${String(i + 1).padStart(2, '0')}</span><p>${esc(m)}</p></li>`).join('')}</ol></div>
     <div class="svc-frame svc-meth__img"><div class="svc-pz"><img src="${imgs[1]}" alt="" loading="lazy"></div></div></div></section>` : ''}
   ${(x.faq || []).length ? `<section class="section"><div class="container faq"><div class="faq__intro"><h2 class="h-lg">Questions about ${esc(x.name.toLowerCase())}</h2><p>Can't find your answer? We're happy to talk it through.</p><a class="btn btn--outline btn--sm" href="contact.html">Contact us</a></div><div data-svc-faq></div></div></section>` : ''}
-  <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="contact.html#prices">See prices</a></div></div></div></section>
+  <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="prices.html">See prices</a></div></div></div></section>
   <section class="section" style="padding-bottom:0"><div class="container">${aiNudge('Not sure this is the right service?', 'Tell our AI search what you notice and it points you to the right assessment.')}</div></section>
   ${more.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--row"><h2 class="h-lg">Related services</h2><a class="btn btn--outline btn--sm" href="index.html#services">All services ${ic('arrow','icon-arrow')}</a></div><div class="svcgrid">${more.slice(0, 4).map(card).join('')}</div></div></section>` : ''}`;
   renderFaq($('[data-svc-faq]', root), x.faq || []);
@@ -327,6 +327,7 @@ function aboutPage() {
 function contactPage() {
   const el = $('[data-prices]'); if (el) el.innerHTML = (C.prices || []).map(p => `<tr><td>${esc(p.service)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</td><td>${esc(p.price)}</td></tr>`).join('');
   priceFinder();
+  renderFaq($('[data-price-faq]'), (C.faq || []).filter(f => /referral|covered|insurance|how long/i.test(f.q || f.question || '')));
   const f = $('[data-cform]'); if (f) f.addEventListener('submit', e => { e.preventDefault(); f.reset(); NS.toast('Thanks! We will get back to you shortly.'); });
 }
 /* ---------- page: knowledge ---------- */

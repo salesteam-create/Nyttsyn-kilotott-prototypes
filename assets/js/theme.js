@@ -172,7 +172,7 @@ function headerHTML() {
       <div class="nav__item"><a class="nav__link" href="index.html#services">Services ${ic('chev')}</a>${megaServices()}</div>
       <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
       <div class="nav__item"><a class="nav__link" href="knowledge.html">Knowledge ${ic('chev')}</a>${megaInfo()}</div>
-      <div class="nav__item"><a class="nav__link" href="contact.html#prices">Prices</a></div>
+      <div class="nav__item"><a class="nav__link" href="prices.html">Prices</a></div>
       <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>`;
   const portal = shop
     ? `<a class="portal portal--back" href="index.html">${ic('left','icon-sm')} <span>NyttSyn Clinic</span></a>`
@@ -213,7 +213,7 @@ function footerHTML() {
         </div>
         ${MODE === 'shop' ? `<div><h4>Shop</h4><ul><li><a href="shop.html">Shop home</a></li>${shopLinks.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
         <div><h4>Help</h4><ul><li><a href="shop.html#faq">FAQ</a></li><li><a href="shop.html#faq">Delivery &amp; returns</a></li><li><a href="mailto:info@nyttsyn.no">Contact</a></li><li><a href="index.html">NyttSyn Clinic</a></li></ul></div>` : `<div><h4>Services</h4><ul>${groups().map(g => `<li><a href="index.html#services">${esc(g.name)}</a></li>`).join('')}<li><a href="${NS.booking}" target="_blank" rel="noopener">Book an exam</a></li></ul></div>
-        <div><h4>NyttSyn</h4><ul><li><a href="about.html">About</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="knowledge.html#faq">FAQ</a></li><li><a href="contact.html#prices">Prices</a></li><li><a href="contact.html">Contact</a></li><li><a href="shop.html">Shop</a></li></ul></div>`}
+        <div><h4>NyttSyn</h4><ul><li><a href="about.html">About</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="knowledge.html#faq">FAQ</a></li><li><a href="prices.html">Prices</a></li><li><a href="contact.html">Contact</a></li><li><a href="shop.html">Shop</a></li></ul></div>`}
         <div><h4>Visit</h4><ul>
           <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3rd floor<br>4014 Stavanger</span></li>
           <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
@@ -259,7 +259,7 @@ function chromeHTML() {
     <div class="drawer__body">
       ${(() => {
         const clinicPane = `<div class="mmenu__group"><b>Services</b>${groups().map(g => `<details><summary>${esc(g.name)} ${ic('chev','icon-sm')}</summary>${svcIn(g.id).map(x => `<a href="${svcUrl(x.slug)}">${esc(x.nav_label || x.name)}</a>`).join('')}</details>`).join('')}</div>
-          <a href="about.html">About ${ic('chevr','icon-sm')}</a><a href="knowledge.html">Knowledge ${ic('chevr','icon-sm')}</a><a href="contact.html#prices">Prices ${ic('chevr','icon-sm')}</a><a href="contact.html">Contact ${ic('chevr','icon-sm')}</a>`;
+          <a href="about.html">About ${ic('chevr','icon-sm')}</a><a href="knowledge.html">Knowledge ${ic('chevr','icon-sm')}</a><a href="prices.html">Prices ${ic('chevr','icon-sm')}</a><a href="contact.html">Contact ${ic('chevr','icon-sm')}</a>`;
         const shopPane = `<a href="shop.html">Shop home ${ic('chevr','icon-sm')}</a>${shopLinks.map(([t,h]) => `<a href="${h}">${t} ${ic('chevr','icon-sm')}</a>`).join('')}`;
         return MODE === 'shop' ? `<div class="mmenu__pane on">${shopPane}<a href="index.html">${ic('left','icon-sm')} NyttSyn Clinic</a></div>` : `<div class="mmenu__pane on">${clinicPane}<a href="shop.html">${ic('bag','icon-sm')} Shop &amp; products ${ic('chevr','icon-sm')}</a></div>`;
       })()}
