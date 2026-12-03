@@ -199,6 +199,15 @@ function priceFinder() {
   draw();
 }
 
+
+/* visit section: map / building photo toggle (Shopify: map embed + image block in a "Visit us" section) */
+function visitMedia() {
+  $$('[data-vmedia]').forEach(m => m.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return; m.dataset.view = b.dataset.v;
+    $$('[data-v]', m).forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
+  }));
+}
+
 /* ---------- page: about ---------- */
 function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
@@ -260,6 +269,6 @@ function homePage() {
 }
 
 // render content before theme boot binds carousels/accordions/reveals
-homePage(); servicePage(); svcMotion(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+homePage(); servicePage(); svcMotion(); visitMedia(); aboutPage(); contactPage(); knowledgePage(); fillContact();
 if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
 })();

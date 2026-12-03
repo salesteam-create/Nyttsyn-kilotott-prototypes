@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/brand/mark-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/theme.css?v=91">
+<link rel="stylesheet" href="assets/css/theme.css?v=92">
 <link rel="stylesheet" href="assets/css/specular.css?v=63">
 </head>
 <body>
@@ -203,7 +203,11 @@
 <section class="section" id="visit" style="padding-top:0">
   <div class="container">
     <div class="visit reveal">
-      <div class="visit__img"><img src="assets/clinic/clinic-building.jpg" alt="The NyttSyn clinic building in Stavanger" loading="lazy"></div>
+      <div class="visit__img visit__media" data-vmedia data-view="map">
+        <iframe class="visit__map" title="Map: NyttSyn, Kvitsøygata 10, Stavanger" src="https://www.google.com/maps?q=NyttSyn,+Kvits%C3%B8ygata+10,+4014+Stavanger&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <img class="visit__photo" src="assets/clinic/clinic-building.jpg" alt="The NyttSyn clinic building in Stavanger" loading="lazy">
+        <div class="visit__toggle" role="tablist" aria-label="Map or photo"><button type="button" role="tab" data-v="map" class="is-active">Map</button><button type="button" role="tab" data-v="photo">Building</button></div>
+      </div>
       <div class="visit__body">
         <span class="eyebrow-g">Visit us</span>
         <h2 class="h-lg">Find us in Lervig, Stavanger</h2>
@@ -226,7 +230,7 @@
 <script src="assets/js/data.js?v=76"></script>
 <script src="assets/js/content.js?v=72"></script>
 <script src="assets/js/theme.js?v=76"></script>
-<script src="assets/js/clinic.js?v=89"></script>
+<script src="assets/js/clinic.js?v=90"></script>
 <script src="assets/js/finder.js?v=85"></script>
 <script src="assets/js/specular.js?v=63"></script>
 <script src="assets/js/i18n.js?v=66"></script>

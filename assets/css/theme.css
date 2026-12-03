@@ -1865,3 +1865,14 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (max-width:749px){.pfind__bar{border-radius:var(--radius);top:calc(var(--header-h,64px) + .6rem)}.pfind__search{flex-basis:100%}.pgroup__list{grid-template-columns:1fr}.ptab{height:4rem;padding:0 1.4rem}}
 @media (prefers-reduced-motion:reduce){.pgroup{animation:none}}
 .kcard--img h3{margin-bottom:1.2rem}
+
+/* visit: google map + photo toggle */
+.visit__media{background:#e9ece8}
+.visit__media .visit__map,.visit__media .visit__photo{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .6s var(--ease-out),visibility .6s}
+.visit__media .visit__map{filter:grayscale(.55) contrast(1.04);transition:opacity .6s var(--ease-out),visibility .6s,filter .5s}
+.visit__media .visit__map:hover{filter:none}
+.visit__media .visit__photo{object-fit:cover}
+.visit__media[data-view="map"] .visit__photo,.visit__media[data-view="photo"] .visit__map{opacity:0;visibility:hidden}
+.visit__toggle{position:absolute;left:1.6rem;bottom:1.6rem;z-index:2;display:flex;gap:.3rem;padding:.4rem;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
+.visit__toggle button{border:0;background:none;font:inherit;font-size:1.3rem;font-weight:500;padding:.7rem 1.6rem;border-radius:99px;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
+.visit__toggle button.is-active{background:var(--ink);color:#fff}
