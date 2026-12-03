@@ -1477,7 +1477,7 @@ body{overflow-x:clip}
 .shopband__links{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0 1.6rem}
 .shopband__links a{font-size:1.35rem;padding:.7rem 1.4rem;border-radius:99px;border:1px solid rgba(255,255,255,.28);transition:background .2s}
 .shopband__links a:hover{background:rgba(255,255,255,.12)}
-.shopband__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.6rem;background:#0f2a1d}
+.shopband__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.6rem;background:none}
 .shopband__p{background:var(--card-bg);border-radius:1.2rem;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;color:var(--ink);transition:transform .4s var(--ease-out)}
 .shopband__p:hover{transform:translateY(-4px)}
 .shopband__p img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
