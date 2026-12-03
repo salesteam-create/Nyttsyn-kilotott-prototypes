@@ -113,6 +113,7 @@ function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
   $('[data-about-long]', root).innerHTML = (c.about_long || []).map(p => `<p>${esc(p)}</p>`).join('');
   $('[data-cred]', root).innerHTML = (c.credentials || []).concat(c.education || []).map(t => `<li>${ic('award')}<span>${esc(t)}</span></li>`).join('');
+  renderTestimonials(root);
 }
 /* ---------- page: contact ---------- */
 function contactPage() {
