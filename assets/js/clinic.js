@@ -81,6 +81,26 @@ function servicePage() {
   const root = $('[data-service]'); if (!root) return;
   const s = new URLSearchParams(location.search).get('s'); const x = bySlug(s) || C.services[0]; if (!x) return;
   document.title = `${x.name} – NyttSyn Stavanger`;
+  const POOL = {
+    'eye-health-exam': ['media/hotspot-exam.jpg', 'clinic/exam-slitlamp.jpg'],
+    'neuro-optometric-exam': ['clinic/reading-glasses.jpg', 'clinic/nikola-phoropter.jpg'],
+    'learning-related-vision': ['media/svc-children.jpg', 'clinic/eye-prism.jpg'],
+    'children': ['media/cat-kids.jpg', 'clinic/exam-trial-frame.jpg'],
+    'neuro-rehabilitation': ['clinic/nikola-phoropter.jpg', 'clinic/eye-prism.jpg'],
+    'vision-therapy': ['media/svc-amblyopia.jpg', 'clinic/exam-trial-frame.jpg'],
+    'amblyopia': ['media/cat-kids.jpg', 'clinic/eye-prism.jpg'],
+    'strabismus': ['media/svc-children.jpg', 'clinic/exam-phoropter.jpg'],
+    'syntonics': ['clinic/nikola-phoropter.jpg', 'clinic/exam-autorefractor.jpg'],
+    'dry-eyes': ['media/hotspot-exam.jpg', 'clinic/exam-slitlamp.jpg'],
+    'amd': ['clinic/exam-slitlamp.jpg', 'clinic/nikola-phoropter.jpg'],
+    'contact-lenses': ['clinic/scleral-lens.jpg', 'clinic/exam-slitlamp.jpg'],
+    'scleral-lenses': ['clinic/contact-lens.jpg', 'clinic/exam-slitlamp.jpg'],
+    'myopia-control': ['media/cat-kids.jpg', 'clinic/contact-lens.jpg'],
+    'ortho-k': ['media/svc-children.jpg', 'clinic/contact-lens.jpg']
+  };
+  const hero = NS.svcImg(x.slug);
+  const imgs = (POOL[x.slug] || ['clinic/nikola-phoropter.jpg', 'clinic/exam-slitlamp.jpg']).map(f => 'assets/' + f).filter(f => f !== hero);
+  while (imgs.length < 2) imgs.push(['assets/clinic/nikola-phoropter.jpg', 'assets/clinic/exam-phoropter.jpg'].find(f => f !== hero && !imgs.includes(f)));
   const steps = x.how_it_works || [], rel = (x.related || []).map(bySlug).filter(Boolean);
   const more = rel.length ? rel : C.services.filter(y => y.group === x.group && y.slug !== x.slug);
   root.innerHTML = `
@@ -93,15 +113,20 @@ function servicePage() {
       <div class="phero__img"><img src="${NS.svcImg(x.slug)}" alt="${esc(x.name)}"></div>
     </section>
   </div>
-  ${(x.for_whom || []).length ? `<section class="section" style="padding-top:2rem"><div class="container forwho">
-    <div class="sec-head sec-head--left"><span class="eyebrow-g">Is this for you?</span><h2 class="h-lg">Who we help</h2><p>If any of these sound familiar, an assessment is a good first step.</p></div>
-    <ul class="forwho__list">${x.for_whom.map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul></div></section>` : ''}
+  ${(x.for_whom || []).length ? `<section class="section" style="padding-top:2rem"><div class="container svc-who">
+    <div class="svc-who__img reveal"><img src="${imgs[0]}" alt="" loading="lazy"></div>
+    <div class="reveal reveal-d1"><span class="eyebrow-g">Is this for you?</span><h2 class="h-lg">Who we help</h2><p class="lead">If any of these sound familiar, an assessment is a good first step.</p>
+      <ul class="svc-checks">${x.for_whom.map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul>
+      ${book('Book an assessment', 'btn btn--green btn--sm')}</div></div></section>` : ''}
   ${steps.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--left"><span class="eyebrow-g">How it works</span><h2 class="h-lg">What to expect</h2></div>
     <div class="hsteps" style="--n:${Math.min(steps.length, 4)}">${steps.map((st, i) => `<div class="hstep"><small>Step ${i + 1}</small><b>${esc(st.title)}</b><p>${esc(st.text)}</p></div>`).join('')}</div></div></section>` : ''}
-  ${((x.what_we_check_or_methods || []).length || (x.facts || []).length) ? `<section class="section"><div class="container split2">
-    ${(x.what_we_check_or_methods || []).length ? `<div><div class="sec-head sec-head--left"><span class="eyebrow-g">Methods</span><h2 class="h-lg">What we look at</h2></div><ul class="methods">${x.what_we_check_or_methods.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : '<div></div>'}
-    ${(x.facts || []).length ? `<div class="facts">${x.facts.slice(0, 4).map(f => `<div class="fact">${ic('sparkle')}<div>${esc(f)}</div></div>`).join('')}</div>` : ''}
-  </div></section>` : ''}
+  ${(x.facts || []).length ? `<section class="section-sm"><div class="container"><div class="svc-facts reveal" style="--n:${Math.min(x.facts.length, 3)}">
+    <div class="svc-facts__head"><span class="eyebrow-g">Good to know</span><h2 class="h-md">${esc(x.name)} in short</h2></div>
+    ${x.facts.slice(0, 3).map(f => `<div class="svc-fact">${ic('sparkle')}<p>${esc(f)}</p></div>`).join('')}</div></div></section>` : ''}
+  ${(x.what_we_check_or_methods || []).length ? `<section class="section"><div class="container svc-meth">
+    <div class="reveal"><span class="eyebrow-g">Methods</span><h2 class="h-lg">What we look at</h2><p class="lead">Modern equipment and proven methods, chosen for your needs.</p>
+      <ol class="svc-meth__list">${x.what_we_check_or_methods.map((m, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${esc(m)}</p></li>`).join('')}</ol></div>
+    <div class="svc-meth__img reveal reveal-d1"><img src="${imgs[1]}" alt="" loading="lazy"></div></div></section>` : ''}
   ${(x.faq || []).length ? `<section class="section"><div class="container faq"><div class="faq__intro"><h2 class="h-lg">Questions about ${esc(x.name.toLowerCase())}</h2><p>Can't find your answer? We're happy to talk it through.</p><a class="btn btn--outline btn--sm" href="contact.html">Contact us</a></div><div data-svc-faq></div></div></section>` : ''}
   <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="contact.html#prices">See prices</a></div></div></div></section>
   ${more.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--row"><h2 class="h-lg">Related services</h2><a class="btn btn--outline btn--sm" href="index.html#services">All services ${ic('arrow','icon-arrow')}</a></div><div class="svcgrid">${more.slice(0, 4).map(card).join('')}</div></div></section>` : ''}`;
