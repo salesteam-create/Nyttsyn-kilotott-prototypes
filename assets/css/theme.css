@@ -2030,3 +2030,5 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (max-width:749px){.crd{padding:4.4rem 2.2rem;border-radius:var(--radius)}.crd__head{grid-template-columns:1fr;gap:1.6rem;margin-bottom:4rem}.crd__stat,.crd__stat+.crd__stat{padding:2.4rem 1.2rem 2.4rem 0}.crd__stat:nth-child(even){padding-left:1.6rem}.crd__stat b{font-size:3.6rem}.crd__stat span{font-size:1.25rem}
   .crd__tl ol::before,.crd__tl ol::after,.crd__tl li::before{left:.5rem}.crd__tl li{grid-template-columns:1fr;gap:.6rem;padding-left:2.8rem}.crd__tiles{grid-template-columns:1fr 1fr}.crd__tile{min-height:13rem;padding:1.8rem}.crd__tile b{font-size:2.4rem}}
 @media (prefers-reduced-motion:reduce){.crd__head>*,.crd__stat,.crd__tl li>*,.crd__tile{opacity:1;transform:none;transition:none}.crd__tl ol::after{transform:scaleY(1);transition:none}.crd__tl li::before{transform:translateX(-50%);transition:none}}
+.hero__media--zoom video{object-position:50% 0;transform-origin:12% 0;transform:scale(1.14)}
+.hero__slide.is-active .hero__media--zoom video{transform:scale(1.2)}
