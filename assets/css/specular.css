@@ -89,3 +89,6 @@
 .carousel__arrow:active{transform:translateY(-50%) scale(.97)}
 .xcards .sec-head .btn{--sb-body:#141a17;--sb-text:#fff;--sb-line:#fff;--sb-base-solid:#6e6e6e;color:#fff;border-color:transparent}
 .xcards .sec-head .btn:hover{--sb-body:#1d2521;color:#fff}
+/* selected tab keeps white text, also after a tap on touch screens (sticky :hover) */
+.pill.is-active,.pill.is-active:hover,.pill.is-active:focus{color:#fff;--sb-text:#fff;--sb-body:#141a17}
+@media (hover:none){.pill:not(.is-active):hover{--sb-body:color-mix(in srgb,#16201b 3%,transparent)}}
