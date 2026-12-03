@@ -2,6 +2,7 @@
    Translates interface text by exact string match on text nodes and a few attributes.
    Product names/brands stay as they are. */
 (() => {
+  window.NS = window.NS || {};
   const NO = {
     'Eyewear':'Briller','Sunglasses':'Solbriller','Clinic':'Klinikk','Eye care':'Øyepleie','Sale':'Salg','Contact lenses':'Kontaktlinser',
     'Book eye exam':'Bestill synstest','Book now':'Bestill time','Book':'Bestill','Shop now':'Handle nå','Shop':'Butikk','Learn more':'Les mer',
@@ -50,21 +51,33 @@
     'Frame only':'Kun innfatning','Single vision':'Enkeltstyrke','Progressive':'Progressive glass','Screen & office':'Data- og kontorglass','Included':'Inkludert',
     'Prototype by KILOWOTT':'Prototype av KILOWOTT','Our services':'Våre tjenester','Clinical services':'Kliniske tjenester','Led by a specialist optometrist · 16+ years':'Ledet av en spesialist-optiker · over 16 år','Shop all eyewear':'Se alle briller','Shop eye care':'Handle øyepleie','Eye health exam':'Øyehelseundersøkelse','Myopia control':'Myopikontroll','Dry eyes & AMD':'Tørre øyne og AMD','Contact & scleral lenses':'Kontakt- og sklerale linser','Optical frames':'Innfatninger','Therapy':'Terapi','Shop & products':'Butikk og produkter','Exams':'Undersøkelser','Treatments':'Behandlinger','All':'Alle','Exam':'Undersøkelse','Treatment':'Behandling','Vision & learning':'Syn og læring',"Children's eye exam":'Synstest for barn','Neuro-optometric rehabilitation':'Nevrooptometrisk rehabilitering','Amblyopia':'Amblyopi','Strabismus':'Skjeling','Contact lens fitting':'Kontaktlinsetilpasning','Ortho-K night lenses':'Nattlinser (Ortho-K)','Order contact lenses':'Bestill linser','Eye care products':'Øyepleieprodukter','Order':'Bestill'
   };
+  Object.assign(NO, NS.I18N_NO || {});
+  const RX = (NS.I18N_NO_RX || []).map(([a, b]) => [new RegExp(a), b]);
+  const cap = x => x ? x[0].toUpperCase() + x.slice(1) : x;
+  const L = x => x && (NO[x] || (NO[cap(x)] && NO[cap(x)].toLowerCase()));
+  const tr = key => { if (NO[key]) return NO[key]; for (const [re, rep] of RX) if (re.test(key)) return key.replace(re, (...m) => rep.replace(/\$(\d)/g, (_, i) => L(m[i]) || m[i] || '')); return null; };
+  NS.t = s => (lang === 'no' && s && tr(s.trim())) || s;
   const css = '/* language switcher */\n.lang{position:relative}\n.lang__btn{display:flex;align-items:center;gap:.5rem;height:4rem;padding:0 1.1rem;border-radius:99px;font-size:1.3rem;font-weight:600;transition:background .25s}\n.lang__btn:hover,.lang.open .lang__btn{background:var(--bg-soft)}\n.lang__btn .icon{width:1.9rem;height:1.9rem}\n.lang__menu{position:absolute;right:0;top:calc(100% + .8rem);min-width:17rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:0 20px 40px -20px rgba(0,0,0,.25);padding:.6rem;opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease-out);z-index:70}\n.lang.open .lang__menu{opacity:1;visibility:visible;transform:none}\n.lang__menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-radius:.8rem;font-size:1.4rem}\n.lang__menu button:hover{background:var(--bg-soft)}\n.lang__menu button.is-on{font-weight:600}\n.lang__menu button.is-on small{color:var(--ink)}\n.lang__menu small{font-size:1.15rem;color:var(--ink-2);font-weight:600}\n@media (max-width:990px){.lang__btn span{display:none}.lang__btn{padding:0 .8rem}}';
   if (!document.getElementById('ns-lang-css')) { const st = document.createElement('style'); st.id = 'ns-lang-css'; st.textContent = css; document.head.appendChild(st); }
   const LANG_KEY = 'ns_lang';
   let lang = 'en'; try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch {}
   const orig = new WeakMap();
-  const SKIP = 'script,style,svg,textarea,input,select,option';
+  const SKIP = 'script,style,svg,textarea,input,noscript';
+  let title0 = null;
   const apply = root => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest(SKIP) && n.nodeValue.trim() ? 1 : 2 });
     let n; while ((n = w.nextNode())) {
-      if (!orig.has(n)) orig.set(n, n.nodeValue);
-      const src = orig.get(n), key = src.trim();
-      if (lang === 'no' && NO[key]) n.nodeValue = src.replace(key, NO[key]);
-      else n.nodeValue = src;
+      /* remember the English source; if a script changed the text since we last wrote it, that is the new source */
+      let rec = orig.get(n); if (!rec || n.nodeValue !== rec.out) { rec = { src: n.nodeValue, out: n.nodeValue }; orig.set(n, rec); }
+      const src = rec.src, key = src.trim();
+      const t = lang === 'no' ? tr(key) : null;
+      const v = t ? src.replace(key, t) : src;
+      rec.out = v; if (n.nodeValue !== v) n.nodeValue = v;
     }
-    root.querySelectorAll?.('[placeholder]').forEach(el => { if (!el.dataset.ph) el.dataset.ph = el.placeholder; el.placeholder = lang === 'no' && NO[el.dataset.ph] ? NO[el.dataset.ph] : el.dataset.ph; });
+    root.querySelectorAll?.('[placeholder]').forEach(el => { if (!el.dataset.ph) el.dataset.ph = el.placeholder; const v = (lang === 'no' && tr(el.dataset.ph)) || el.dataset.ph; if (el.placeholder !== v) el.placeholder = v; });
+    root.querySelectorAll?.('[aria-label]').forEach(el => { if (!el.dataset.al) el.dataset.al = el.getAttribute('aria-label'); const v = (lang === 'no' && tr(el.dataset.al)) || el.dataset.al; if (el.getAttribute('aria-label') !== v) el.setAttribute('aria-label', v); });
+    if (title0 === null) title0 = document.title;
+    const tt = (lang === 'no' && tr(title0)) || title0; if (document.title !== tt) document.title = tt;
   };
   const ui = () => {
     const acts = document.querySelector('.header__actions'); if (!acts || acts.querySelector('.lang')) return;
@@ -76,7 +89,7 @@
     if (foot && !foot.querySelector('.mlang')) foot.insertAdjacentHTML('afterbegin', '<div class="mlang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="no">Norsk</button></div>');
     const sync = () => { box.querySelector('[data-lang-label]').textContent = lang.toUpperCase(); document.querySelectorAll('.lang [data-lang], .mlang [data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang)); document.documentElement.lang = lang === 'no' ? 'nb' : 'en'; };
     btn.addEventListener('click', e => { e.stopPropagation(); const o = !box.classList.contains('open'); box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); });
-    document.querySelectorAll('.lang [data-lang], .mlang [data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem(LANG_KEY, lang); } catch {} box.classList.remove('open'); sync(); apply(document.body); }));
+    document.querySelectorAll('.lang [data-lang], .mlang [data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem(LANG_KEY, lang); } catch {} box.classList.remove('open'); sync(); apply(document.body); document.dispatchEvent(new CustomEvent('ns:lang', { detail: lang })); }));
     document.addEventListener('click', () => box.classList.remove('open'));
     sync();
   };
@@ -85,7 +98,7 @@
     if (booted) return; booted = true;
     ui(); apply(document.body);
     // re-translate content that scripts render later (cart, cards, quick view, search)
-    let t; new MutationObserver(ms => { if (lang === 'en') return; clearTimeout(t); t = setTimeout(() => apply(document.body), 60); }).observe(document.body, { childList: true, subtree: true, characterData: false });
+    let t; new MutationObserver(ms => { if (lang === 'en') return; clearTimeout(t); t = setTimeout(() => apply(document.body), 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   document.addEventListener('ns:ready', boot);
   if (document.querySelector('.header__actions')) boot();

@@ -38,6 +38,26 @@ const KB = {
   'eye-health-exam': ['a change in your vision or eye health that a full exam will clarify',
     ['eye check', 'eye test', 'check-up', 'checkup', 'blurry', 'blur', 'new glasses', 'prescription', 'glaucoma', 'cataract', 'eye pressure', 'been a while', 'long time', 'see near', 'see clearly']]
 };
+/* Norwegian phrases, so the guide understands questions typed in Norwegian */
+const KB_NO = {
+  'learning-related-vision': ['lesing', 'leser', 'hopper over linjer', 'hopper over linje', 'mister plassen', 'skole', 'lekser', 'bokstaver', 'skriving', 'dysleksi', 'konsentr', 'adhd', 'ordene flytter', 'ordene blir uklare'],
+  'neuro-rehabilitation': ['hjernerystelse', 'hodeskade', 'slo hodet', 'nakkesleng', 'hjerneslag', 'hjerneskade', 'svimmel', 'svimmelhet', 'mye folk', 'butikker', 'kvalm', 'lyssensitiv', 'lysømfintlig', 'følsom for lys'],
+  'neuro-optometric-exam': ['hodepine', 'migrene', 'slitne øyne', 'anstrengte øyne', 'anstrengelse', 'skjerm', 'pc', 'datamaskin', 'normal synstest', 'øynene er fine', 'reisesyk', 'bilsyk', 'balanse', 'vanskelig å fokusere'],
+  'amblyopia': ['lat øye', 'amblyopi', 'lapp', 'svakt øye', 'ene øyet er svakere'],
+  'strabismus': ['skjeling', 'skjeler', 'øyet går inn', 'øyet går ut', 'dobbeltsyn', 'ser dobbelt', 'dobbelt'],
+  'vision-therapy': ['samsyn', 'konvergens', 'øyekoordinasjon', 'øyeøvelser', 'trening', 'synstrening', 'synsterapi', 'fokuseringsproblem'],
+  'dry-eyes': ['tørr', 'tørre', 'svie', 'svir', 'brenner', 'brennende', 'grus', 'sand i øynene', 'renner', 'rennende', 'klør', 'kløe', 'røde øyne', 'irritert', 'blefaritt', 'chalazion', 'såre øyne'],
+  'amd': ['amd', 'makula', 'makuladegenerasjon', 'sentralsyn', 'bølgete', 'forvrengt', 'blindflekk', 'mørk flekk'],
+  'myopia-control': ['sterkere briller', 'blir verre', 'nærsynt', 'myopi', 'ser ikke tavla', 'ser ikke tavlen', 'se langt'],
+  'ortho-k': ['nattlinse', 'nattlinser', 'ortho-k', 'uten briller på dagen', 'brillefri', 'sport uten briller'],
+  'scleral-lenses': ['keratokonus', 'skleral', 'hornhinne', 'linser fungerer ikke', 'tåler ikke linser', 'kan ikke bruke linser'],
+  'contact-lenses': ['kontaktlinse', 'kontaktlinser', 'linser', 'døgnlinser', 'multifokale linser'],
+  'syntonics': ['lysterapi', 'fototerapi', 'syntonic', 'smalt synsfelt', 'tunnelsyn'],
+  'children': ['barn', 'barnet', 'sønn', 'datter', 'smårolling', 'baby', 'gutten min', 'jenta mi'],
+  'eye-health-exam': ['øyesjekk', 'synstest', 'kontroll', 'uklart', 'uskarpt', 'nye briller', 'styrke', 'glaukom', 'grønn stær', 'grå stær', 'katarakt', 'øyetrykk', 'lenge siden', 'se nært', 'se klart']
+};
+Object.entries(KB_NO).forEach(([k, v]) => KB[k] && KB[k][1].push(...v));
+const T = s => (NS.t ? NS.t(s) : s);
 const match = q => {
   q = ' ' + q.toLowerCase().replace(/[’]/g, "'") + ' ';
   return Object.entries(KB).map(([slug, [, kws]]) => {
@@ -82,7 +102,7 @@ const demo = async () => {
   if (running) return; running = true; let i = 0;
   while (!manual) {
     if (!inView) { await wait(400); continue; }
-    const q = lines[i++ % lines.length]; input.value = '';
+    const q = T(lines[i++ % lines.length]); input.value = '';
     for (const ch of q) { if (manual) return; input.value += ch; await wait(40 + Math.random() * 35); }
     answer(q, 500); await wait(4200); if (manual) return;
     for (let n = input.value.length; n > 0; n--) { if (manual) return; input.value = input.value.slice(0, -1); await wait(14); }
