@@ -1611,3 +1611,16 @@ body{overflow-x:clip}
 .tmq__i:hover .trustbar__ico{background:var(--green);color:#fff}
 @media (max-width:600px){.tmq__i{padding:2rem 2.8rem;gap:1.1rem}.tmq__i b{font-size:1.8rem}.tmq__i .trustbar__ico{width:4rem;height:4rem}}
 @media (prefers-reduced-motion:reduce){.tmq__track{flex-wrap:wrap;width:auto}}
+
+/* trust marquee v2: black, no dividers, soft black edge fades */
+.tmq{background:#0b0d0c;color:#fff;border:0;-webkit-mask-image:none;mask-image:none}
+.tmq::before,.tmq::after{content:"";position:absolute;top:0;bottom:0;width:12rem;z-index:1;pointer-events:none}
+.tmq::before{left:0;background:linear-gradient(90deg,#0b0d0c,transparent)}
+.tmq::after{right:0;background:linear-gradient(270deg,#0b0d0c,transparent)}
+.tmq__i{border:0;padding:2.8rem 4rem}
+.tmq__i span{color:rgba(255,255,255,.6)}
+.tmq__i .trustbar__ico{background:rgba(255,255,255,.08);color:#fff}
+.tmq__i:hover .trustbar__ico{background:var(--gold,#c8a96a);color:#0b0d0c}
+@media (max-width:600px){.tmq::before,.tmq::after{width:4rem}}
+.tmq__i{padding:2.4rem 4.4rem}
+.tmq__i b{font-size:2rem}

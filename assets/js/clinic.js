@@ -141,7 +141,7 @@ function trustMarquee() {
   tr.innerHTML = base + base.replace(/class="tmq__i"/g, 'class="tmq__i" aria-hidden="true"');
   const BASE = 38;                         // px per second at rest
   let x = 0, boost = 0, cur = 1, hover = false, lastY = scrollY, t0 = performance.now(), visible = true;
-  addEventListener('scroll', () => { const d = Math.abs(scrollY - lastY); lastY = scrollY; boost = Math.min(boost + d * 9, 900); }, { passive: true });
+  addEventListener('scroll', () => { const d = Math.abs(scrollY - lastY); lastY = scrollY; boost = Math.min(boost + d * 2.5, 200); }, { passive: true });
   el.addEventListener('pointerenter', () => hover = true); el.addEventListener('pointerleave', () => hover = false);
   new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(el);
   const loop = t => {
