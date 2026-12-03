@@ -161,7 +161,7 @@ function trustMarquee() {
 /* ---------- homepage ---------- */
 function homePage() {
   const root = $('[data-home]'); if (!root) return;
-  trustMarquee(); renderFinder(root); renderServices(root); renderTestimonials(root);
+  trustMarquee(); renderServices(root); renderTestimonials(root);
   renderFaq($('[data-home-faq]', root), (C.faq || []).slice(0, 5)); renderKnowledge($('[data-home-k]', root), 3);
   const sb = $('[data-shopband]', root);
   if (sb) sb.innerHTML = ['kjerag', 'preikestolen', 'hydra-drops'].map(NS.byId).filter(Boolean).map(p => `<a class="shopband__p" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><br><span>${NS.kr(p.price)}</span></div></a>`).join('');
