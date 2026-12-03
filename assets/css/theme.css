@@ -1932,3 +1932,26 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (prefers-reduced-motion:reduce){.hero__media--zoom video{transition:none}}
 .hero__media--zoom video{transform-origin:10% 15%;transform:scale(1.22)}
 .hero__slide.is-active .hero__media--zoom video{transform:scale(1.3)}
+
+/* hotspot section motion */
+.hs--anim{--hs-in:0;--hs-out:0;--e:cubic-bezier(.65,0,.15,1);
+  clip-path:inset(calc((1 - var(--hs-in)) * 6%) calc((1 - var(--hs-in)) * 7%) round calc(var(--radius) + (1 - var(--hs-in)) * 16px));will-change:clip-path}
+.hs--anim .hs__stage img{transform:scale(calc(1.28 - var(--hs-in) * .22)) translate3d(0,calc(var(--hs-out) * 6%),0);transform-origin:50% 40%;will-change:transform}
+.hs--anim .hs__head{transform:translate3d(0,calc(var(--hs-out) * -90px),0);opacity:calc(1 - var(--hs-out) * 1.4)}
+.hs__head h2 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.hs__l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hs__l>span{display:block;transform:translate3d(0,110%,0) rotate(3deg);transform-origin:0 100%;transition:transform 1.2s var(--e)}
+.hs__l:nth-child(2)>span{transition-delay:.12s}
+.hs__l--g>span{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.25) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs--anim.is-in .hs__l>span{transform:none}
+.hs--anim .hs__head .btn{opacity:0;transform:translate3d(0,16px,0);transition:opacity .8s var(--ease-out) .45s,transform .8s var(--ease-out) .45s}
+.hs--anim.is-in .hs__head .btn{opacity:1;transform:none}
+.hs--anim .spot{opacity:0;scale:.4;transition:opacity .5s var(--ease-out),scale .7s cubic-bezier(.34,1.56,.64,1)}
+.hs--anim.is-in .spot{opacity:1;scale:1}
+.hs--anim.is-in [data-spot="frame"]{transition-delay:.9s}
+.hs--anim.is-in [data-spot="coat"]{transition-delay:1.05s}
+.hs--anim.is-in [data-spot="smile"]{transition-delay:1.2s}
+.hs--anim .spot__btn{position:relative}
+@keyframes hsping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hs--anim{clip-path:none}.hs--anim .hs__stage img,.hs--anim .hs__head{transform:none;opacity:1}.hs__l>span{transform:none}.hs--anim.is-in .spot__btn::after{animation:none}}
+.hs--anim .hs__stage{overflow:hidden}

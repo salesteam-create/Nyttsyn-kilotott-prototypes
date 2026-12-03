@@ -276,6 +276,27 @@ function meetStory() {
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
 }
 
+
+/* hotspot section motion: inset card opens to full width, image settles, heading masks in, spots pop; heading lifts away on exit.
+   Shopify: add data-hs-motion to the "image with hotspots" section wrapper. */
+function hsMotion() {
+  const el = $('[data-hs-motion]'); if (!el) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('is-in'); return; }
+  new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }), { threshold: .25 }).observe(el);
+  let ticking = false;
+  const cl = v => Math.min(1, Math.max(0, v));
+  const update = () => {
+    ticking = false; const vh = innerHeight, r = el.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const enter = cl(1 - (r.top - 80) / (vh * .75));          /* 0 when just below fold, 1 when near top */
+    const out = cl(-r.top / (r.height * .7));                  /* 0 at top, 1 when mostly scrolled past */
+    el.style.setProperty('--hs-in', enter.toFixed(3));
+    el.style.setProperty('--hs-out', out.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+}
+
 /* ---------- page: about ---------- */
 function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
@@ -337,6 +358,6 @@ function homePage() {
 }
 
 // render content before theme boot binds carousels/accordions/reveals
-homePage(); servicePage(); svcMotion(); visitMedia(); meetStory(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+homePage(); servicePage(); svcMotion(); visitMedia(); meetStory(); hsMotion(); aboutPage(); contactPage(); knowledgePage(); fillContact();
 if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
 })();
