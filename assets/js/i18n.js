@@ -71,9 +71,12 @@
     acts.insertAdjacentHTML('afterbegin', `<div class="lang"><button class="lang__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-lang-label></span></button>
       <ul class="lang__menu" role="listbox"><li><button role="option" data-lang="en"><span>English</span><small>EN</small></button></li><li><button role="option" data-lang="no"><span>Norsk</span><small>NO</small></button></li></ul></div>`);
     const box = acts.querySelector('.lang'), btn = box.querySelector('.lang__btn');
-    const sync = () => { box.querySelector('[data-lang-label]').textContent = lang.toUpperCase(); box.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang)); document.documentElement.lang = lang === 'no' ? 'nb' : 'en'; };
+    /* small phones: the header globe is hidden, so the mobile menu carries the same switch */
+    const foot = document.querySelector('.mmenu__foot');
+    if (foot && !foot.querySelector('.mlang')) foot.insertAdjacentHTML('afterbegin', '<div class="mlang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="no">Norsk</button></div>');
+    const sync = () => { box.querySelector('[data-lang-label]').textContent = lang.toUpperCase(); document.querySelectorAll('.lang [data-lang], .mlang [data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang)); document.documentElement.lang = lang === 'no' ? 'nb' : 'en'; };
     btn.addEventListener('click', e => { e.stopPropagation(); const o = !box.classList.contains('open'); box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); });
-    box.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem(LANG_KEY, lang); } catch {} box.classList.remove('open'); sync(); apply(document.body); }));
+    document.querySelectorAll('.lang [data-lang], .mlang [data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem(LANG_KEY, lang); } catch {} box.classList.remove('open'); sync(); apply(document.body); }));
     document.addEventListener('click', () => box.classList.remove('open'));
     sync();
   };

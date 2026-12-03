@@ -2068,3 +2068,36 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .phero__map{min-height:0;aspect-ratio:5/4}
 @media (max-width:749px){.phero__map{min-height:0;aspect-ratio:4/3.4}}
 @media (max-width:749px){.vpin{flex-direction:column;gap:.6rem;transform:translate(-50%,-2.4rem)}.vpin__lbl{align-items:center;padding:.7rem 1.2rem;font-size:1.15rem}.vpin__lbl b{font-size:1.35rem}.visit__open{font-size:1.15rem;padding:.7rem 1.2rem}}
+
+/* ---------- responsive hardening ---------- */
+@media (max-width:990px){.guide{grid-template-columns:minmax(0,1fr)}.guide>*{min-width:0}}
+
+.mlang{display:none;gap:.4rem;padding:.4rem;margin-bottom:1.2rem;border-radius:99px;background:var(--bg-soft)}
+.mlang button{flex:1;height:4rem;border-radius:99px;font-size:1.4rem;font-weight:500;color:var(--ink-2);transition:background .2s,color .2s}
+.mlang button.is-on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+@media (max-width:479px){
+  .header__actions .lang{display:none}
+  .mlang{display:flex}
+  .header__inner{gap:1.2rem}
+  .header__actions{gap:0}
+  .logo{gap:.6rem}
+  .logo__tag{font-size:1rem;padding:.3rem .7rem}
+}
+@media (max-width:359px){.logo img{height:3rem}}
+
+/* short landscape screens (phones turned sideways): fit the hero, and show the founder story as a static two-column block */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{height:calc(100svh - var(--header-h) - 4rem);min-height:26rem;max-height:none}
+  .hero__eyebrow{display:none}
+  .hero__content{justify-content:flex-end;padding-bottom:5.6rem}
+  .hero__title{font-size:clamp(2.6rem,4.4vw,3.6rem);margin-bottom:1.4rem}
+  .hero__text{display:none}
+  .hero__ctas{flex-direction:row!important}
+  .hero__ctas .btn{flex:0 0 auto!important;width:auto!important}
+  .mx{height:auto}
+  .mx__stick{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.4rem;align-items:center;max-width:var(--page);margin:0 auto;padding:4rem var(--gutter)}
+  .mx__cap{display:none}
+  .mx__media{position:relative;left:auto!important;top:auto!important;transform:none;width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:1.6rem!important}
+  .mx__media img{width:100%!important;height:100%!important;transform:none!important;object-fit:cover;object-position:29% 40%}
+  .mx__card{position:relative;top:auto!important;left:auto!important;right:auto!important;opacity:1!important;transform:none!important;translate:none;pointer-events:auto!important;width:auto;box-shadow:none;border:1px solid var(--line);padding:2.4rem}
+}
