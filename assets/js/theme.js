@@ -121,12 +121,39 @@ const svcUrl = slug => `service.html?s=${slug}`;
 const groups = () => (NS.content && NS.content.groups) || [];
 const svcIn = g => ((NS.content && NS.content.services) || []).filter(x => x.group === g);
 function megaServices() {
-  const cols = groups().map(g => `<div class="mega__col"><h4>${esc(g.name)}</h4><ul>${svcIn(g.id).map(x => `<li><a href="${svcUrl(x.slug)}">${esc(x.nav_label || x.name)}</a></li>`).join('')}</ul></div>`).join('');
+  const cols = groups().map(g => `<div class="mega__col"><h4>${esc(g.name)}</h4><ul>${svcIn(g.id).map(x => `<li><a href="${svcUrl(x.slug)}" data-mslug="${x.slug}">${esc(x.nav_label || x.name)}</a></li>`).join('')}</ul></div>`).join('');
   return `<div class="mega"><div class="mega__inner mega__inner--svc">
     <div class="mega__svc">${cols}</div>
-    <a class="mega__promo" href="${NS.booking}" target="_blank" rel="noopener"><img src="${NS.clinic}exam-trial-frame.jpg" alt="" loading="lazy"><div><span class="eyebrow">Not sure where to start?</span><h3>Book an eye health exam</h3><span class="btn btn--light btn--sm">Book now ${ic('arrow','icon-arrow')}</span></div></a>
+    <a class="mega__promo" data-mpromo href="${NS.booking}" target="_blank" rel="noopener"><img src="${NS.clinic}exam-trial-frame.jpg" alt="" loading="lazy"><img class="mega__promo-alt" alt="" aria-hidden="true"><div><span class="eyebrow">Not sure where to start?</span><h3>Book an eye health exam</h3><span class="btn btn--light btn--sm"><span>Book now</span> ${ic('arrow','icon-arrow')}</span></div></a>
   </div></div>`;
 }
+/* services mega menu: the promo card previews the hovered service, and returns to the default when nothing is hovered.
+   Shopify: each menu link carries the service metaobject's image + group; same card markup. */
+(() => {
+  let pre = false;
+  const swap = (promo, slug) => {
+    const alt = promo.querySelector('.mega__promo-alt'), ey = promo.querySelector('.eyebrow'), h = promo.querySelector('h3'), bt = promo.querySelector('.btn>span');
+    if (!promo._def) promo._def = { href: promo.getAttribute('href'), ey: ey.textContent, h: h.textContent, bt: bt.textContent };
+    if (promo._slug === slug) return; promo._slug = slug;
+    if (!slug) { const d = promo._def; promo.classList.remove('is-alt'); promo.href = d.href; promo.target = '_blank'; ey.textContent = d.ey; h.textContent = d.h; bt.textContent = d.bt; return; }
+    const x = ((NS.content && NS.content.services) || []).find(v => v.slug === slug); if (!x) return;
+    const src = NS.svcImg ? NS.svcImg(slug) : '';
+    if (src) { if (promo.classList.contains('is-alt') && alt.getAttribute('src') !== src) { promo.classList.remove('is-alt'); void alt.offsetWidth; } alt.src = src; promo.classList.add('is-alt'); }
+    promo.href = svcUrl(slug); promo.removeAttribute('target');
+    ey.textContent = (groups().find(g => g.id === x.group) || {}).name || ''; h.textContent = x.name; bt.textContent = 'Learn more';
+  };
+  document.addEventListener('mouseover', e => {
+    const mega = e.target.closest('.mega__inner--svc'); if (!mega) return;
+    const promo = mega.querySelector('[data-mpromo]'); if (!promo) return;
+    if (!pre && NS.svcImg) { pre = true; mega.querySelectorAll('[data-mslug]').forEach(a => { const i = new Image(); i.src = NS.svcImg(a.dataset.mslug); }); }
+    const a = e.target.closest('[data-mslug]');
+    if (a) swap(promo, a.dataset.mslug); else if (!e.target.closest('[data-mpromo]')) swap(promo, null);
+  });
+  document.addEventListener('mouseout', e => {
+    const mega = e.target.closest('.mega__inner--svc'); if (!mega || (e.relatedTarget && mega.contains(e.relatedTarget))) return;
+    const promo = mega.querySelector('[data-mpromo]'); promo && swap(promo, null);
+  });
+})();
 function megaInfo() {
   const links = [['Knowledge', 'knowledge.html#knowledge'], ['Blog', 'knowledge.html#blog'], ['FAQ', 'knowledge.html#faq']];
   return `<div class="mega mega--small"><div class="mega__inner mega__inner--small"><div class="mega__col"><ul>${links.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></div></div>`;

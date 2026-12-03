@@ -1978,3 +1978,11 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (max-width:1200px){.footer__top{grid-template-columns:repeat(4,minmax(0,1fr));gap:4rem 3.2rem}.footer__brand,.footer__news{grid-column:1/-1}}
 @media (max-width:749px){.footer__top{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.6rem 2.4rem}}
 @media (max-width:749px){.footer__bottom{flex-direction:column;align-items:flex-start;gap:1.4rem}}
+
+/* mega menu promo: hovered-service preview */
+.mega__promo .mega__promo-alt{opacity:0;transform:scale(1.06);transition:opacity .45s var(--ease-out),transform .9s var(--ease-out)}
+.mega__promo.is-alt .mega__promo-alt{opacity:1;transform:scale(1)}
+.mega__promo>div{transition:opacity .25s}
+.mega__svc a[data-mslug]{transition:color .2s,padding .3s var(--ease-out)}
+.mega__svc a[data-mslug]:hover{padding-left:.4rem}
+.fhours li{border-bottom:0;padding:.55rem 0}
