@@ -92,3 +92,5 @@
 /* selected tab keeps white text, also after a tap on touch screens (sticky :hover) */
 .pill.is-active,.pill.is-active:hover,.pill.is-active:focus{color:#fff;--sb-text:#fff;--sb-body:#141a17}
 @media (hover:none){.pill:not(.is-active):hover{--sb-body:color-mix(in srgb,#16201b 3%,transparent)}}
+/* floating buttons keep their fixed placement (the base .btn rule above sets position:relative) */
+.btn.book-fab{position:fixed}

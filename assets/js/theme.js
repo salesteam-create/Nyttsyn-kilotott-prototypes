@@ -501,7 +501,7 @@ function boot() {
   const header = $('#header'), totop = $('.totop'), ring = $('.totop circle');
   const onScroll = () => {
     const y = scrollY; header.classList.toggle('is-scrolled', y > 10);
-    totop.classList.toggle('on', y > 700); $('.book-fab')?.classList.toggle('on', y > innerHeight * .9);
+    totop.classList.toggle('on', y > 700); const ft = $('.footer'), atFoot = ft && ft.getBoundingClientRect().top < innerHeight - 40; $('.book-fab')?.classList.toggle('on', y > innerHeight * .9 && !atFoot);
     const max = document.documentElement.scrollHeight - innerHeight; ring.style.strokeDashoffset = 138 - 138 * (y / max);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

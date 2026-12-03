@@ -2101,3 +2101,6 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
   .mx__media img{width:100%!important;height:100%!important;transform:none!important;object-fit:cover;object-position:29% 40%}
   .mx__card{position:relative;top:auto!important;left:auto!important;right:auto!important;opacity:1!important;transform:none!important;translate:none;pointer-events:auto!important;width:auto;box-shadow:none;border:1px solid var(--line);padding:2.4rem}
 }
+/* toast: fully hidden until shown (no edge peeking on phones with a home bar) */
+.toast{visibility:hidden;transform:translate(-50%,calc(100% + 4rem));transition:transform .5s var(--ease-out),visibility .5s}
+.toast.on{visibility:visible}
