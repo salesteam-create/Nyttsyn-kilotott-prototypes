@@ -21,7 +21,7 @@ const groupName = id => (C.groups.find(g => g.id === id) || {}).name || '';
 const BK = (C.clinic && C.clinic.booking) || NS.booking;
 const book = (label = 'Book eye exam', cls = 'btn btn--green') => `<a class="${cls}" href="${BK}" target="_blank" rel="noopener">${ic('cal')} ${esc(label)}</a>`;
 const card = x => `<a class="scard" href="${url(x)}"><div class="scard__img"><img src="${NS.svcImg(x.slug)}" alt="" loading="lazy"></div>
-  <div class="scard__body"><small>${esc(groupName(x.group))}</small><h3>${esc(x.name)}</h3><p>${esc(x.summary || '')}</p><span class="scard__more">Learn more ${ic('right')}</span></div></a>`;
+  <div class="scard__body"><small>${esc(groupName(x.group))}</small><h3>${esc(x.name)}</h3><span class="scard__more">Learn more ${ic('right')}</span></div></a>`;
 const hoursHTML = () => { const t = (new Date().getDay() + 6) % 7; return `<ul class="hours">${(C.clinic.hours || []).map(([d, h], i) => `<li class="${i === t ? 'today' : ''}"><span>${esc(d)}</span><span>${esc(h)}</span></li>`).join('')}</ul>`; };
 
 /* ---------- shared blocks ---------- */

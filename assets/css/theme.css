@@ -1921,3 +1921,12 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 @media (max-width:749px){.mx{height:280vh}.mx__card{width:auto;padding:2.2rem;translate:none}.mx__card h2{font-size:2.2rem}.mx__lead{font-size:1.35rem}.mx__who{margin:1.4rem 0 1rem;padding-top:1.2rem}.mx__list{gap:.6rem;margin-bottom:1.6rem}.mx__list li{font-size:1.3rem}.mx__list li:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){.mx{height:auto}.mx__stick{position:relative}}
 @media (max-width:749px){.mx__card{box-shadow:none;border:1px solid var(--line)}}
+
+/* service cards: no description */
+.scard__body h3{margin-bottom:1.6rem}
+.scard__body .scard__more{margin-top:auto}
+/* hero slide 2 video: slow push-in */
+.hero__media--zoom video{transform:scale(1.08);transition:transform 9s linear}
+.hero__slide.is-active .hero__media--zoom video{transform:scale(1.16)}
+.hero__media--zoom::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hero__media--zoom video{transition:none}}
