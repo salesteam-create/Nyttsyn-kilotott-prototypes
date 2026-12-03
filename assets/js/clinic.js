@@ -304,11 +304,23 @@ function hsMotion() {
   addEventListener('resize', update); update();
 }
 
+
+/* credentials: reveal + count-up + timeline draw */
+function credMotion() {
+  const el = $('[data-crd]'); if (!el) return;
+  const run = () => { el.classList.add('is-in');
+    $$('[data-count]', el).forEach(n => { const to = +n.dataset.count, t0 = performance.now(), d = 1400;
+      const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { $$('[data-count]', el).forEach(n => n.textContent = n.dataset.count); el.classList.add('is-in'); return; }
+  new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { run(); io.disconnect(); } }), { threshold: .2 }).observe(el);
+}
+
 /* ---------- page: about ---------- */
 function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
   $('[data-about-long]', root).innerHTML = (c.about_long || []).map(p => `<p>${esc(p)}</p>`).join('');
-  $('[data-cred]', root).innerHTML = (c.credentials || []).concat(c.education || []).map(t => `<li>${ic('award')}<span>${esc(t)}</span></li>`).join('');
+  const credEl = $('[data-cred]', root); if (credEl) credEl.innerHTML = (c.credentials || []).concat(c.education || []).map(t => `<li>${ic('award')}<span>${esc(t)}</span></li>`).join('');
   renderTestimonials(root);
 }
 /* ---------- page: contact ---------- */
@@ -365,6 +377,6 @@ function homePage() {
 }
 
 // render content before theme boot binds carousels/accordions/reveals
-homePage(); servicePage(); svcMotion(); visitMedia(); meetStory(); hsMotion(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+homePage(); servicePage(); svcMotion(); visitMedia(); meetStory(); hsMotion(); credMotion(); aboutPage(); contactPage(); knowledgePage(); fillContact();
 if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
 })();
