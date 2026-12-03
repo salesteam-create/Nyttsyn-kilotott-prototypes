@@ -2121,3 +2121,5 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
   .search__tags .pill{flex:none}
   .search__res{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
 }
+.book-fab{position:fixed!important}
+@media (max-width:749px){.footer__bottom{padding-bottom:8.8rem}}
