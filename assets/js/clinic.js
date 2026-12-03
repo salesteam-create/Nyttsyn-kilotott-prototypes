@@ -224,6 +224,58 @@ function visitMedia() {
   }));
 }
 
+
+/* founder scroll story: circle -> portrait -> full-width banner, then the text card slides in */
+function meetStory() {
+  const sec = $('[data-mx]'); if (!sec) return;
+  const media = $('.mx__media', sec), img = $('img', media), card = $('.mx__card', sec), cap = $('.mx__cap', sec);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fx = +img.dataset.fx || .5, fy = +img.dataset.fy || .5;
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const probe = document.createElement('div'); probe.className = 'container'; probe.style.cssText = 'height:0;visibility:hidden'; sec.appendChild(probe);
+  let IW = 0, IH = 0, ticking = false;
+  const frame = () => {
+    ticking = false; if (!IW) return;
+    const vw = innerWidth, vh = innerHeight, mob = vw < 750;
+    const pad = parseFloat(getComputedStyle(probe).paddingLeft) || 16;
+    const cw = probe.clientWidth - pad * 2;
+    const r = sec.getBoundingClientRect();
+    const p = reduce ? 1 : cl(-r.top / Math.max(1, r.height - vh));
+    const p1 = ease(cl(p / .32)), p2 = ease(cl((p - .32) / .36)), p3 = ease(cl((p - .72) / .22));
+    const top = mob ? 76 : 96, avail = vh - top - (mob ? 16 : 32);
+    const c = mob ? 120 : 150;
+    const pw = Math.min(mob ? vw * .66 : 400, avail * .8), ph = Math.min(pw * 1.27, avail);
+    const fw = cw, fh = mob ? avail : Math.min(avail, fw * .56);
+    const w = p < .32 ? lerp(c, pw, p1) : lerp(pw, fw, p2);
+    let hgt = p < .32 ? lerp(c, ph, p1) : lerp(ph, fh, p2);
+    const cardH = mob ? card.offsetHeight : 0;
+    if (mob) hgt = lerp(hgt, Math.max(160, avail - cardH - 12), p3);
+    const rad = p < .32 ? lerp(c / 2, 18, p1) : 18;
+    media.style.width = w + 'px'; media.style.height = hgt + 'px'; media.style.borderRadius = rad + 'px';
+    media.style.top = (mob && p3 > 0 ? lerp(top + (avail - fh) / 2, top, p3) : top + (avail - hgt) / 2) + 'px';
+    /* image: cover the box, keep the face centred, then drift to its natural framing in the banner */
+    const sc = Math.max(w / IW, hgt / IH) * lerp(1.18, 1, p < .32 ? p1 : 1) , iw = IW * sc, ih = IH * sc;
+    const fxT = lerp(fx, mob ? fx : .5, p2), fyT = fy;
+    let x = w / 2 - fx * iw, y = hgt / 2 - fy * ih;
+    const xN = (w - iw) * (mob ? fxT : 0) , yN = (hgt - ih) * .5;
+    x = lerp(x, mob ? x : 0, p2); y = lerp(y, yN, mob ? 0 : p2);
+    x = cl(x, w - iw, 0); y = cl(y, hgt - ih, 0);
+    img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate3d(${x}px,${y}px,0)`;
+    cap.style.opacity = 1 - cl(p / .14); cap.style.top = (top + avail / 2 + c / 2 + 22) + 'px';
+    card.style.opacity = mob ? cl((p3 - .45) / .55) : p3; card.style.transform = `translate3d(${mob ? 0 : (1 - p3) * 40}px,${mob ? (1 - p3) * 40 : 0}px,0)`;
+    card.style.pointerEvents = p3 > .5 ? 'auto' : 'none';
+    if (!mob) { card.style.top = (top + (avail - hgt) / 2 + hgt / 2) + 'px'; card.style.right = ((vw - w) / 2 + 28) + 'px'; card.style.left = 'auto'; card.style.bottom = 'auto'; }
+    else { card.style.top = (top + avail - cardH) + 'px'; card.style.left = ((vw - w) / 2) + 'px'; card.style.right = ((vw - w) / 2) + 'px'; card.style.bottom = 'auto'; }
+    sec.classList.toggle('is-open', p3 > .02);
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  const init = () => { IW = img.naturalWidth; IH = img.naturalHeight; sec.classList.add('is-ready'); frame(); };
+  img.complete && img.naturalWidth ? init() : img.addEventListener('load', init);
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+}
+
 /* ---------- page: about ---------- */
 function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
@@ -285,6 +337,6 @@ function homePage() {
 }
 
 // render content before theme boot binds carousels/accordions/reveals
-homePage(); servicePage(); svcMotion(); visitMedia(); aboutPage(); contactPage(); knowledgePage(); fillContact();
+homePage(); servicePage(); svcMotion(); visitMedia(); meetStory(); aboutPage(); contactPage(); knowledgePage(); fillContact();
 if (document.querySelector('[data-home]')) document.addEventListener('ns:ready', heroSlider);
 })();

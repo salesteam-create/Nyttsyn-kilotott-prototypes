@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/brand/mark-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/theme.css?v=95">
+<link rel="stylesheet" href="assets/css/theme.css?v=97">
 <link rel="stylesheet" href="assets/css/specular.css?v=63">
 </head>
 <body>
@@ -94,22 +94,23 @@
   </div>
 </section>
 
-<!-- MEET THE OPTOMETRIST (image with text) -->
-<section class="section" id="about">
-  <div class="container meet">
-    <div class="meet__img reveal"><img src="assets/clinic/nikola-portrait.jpg" alt="Nikola Opland Savić, optometrist" loading="lazy"><div class="meet__badge"><b>Nikola Opland Savić</b><span>Optometrist MSc · Founder</span></div></div>
-    <div class="reveal reveal-d1">
+<!-- MEET THE OPTOMETRIST (scroll story: circle > portrait > full banner + text card).
+     Shopify: custom section "Founder story" (image, eyebrow, heading, text, name, role, up to 3 credential blocks, button). -->
+<section class="mx" id="about" data-mx>
+  <div class="mx__stick">
+    <p class="mx__cap" aria-hidden="true">Meet your optometrist</p>
+    <div class="mx__media"><img src="assets/clinic/nikola-wide.jpg" alt="Nikola Opland Savić, optometrist at NyttSyn" data-fx=".29" data-fy=".42"></div>
+    <div class="mx__card">
       <span class="eyebrow-g">Meet your optometrist</span>
       <h2 class="h-lg">One specialist who takes the time to understand you</h2>
-      <p class="lead">NyttSyn is an independent clinic. Every exam is done by Nikola, a specialist in orthoptics and paediatric optometry with extra training in neuro-optometric rehabilitation.</p>
-      <p class="meet__quote">Many patients come to us after being told their eyes are fine. We look for why they still struggle.</p>
-      <ul class="meet__list">
+      <p class="mx__lead">Every exam is done by Nikola. Many patients come to us after being told their eyes are fine. We look for why they still struggle.</p>
+      <div class="mx__who"><b>Nikola Opland Savić</b><span>Optometrist MSc · Founder</span></div>
+      <ul class="mx__list">
         <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span>MSc, University of South-Eastern Norway</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Research on VR treatment for lazy eye</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Orthoptics, children's vision and neuro-rehabilitation</span></li>
         <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Member of NORA and College of Syntonic Optometry</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ongoing training in functional optometry</span></li>
       </ul>
-      <a class="btn btn--outline" href="about.html">About NyttSyn <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn--outline btn--sm" href="about.html">About NyttSyn <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </section>
@@ -230,7 +231,7 @@
 <script src="assets/js/data.js?v=76"></script>
 <script src="assets/js/content.js?v=72"></script>
 <script src="assets/js/theme.js?v=76"></script>
-<script src="assets/js/clinic.js?v=92"></script>
+<script src="assets/js/clinic.js?v=95"></script>
 <script src="assets/js/finder.js?v=87"></script>
 <script src="assets/js/specular.js?v=63"></script>
 <script src="assets/js/i18n.js?v=66"></script>
