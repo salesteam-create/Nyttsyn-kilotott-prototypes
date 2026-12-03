@@ -2123,3 +2123,14 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 }
 .book-fab{position:fixed!important}
 @media (max-width:749px){.footer__bottom{padding-bottom:8.8rem}}
+
+/* mobile menu: shop card at the top of the clinic menu */
+.mmenu__pane a.mshop{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:1.4rem;margin:.6rem 0 .8rem;padding:1rem 1.2rem 1rem 1rem;border:0;border-radius:1.6rem;background:var(--green);color:#fff;overflow:hidden}
+.mshop img{flex:none;width:6.4rem;height:6.4rem;border-radius:1.1rem;object-fit:cover}
+.mshop__txt{display:flex;flex-direction:column;gap:.3rem;min-width:0;flex:1}
+.mshop__txt small{display:inline-flex;align-items:center;gap:.5rem;font-size:1.15rem;font-weight:600;color:#7ee2a2;letter-spacing:.02em}
+.mshop__txt small .icon{width:1.3rem;height:1.3rem}
+.mshop__txt b{font-family:var(--head);font-weight:500;font-size:1.65rem;line-height:1.2;letter-spacing:-.01em}
+.mshop__go{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .25s,transform .25s}
+.mshop:active .mshop__go{transform:scale(.94)}
+.mshop:hover .mshop__go{background:rgba(255,255,255,.22)}
