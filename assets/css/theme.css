@@ -1876,3 +1876,5 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .visit__toggle{position:absolute;left:1.6rem;bottom:1.6rem;z-index:2;display:flex;gap:.3rem;padding:.4rem;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
 .visit__toggle button{border:0;background:none;font:inherit;font-size:1.3rem;font-weight:500;padding:.7rem 1.6rem;border-radius:99px;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
 .visit__toggle button.is-active{background:var(--ink);color:#fff}
+.visit__toggle a{display:inline-flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:500;padding:.7rem 1.6rem;border-radius:99px;background:var(--ink);color:#fff}
+.visit__toggle a .icon{width:1.4rem;height:1.4rem}

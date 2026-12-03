@@ -202,6 +202,11 @@ function priceFinder() {
 
 /* visit section: map / building photo toggle (Shopify: map embed + image block in a "Visit us" section) */
 function visitMedia() {
+  /* if the host blocks framed maps (CSP), fall back to the photo and an outbound map link */
+  document.addEventListener('securitypolicyviolation', e => {
+    if (!/google/.test(e.blockedURI || '')) return;
+    $$('[data-vmedia]').forEach(m => { m.dataset.view = 'photo'; const t = $('.visit__toggle', m); if (t) t.innerHTML = `<a class="is-active" href="https://maps.google.com/?q=NyttSyn+Kvits%C3%B8ygata+10+Stavanger" target="_blank" rel="noopener">${ic('pin', 'icon-sm')} Open in Google Maps</a>`; });
+  });
   $$('[data-vmedia]').forEach(m => m.addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b) return; m.dataset.view = b.dataset.v;
     $$('[data-v]', m).forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
