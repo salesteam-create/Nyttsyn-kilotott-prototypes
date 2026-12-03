@@ -131,16 +131,20 @@ function megaServices() {
    Shopify: each menu link carries the service metaobject's image + group; same card markup. */
 (() => {
   let pre = false;
+  const T = s => (NS.t ? NS.t(s) : s);
+  const def = promo => { if (!promo._def) { const q = k => promo.querySelector(k).textContent; promo._def = { href: promo.getAttribute('href'), ey: q('.eyebrow'), h: q('h3'), bt: q('.btn>span') }; } };
+  document.addEventListener('ns:ready', () => document.querySelectorAll('[data-mpromo]').forEach(def)); /* capture the English defaults before the language switcher runs */
+  document.addEventListener('ns:lang', () => document.querySelectorAll('[data-mpromo]').forEach(p => { p._slug = undefined; swap(p, null); }));
   const swap = (promo, slug) => {
     const alt = promo.querySelector('.mega__promo-alt'), ey = promo.querySelector('.eyebrow'), h = promo.querySelector('h3'), bt = promo.querySelector('.btn>span');
-    if (!promo._def) promo._def = { href: promo.getAttribute('href'), ey: ey.textContent, h: h.textContent, bt: bt.textContent };
+    def(promo);
     if (promo._slug === slug) return; promo._slug = slug;
-    if (!slug) { const d = promo._def; promo.classList.remove('is-alt'); promo.href = d.href; promo.target = '_blank'; ey.textContent = d.ey; h.textContent = d.h; bt.textContent = d.bt; return; }
+    if (!slug) { const d = promo._def; promo.classList.remove('is-alt'); promo.href = d.href; promo.target = '_blank'; ey.textContent = T(d.ey); h.textContent = T(d.h); bt.textContent = T(d.bt); return; }
     const x = ((NS.content && NS.content.services) || []).find(v => v.slug === slug); if (!x) return;
     const src = NS.svcImg ? NS.svcImg(slug) : '';
     if (src) { if (promo.classList.contains('is-alt') && alt.getAttribute('src') !== src) { promo.classList.remove('is-alt'); void alt.offsetWidth; } alt.src = src; promo.classList.add('is-alt'); }
     promo.href = svcUrl(slug); promo.removeAttribute('target');
-    ey.textContent = (groups().find(g => g.id === x.group) || {}).name || ''; h.textContent = x.name; bt.textContent = 'Learn more';
+    ey.textContent = T((groups().find(g => g.id === x.group) || {}).name || ''); h.textContent = T(x.name); bt.textContent = T('Learn more');
   };
   document.addEventListener('mouseover', e => {
     const mega = e.target.closest('.mega__inner--svc'); if (!mega) return;

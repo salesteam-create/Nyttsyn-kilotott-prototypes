@@ -98,7 +98,7 @@
     if (booted) return; booted = true;
     ui(); apply(document.body);
     // re-translate content that scripts render later (cart, cards, quick view, search)
-    let t; new MutationObserver(ms => { if (lang === 'en') return; clearTimeout(t); t = setTimeout(() => apply(document.body), 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    let t = 0; new MutationObserver(() => { if (lang === 'en' || t) return; t = requestAnimationFrame(() => { t = 0; apply(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   document.addEventListener('ns:ready', boot);
   if (document.querySelector('.header__actions')) boot();
