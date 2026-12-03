@@ -1878,3 +1878,23 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .visit__toggle button.is-active{background:var(--ink);color:#fff}
 .visit__toggle a{display:inline-flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:500;padding:.7rem 1.6rem;border-radius:99px;background:var(--ink);color:#fff}
 .visit__toggle a .icon{width:1.4rem;height:1.4rem}
+
+/* AI search nudge */
+.ainudge-wrap{margin-top:3.2rem}
+.ainudge{position:relative;display:flex;align-items:center;gap:1.8rem;padding:1.8rem 1.8rem 1.8rem 2.2rem;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(110deg,#fff 0%,#fff 55%,#eef5f0 100%);overflow:hidden;transition:border-color .3s,box-shadow .4s,transform .4s var(--ease-out)}
+.ainudge::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);transition:transform 1.1s var(--ease-out);pointer-events:none}
+.ainudge:hover{border-color:var(--ink);box-shadow:0 14px 34px -22px rgba(0,0,0,.35);transform:translateY(-2px)}
+.ainudge:hover::after{transform:translateX(100%)}
+.ainudge__ic{flex:none;width:4.4rem;height:4.4rem;padding:1rem;border-radius:50%;background:var(--ink);fill:#cfe9d8;stroke:none}
+.ainudge:hover .ainudge__ic{animation:aitw 1.2s var(--ease-out)}
+.ainudge__txt{display:flex;flex-direction:column;gap:.3rem;flex:1;min-width:0}
+.ainudge__txt b{font-weight:600;font-size:1.6rem;color:var(--ink)}
+.ainudge__txt span{font-size:1.4rem;color:var(--ink-2)}
+.ainudge__cta{flex:none;display:inline-flex;align-items:center;gap:.6rem;height:4.4rem;padding:0 2rem;border-radius:99px;background:var(--ink);color:#fff;font-size:1.4rem;font-weight:500;white-space:nowrap}
+.ainudge__cta .icon{transition:transform .3s var(--ease-out)}
+.ainudge:hover .ainudge__cta .icon{transform:translate(2px,-2px)}
+.pempty+.ainudge{margin-top:1.2rem}
+@keyframes aitw{0%{transform:rotate(0) scale(1)}40%{transform:rotate(18deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+@media (max-width:749px){.ainudge{flex-wrap:wrap;padding:1.8rem}.ainudge__ic{width:3.8rem;height:3.8rem;padding:.85rem}.ainudge__txt{flex-basis:calc(100% - 5.6rem)}.ainudge__cta{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.ainudge::after{display:none}.ainudge:hover .ainudge__ic{animation:none}}
+.pfind:has(.pempty)>.ainudge-wrap{display:none}

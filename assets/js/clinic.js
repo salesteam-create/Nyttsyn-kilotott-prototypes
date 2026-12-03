@@ -32,7 +32,16 @@ function renderServices(root) {
   const show = id => { grid.innerHTML = C.services.filter(x => id === 'all' || x.group === id).map(card).join(''); };
   tabs.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; $$('[data-g]', tabs).forEach(x => x.classList.toggle('is-active', x === b)); show(b.dataset.g); });
   show('all');
+  grid.insertAdjacentHTML('afterend', `<div class="ainudge-wrap">${aiNudge()}</div>`);
 }
+
+/* "Try AI search" nudge: sends visitors to the symptom guide on the home page (optionally with their words).
+   Shopify: small "AI search prompt" block, link = /#finder?ask=... */
+const AI_SVG = '<svg class="ainudge__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 15c.25 1.6 1 2.4 2.5 2.6-1.5.3-2.3 1-2.5 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.2 2.3-1 2.6-2.6Z"/></svg>';
+const aiHref = q => 'index.html' + (q ? '?ask=' + encodeURIComponent(q) : '') + '#finder';
+const aiNudge = (title = 'Not sure which service you need?', text = 'Describe what you notice in your own words. Our AI search suggests where to start.', q = '') =>
+  `<a class="ainudge" href="${aiHref(q)}" data-ai-link>${AI_SVG}<span class="ainudge__txt"><b>${esc(title)}</b><span>${esc(text)}</span></span><span class="ainudge__cta">Try AI search ${ic('arrow', 'icon-arrow')}</span></a>`;
+NS.aiNudge = aiNudge;
 function renderFinder(root) {
   const chips = $('[data-finder-chips]', root), res = $('[data-finder-res]', root); if (!chips) return;
   const list = (C.symptom_finder || []).filter(f => bySlug(f.slug));
@@ -136,6 +145,7 @@ function servicePage() {
     <div class="svc-frame svc-meth__img"><div class="svc-pz"><img src="${imgs[1]}" alt="" loading="lazy"></div></div></div></section>` : ''}
   ${(x.faq || []).length ? `<section class="section"><div class="container faq"><div class="faq__intro"><h2 class="h-lg">Questions about ${esc(x.name.toLowerCase())}</h2><p>Can't find your answer? We're happy to talk it through.</p><a class="btn btn--outline btn--sm" href="contact.html">Contact us</a></div><div data-svc-faq></div></div></section>` : ''}
   <section class="section"><div class="container"><div class="ctaband"><div><h2>Ready to find out what's going on?</h2><p>A thorough assessment, explained in plain language.</p></div><div class="ctaband__acts">${book('Book an appointment', 'btn btn--light')}<a class="btn btn--outline-light" href="contact.html#prices">See prices</a></div></div></div></section>
+  <section class="section" style="padding-bottom:0"><div class="container">${aiNudge('Not sure this is the right service?', 'Tell our AI search what you notice and it points you to the right assessment.')}</div></section>
   ${more.length ? `<section class="section"><div class="container"><div class="sec-head sec-head--row"><h2 class="h-lg">Related services</h2><a class="btn btn--outline btn--sm" href="index.html#services">All services ${ic('arrow','icon-arrow')}</a></div><div class="svcgrid">${more.slice(0, 4).map(card).join('')}</div></div></section>` : ''}`;
   renderFaq($('[data-svc-faq]', root), x.faq || []);
 }
@@ -190,13 +200,14 @@ function priceFinder() {
     $$('.ptab', tabsEl).forEach(b => { const on = b.dataset.t === tab; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
     const groups = G.filter(g => tab === 'all' || g.id === tab).map(g => ({ g, list: rows.filter(r => r.group === g.id && (!term || (r.service + ' ' + r.note).toLowerCase().includes(term))) })).filter(x => x.list.length);
     out.innerHTML = groups.length ? groups.map(({ g, list }) => `<section class="pgroup"><div class="pgroup__head"><h3>${esc(g.name)}</h3><p>${esc(g.d)}</p><span>${list.length} ${list.length === 1 ? 'service' : 'services'}</span></div><div class="pgroup__list">${list.map(r => row(r, term)).join('')}</div></section>`).join('')
-      : `<div class="pempty">${ic('search')}<b>No match for "${esc(q.value.trim())}"</b><p>Try another word, or <a href="#" data-preset>show all prices</a>. You can also call us and we will help.</p></div>`;
+      : `<div class="pempty">${ic('search')}<b>No match for "${esc(q.value.trim())}"</b><p>Try another word, or <a href="#" data-preset>show all prices</a>.</p></div>${aiNudge('Describing a symptom instead?', 'Our AI search understands everyday words and suggests the right service.', q.value.trim())}`;
   };
   tabsEl.addEventListener('click', e => { const b = e.target.closest('.ptab'); if (!b) return; tab = b.dataset.t; draw(); });
   q.addEventListener('input', () => { if (q.value.trim()) tab = 'all'; draw(); });
   clr.addEventListener('click', () => { q.value = ''; draw(); q.focus(); });
   out.addEventListener('click', e => { if (e.target.closest('[data-preset]')) { e.preventDefault(); q.value = ''; tab = 'all'; draw(); } });
   draw();
+  root.insertAdjacentHTML('beforeend', `<div class="ainudge-wrap">${aiNudge('Not sure what to book?', 'Describe what you notice and our AI search suggests the right service and price.')}</div>`);
 }
 
 

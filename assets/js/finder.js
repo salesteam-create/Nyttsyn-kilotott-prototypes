@@ -20,7 +20,7 @@ const KB = {
   'vision-therapy': ['a binocular vision problem that can be trained',
     ['eye teaming', 'convergence', 'eye coordination', 'eye exercises', 'training', 'vision therapy', 'focusing problem']],
   'dry-eyes': ['dry eye disease, most often caused by blocked oil glands in the eyelids',
-    ['dry', 'burn', 'burning', 'gritty', 'sandy', 'watery', 'water all', 'watering', 'itchy', 'red eyes', 'stinging', 'irritated', 'blephar', 'chalazion', 'sore eyes']],
+    ['dry', 'eyes burn', 'burning eyes', 'eyes sting', 'eyes feel dry', 'burn', 'burning', 'gritty', 'sandy', 'watery', 'water all', 'watering', 'itchy', 'red eyes', 'stinging', 'irritated', 'blephar', 'chalazion', 'sore eyes']],
   'amd': ['age-related macular degeneration (AMD), which affects your central vision',
     ['amd', 'macula', 'macular', 'degeneration', 'central vision', 'wavy', 'distorted', 'blank spot', 'dark spot']],
   'myopia-control': ['progressing short-sightedness (myopia)',
@@ -95,5 +95,15 @@ const takeOver = () => { if (manual) return; manual = true; input.value = ''; ou
 let deb;
 input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => answer(input.value, 450), 260); });
 form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(deb); answer(input.value, 300); });
+/* arrivals from "Try AI search" links: ?ask=... prefills and answers; plain links focus the bar */
+const arrive = q => {
+  takeOver(); root.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { input.focus({ preventScroll: true }); if (q) { input.value = q; answer(q, 500); } }, 650);
+};
+const ask = new URLSearchParams(location.search).get('ask');
+if (ask || location.hash === '#finder') setTimeout(() => arrive(ask || ''), 300);
+document.addEventListener('click', e => { const a = e.target.closest('[data-ai-link]'); if (!a) return;
+  const u = new URL(a.href, location.href); if (u.pathname !== location.pathname) return;
+  e.preventDefault(); history.replaceState(null, '', '#finder'); arrive(u.searchParams.get('ask') || ''); });
 qEl.addEventListener('click', e => { const b = e.target.closest('.gq'); if (!b) return; takeOver(); input.value = b.textContent; answer(b.textContent, 450); });
 })();
