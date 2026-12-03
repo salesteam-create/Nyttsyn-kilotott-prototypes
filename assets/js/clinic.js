@@ -29,10 +29,17 @@ function renderServices(root) {
   const tabs = $('[data-svc-tabs]', root), grid = $('[data-svc-grid]', root); if (!grid) return;
   const all = [{ id: 'all', name: 'All services' }].concat(C.groups);
   tabs.innerHTML = all.map((g, i) => `<button class="pill${i ? '' : ' is-active'}" data-g="${g.id}">${esc(g.name)} <em>${g.id === 'all' ? C.services.length : C.services.filter(x => x.group === g.id).length}</em></button>`).join('');
-  const show = id => { grid.innerHTML = C.services.filter(x => id === 'all' || x.group === id).map(card).join(''); };
+  const ccard = x => `<a class="ccard" href="${url(x)}"><div class="ccard__in"><img src="${NS.svcImg(x.slug)}" alt="" loading="lazy"><div class="ccard__txt"><small class="ccard__grp">${esc(groupName(x.group))}</small><span class="ccard__name">${esc(x.name)}</span><span class="ccard__btn">Learn more</span></div></div></a>`;
+  const tilt = () => $$('.ccard', grid).forEach(c => { const inner = $('.ccard__in', c);
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      inner.style.transition = 'transform .12s linear'; inner.style.transform = `rotateX(${(-y * 16).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg) scale(.95)`; });
+    c.addEventListener('mouseleave', () => { inner.style.transition = ''; inner.style.transform = ''; }); });
+  const show = id => { grid.innerHTML = C.services.filter(x => id === 'all' || x.group === id).map(ccard).join(''); tilt();
+    grid.style.scrollBehavior = 'auto'; grid.scrollLeft = 0; grid.style.scrollBehavior = ''; grid.dispatchEvent(new Event('scroll')); };
   tabs.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; $$('[data-g]', tabs).forEach(x => x.classList.toggle('is-active', x === b)); show(b.dataset.g); });
   show('all');
-  grid.insertAdjacentHTML('afterend', `<div class="ainudge-wrap">${aiNudge()}</div>`);
+  const after = $('[data-svc-after]', root);
+  (after || grid).insertAdjacentHTML(after ? 'beforeend' : 'afterend', `<div class="ainudge-wrap">${aiNudge()}</div>`);
 }
 
 /* "Try AI search" nudge: sends visitors to the symptom guide on the home page (optionally with their words).
