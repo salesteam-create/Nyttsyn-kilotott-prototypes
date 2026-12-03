@@ -2063,3 +2063,8 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 /* contact form: custom select with a proper chevron and right padding */
 .cform select{appearance:none;-webkit-appearance:none;padding-right:5rem;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316201b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.8rem center;transition:border-color .2s}
 .cform select:hover,.cform select:focus{border-color:var(--ink)}
+
+/* contact hero: building photo / map toggle (same component as home "Visit us") */
+.phero__map{min-height:0;aspect-ratio:5/4}
+@media (max-width:749px){.phero__map{min-height:0;aspect-ratio:4/3.4}}
+@media (max-width:749px){.vpin{flex-direction:column;gap:.6rem;transform:translate(-50%,-2.4rem)}.vpin__lbl{align-items:center;padding:.7rem 1.2rem;font-size:1.15rem}.vpin__lbl b{font-size:1.35rem}.visit__open{font-size:1.15rem;padding:.7rem 1.2rem}}
