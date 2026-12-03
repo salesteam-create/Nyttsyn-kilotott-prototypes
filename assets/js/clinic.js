@@ -57,8 +57,15 @@ function renderTestimonials(root) {
   show(0);
 }
 function renderFaq(el, list) { if (!el) return; el.innerHTML = list.map((f, i) => `<div class="acc${i ? '' : ' open'}"><button class="acc__q"><span class="pm"></span>${esc(f.q)}</button><div class="acc__a"><div><p>${esc(f.a)}</p></div></div></div>`).join(''); }
+/* article cards: image per article (Shopify: article.image on blog cards) */
+const KIMG = [['amblyopia', 'k-amblyopia'], ['concussion', 'k-concussion'], ['amd', 'b-amd-light'], ['eye patch', 'b-eye-patch'], ['migraine', 'b-migraine'], ['screen', 'b-screens'], ['dyslexia', 'b-dyslexia']];
+const kImg = t => { t = t.toLowerCase(); const m = KIMG.find(([k]) => t.includes(k)); return 'assets/blog/' + (m ? m[1] : 'b-screens') + '.jpg'; };
+const kDate = d => { const x = new Date(d); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const kCard = k => `<a class="kcard kcard--img" href="${k.source_url || 'knowledge.html'}" target="_blank" rel="noopener">
+  <div class="kcard__img"><img src="${kImg(k.title)}" alt="" loading="lazy"><span class="kcard__tag">${k.date ? 'Blog' : 'Guide'}</span></div>
+  <div class="kcard__body"><small>${k.date ? esc(kDate(k.date)) : 'In-depth guide'}</small><h3>${esc(k.title)}</h3><span class="scard__more">Read article ${ic('right')}</span></div></a>`;
 function renderKnowledge(el, n = 3) { if (!el) return; const list = (C.knowledge || []).concat(C.blog || []).slice(0, n);
-  el.innerHTML = list.map(k => `<a class="kcard" href="${k.source_url || 'knowledge.html'}" target="_blank" rel="noopener"><small>${k.date ? esc(k.date) : 'Knowledge'}</small><h3>${esc(k.title)}</h3><p>${esc(k.summary || '')}</p><span class="scard__more">Read ${ic('right')}</span></a>`).join(''); }
+  el.innerHTML = list.map(kCard).join(''); }
 function fillContact() {
   $$('[data-hours]').forEach(el => el.innerHTML = hoursHTML());
   $$('[data-addr]').forEach(el => el.textContent = `${C.clinic.address || ''}${C.clinic.floor ? ', ' + C.clinic.floor : ''}`);
@@ -156,6 +163,42 @@ function svcMotion() {
   addEventListener('resize', update); update();
 }
 
+
+/* price finder: search + category tabs + grouped two-column list.
+   Shopify: section "Price list" with a price metaobject (name, price, note, duration, category). */
+function priceFinder() {
+  const root = $('[data-pfind]'); if (!root) return;
+  const G = [
+    { id: 'exams', name: 'Eye exams', d: 'Standard, health and neuro-optometric assessments.' },
+    { id: 'treatments', name: 'Treatments', d: 'Dry eye, light therapy and eyelid care.' },
+    { id: 'lenses', name: 'Contact lenses', d: 'Fitting and follow-up for all lens types.' },
+    { id: 'glasses', name: 'Glasses', d: 'Fitting and adjustments in our workshop.' }];
+  const rows = (C.prices || []).map(p => {
+    const parts = (p.note || '').split(' · '); const last = parts[parts.length - 1] || '';
+    const dur = /\b(min|hour|hours)\b/.test(last) ? parts.pop() : '';
+    return { ...p, dur, desc: parts.join(' · ') };
+  });
+  const q = $('[data-pq]', root), clr = $('[data-pclear]', root), tabsEl = $('[data-ptabs]', root), out = $('[data-pout]', root);
+  let tab = 'all';
+  const count = id => rows.filter(r => id === 'all' || r.group === id).length;
+  tabsEl.innerHTML = [{ id: 'all', name: 'All' }].concat(G).map(g => `<button type="button" role="tab" class="ptab" data-t="${g.id}">${esc(g.name)}<span>${count(g.id)}</span></button>`).join('');
+  const hl = (t, term) => { const e = esc(t); if (!term) return e; const i = t.toLowerCase().indexOf(term); return i < 0 ? e : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + term.length)) + '</mark>' + esc(t.slice(i + term.length)); };
+  const row = (r, term) => `<div class="prow"><div class="prow__main"><h4>${hl(r.service, term)}</h4>${r.desc ? `<p>${hl(r.desc, term)}</p>` : ''}</div>
+    <div class="prow__side">${r.dur ? `<span class="prow__dur">${ic('clock', 'icon-sm')}${esc(r.dur)}</span>` : ''}<b>${esc(r.price)}</b></div></div>`;
+  const draw = () => {
+    const term = q.value.trim().toLowerCase(); clr.hidden = !term;
+    $$('.ptab', tabsEl).forEach(b => { const on = b.dataset.t === tab; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+    const groups = G.filter(g => tab === 'all' || g.id === tab).map(g => ({ g, list: rows.filter(r => r.group === g.id && (!term || (r.service + ' ' + r.note).toLowerCase().includes(term))) })).filter(x => x.list.length);
+    out.innerHTML = groups.length ? groups.map(({ g, list }) => `<section class="pgroup"><div class="pgroup__head"><h3>${esc(g.name)}</h3><p>${esc(g.d)}</p><span>${list.length} ${list.length === 1 ? 'service' : 'services'}</span></div><div class="pgroup__list">${list.map(r => row(r, term)).join('')}</div></section>`).join('')
+      : `<div class="pempty">${ic('search')}<b>No match for "${esc(q.value.trim())}"</b><p>Try another word, or <a href="#" data-preset>show all prices</a>. You can also call us and we will help.</p></div>`;
+  };
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('.ptab'); if (!b) return; tab = b.dataset.t; draw(); });
+  q.addEventListener('input', () => { if (q.value.trim()) tab = 'all'; draw(); });
+  clr.addEventListener('click', () => { q.value = ''; draw(); q.focus(); });
+  out.addEventListener('click', e => { if (e.target.closest('[data-preset]')) { e.preventDefault(); q.value = ''; tab = 'all'; draw(); } });
+  draw();
+}
+
 /* ---------- page: about ---------- */
 function aboutPage() {
   const root = $('[data-about]'); if (!root) return; const c = C.clinic;
@@ -166,13 +209,14 @@ function aboutPage() {
 /* ---------- page: contact ---------- */
 function contactPage() {
   const el = $('[data-prices]'); if (el) el.innerHTML = (C.prices || []).map(p => `<tr><td>${esc(p.service)}${p.note ? `<small>${esc(p.note)}</small>` : ''}</td><td>${esc(p.price)}</td></tr>`).join('');
+  priceFinder();
   const f = $('[data-cform]'); if (f) f.addEventListener('submit', e => { e.preventDefault(); f.reset(); NS.toast('Thanks! We will get back to you shortly.'); });
 }
 /* ---------- page: knowledge ---------- */
 function knowledgePage() {
   const root = $('[data-khub]'); if (!root) return;
   const k = $('[data-k="knowledge"]', root), b = $('[data-k="blog"]', root);
-  const cardsOf = list => list.map(x => `<a class="kcard" href="${x.source_url || '#'}" target="_blank" rel="noopener"><small>${x.date ? esc(x.date) : 'Article'}</small><h3>${esc(x.title)}</h3><p>${esc(x.summary || '')}</p><span class="scard__more">Read ${ic('right')}</span></a>`).join('');
+  const cardsOf = list => list.map(kCard).join('');
   k.innerHTML = `<div class="kgrid">${cardsOf(C.knowledge || [])}</div>`; b.innerHTML = `<div class="kgrid">${cardsOf(C.blog || [])}</div>`;
   renderFaq($('[data-k="faq"]', root), C.faq || []);
   const tabs = $$('[data-ktab]', root);

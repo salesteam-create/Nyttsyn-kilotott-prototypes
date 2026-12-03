@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/brand/mark-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/theme.css?v=88">
+<link rel="stylesheet" href="assets/css/theme.css?v=90">
 <link rel="stylesheet" href="assets/css/specular.css?v=63">
 </head>
 <body>
@@ -53,8 +53,14 @@
 <section class="section" id="prices">
   <div class="container">
     <div class="sec-head sec-head--row"><div><span class="eyebrow-g">Prices</span><h2 class="h-lg" style="margin-top:1.2rem">Clear prices, no surprises</h2></div><a class="btn btn--outline btn--sm" href="https://icoptical-webbooking.prooptics.no/?clinic=37" target="_blank" rel="noopener">Book an appointment <svg class="icon icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-    <table class="ptable"><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody data-prices></tbody></table>
-    <p style="margin-top:2rem;color:var(--ink-2);font-size:1.4rem">Treatment plans for vision therapy and rehabilitation are priced after your first assessment.</p>
+    <div class="pfind" data-pfind>
+      <div class="pfind__bar">
+        <label class="pfind__search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search a service, e.g. dry eye, OCT, lenses" aria-label="Search prices" data-pq><button type="button" class="pfind__clear" aria-label="Clear search" data-pclear hidden>&times;</button></label>
+        <div class="pfind__tabs" role="tablist" data-ptabs></div>
+      </div>
+      <div class="pfind__out" data-pout aria-live="polite"></div>
+    </div>
+    <p class="pfind__foot">Treatment plans for vision therapy and rehabilitation are priced after your first assessment. No referral needed.</p>
   </div>
 </section>
 
@@ -64,7 +70,7 @@
 <script src="assets/js/data.js?v=76"></script>
 <script src="assets/js/content.js?v=72"></script>
 <script src="assets/js/theme.js?v=76"></script>
-<script src="assets/js/clinic.js?v=87"></script>
+<script src="assets/js/clinic.js?v=89"></script>
 <script src="assets/js/specular.js?v=63"></script>
 <script src="assets/js/i18n.js?v=66"></script>
 </body>

@@ -91,3 +91,12 @@ Notes: products.txt describes each catalogue shot. Most p-NN -b images are a clo
 |---|---|---|---|
 | ../clinic/dry-eye-rub.jpg | Man rubbing an irritated eye (dry eyes card) | https://unsplash.com/photos/man-wearing-black-collared-shirt-neDsy2rF41k | ahmad gunnaivi |
 | ../clinic/amd-reading.jpg | Elderly man reading a book (AMD card) | https://unsplash.com/photos/elderly-man-reading-a-book-on-a-couch-teWBE1iR_ic | Vitaly Gariev |
+
+## Article images (assets/blog, Unsplash License)
+- k-amblyopia.jpg: Zahra Amiri, photo-1594918794521-a0c01cdff8c0
+- k-concussion.jpg: Samuel Blais, photo-1770409597479-c2546f00de8e
+- b-amd-light.jpg: Vitaly Gariev, photo-1758691030630-a940fbbd54d6
+- b-eye-patch.jpg: Vitaly Gariev, photo-1758612898701-e2f2958f219d
+- b-migraine.jpg: Venti Views, photo-1627687579653-1a7eacb78c82
+- b-screens.jpg: Alondra Lucia, photo-1649119162006-304b172c12d8
+- b-dyslexia.jpg: Michał Parzuchowski, photo-1599689868384-59cb2b01bb21
