@@ -61,6 +61,7 @@ const P = {
   camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   ruler:'<path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/>',
   feather:'<path d="M20 4C10 4 6 10 6 18M6 18l-2 2M6 18h7c4 0 7-6 7-14"/>',
+  car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4v-4ZM4 13h16"/>',
   sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4ZM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4Z"/>',
   award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>'
@@ -189,8 +190,9 @@ function footerHTML() {
         <div><h4>Visit</h4><ul>
           <li style="display:flex;gap:.8rem">${ic('pin','icon-sm')}<span>Kvitsøygata 10, 3rd floor<br>4014 Stavanger</span></li>
           <li style="display:flex;gap:.8rem">${ic('phone','icon-sm')}<a href="tel:+4793210600">+47 932 10 600</a></li>
-          <li style="display:flex;gap:.8rem">${ic('mail','icon-sm')}<a href="mailto:info@nyttsyn.no">info@nyttsyn.no</a></li></ul>
-          <ul class="hours" style="margin-top:1.8rem">${days.map(([d,h],i)=>`<li class="${i===t?'today':''}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul></div>
+          <li style="display:flex;gap:.8rem">${ic('mail','icon-sm')}<a href="mailto:info@nyttsyn.no">info@nyttsyn.no</a></li>
+          <li style="display:flex;gap:.8rem">${ic('car','icon-sm')}<span>Free parking outside</span></li></ul></div>
+        <div><h4>Opening hours</h4><ul class="fhours">${days.map(([d,h],i)=>`<li class="${i===t?'today':''}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul></div>
       </div>
       <div class="footer__bottom"><span>© 2026 NyttSyn</span><span style="opacity:.6">Prototype by KILOWOTT</span>
         <div class="pay"><span>VISA</span><span>MC</span><span>Vipps</span><span>Klarna</span><span>Apple Pay</span></div></div>
