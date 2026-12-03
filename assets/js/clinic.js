@@ -10,8 +10,8 @@ const IMG = {
   'learevansker': NS.clinic + 'reading-glasses.jpg', 'barn': NS.media + 'svc-children.jpg',
   'nevrooptometrisk-rehabilitering-stavanger': NS.clinic + 'exam-autorefractor.jpg', 'vt-synterapi': NS.clinic + 'eye-prism.jpg',
   'binokular-amblyopi-behandling-stavanger': NS.media + 'svc-amblyopia.jpg', 'behandling-av-skjeling': NS.clinic + 'eye-closeup.jpg',
-  'optometrisk-fototerapi-syntonics': NS.clinic + 'exam-trial-frame.jpg', 'torre-oyne': NS.clinic + 'dry-eye.jpg',
-  'amd': NS.media + 'cat-lenses.jpg', 'linser': NS.clinic + 'contact-lens.jpg', 'sklerale-linser': NS.clinic + 'scleral-lens.jpg',
+  'optometrisk-fototerapi-syntonics': NS.clinic + 'exam-trial-frame.jpg', 'torre-oyne': NS.clinic + 'dry-eye-rub.jpg',
+  'amd': NS.clinic + 'amd-reading.jpg', 'linser': NS.clinic + 'contact-lens.jpg', 'sklerale-linser': NS.clinic + 'scleral-lens.jpg',
   'myopikontroll': NS.clinic + 'myopia-glasses.jpg', 'nattlinser-orthok': NS.media + 'card-3.jpg'
 };
 const bySlug = s => C.services.find(x => x.slug === s || x.source === s);

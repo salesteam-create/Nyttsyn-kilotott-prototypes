@@ -390,7 +390,7 @@ function renderSearch(q = '') {
   h.textContent = q ? `${list.length + svc.length} results for “${q}”` : (MODE === 'shop' ? 'Most popular' : 'Try a symptom or service');
   res.innerHTML = svc.slice(0, 6).map(s => `<a class="mega__card" href="service.html?s=${s.slug}"><div class="media"><img src="${NS.svcImg ? NS.svcImg(s.slug) : ''}" alt=""></div><b>${esc(s.name)}</b><span>Clinic service</span></a>`).join('') +
     list.slice(0, q ? 12 : 6).map(p => `<a class="mega__card" href="product.html?id=${p.id}"><div class="media"><img src="${p.img[0]}" alt=""></div><b>${esc(p.name)}</b><span>${kr(p.price)}</span></a>`).join('') +
-    (!list.length && !svc.length ? `<p class="search__empty">No results.</p>` : '');
+    (q && !list.length && !svc.length ? `<p class="search__empty">No results.</p>` : '');
 }
 
 /* ---------------- carousels ---------------- */

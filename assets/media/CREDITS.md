@@ -84,3 +84,10 @@ Notes: products.txt describes each catalogue shot. Most p-NN -b images are a clo
 | feed-1.mp4 / feed-1.jpg | Model in tinted sunglasses and floral shirt, blue sky; 720x1280, 7.9 s (full clip) | https://www.pexels.com/video/a-woman-in-sunglasses-and-a-green-shirt-sitting-on-a-wall-26891019/ | Naro K |
 | feed-2.mp4 / feed-2.jpg | Close-up woman in red-lens sunglasses, sunlight; 720x1280, 7.8 s (full clip) | https://www.pexels.com/video/stylish-woman-with-sunglasses-gazing-outdoors-34582163/ | Kenan Turguc |
 | feed-3.mp4 / feed-3.jpg | Woman in headscarf and small oval sunglasses, smiling; 720x1280, 13.8 s | https://www.pexels.com/video/a-woman-modeling-in-sunglasses-8906753/ | Yan Krukau |
+
+## Clinic service images (added)
+
+| File | Description | Source | Photographer |
+|---|---|---|---|
+| ../clinic/dry-eye-rub.jpg | Man rubbing an irritated eye (dry eyes card) | https://unsplash.com/photos/man-wearing-black-collared-shirt-neDsy2rF41k | ahmad gunnaivi |
+| ../clinic/amd-reading.jpg | Elderly man reading a book (AMD card) | https://unsplash.com/photos/elderly-man-reading-a-book-on-a-couch-teWBE1iR_ic | Vitaly Gariev |

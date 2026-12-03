@@ -64,7 +64,7 @@ NS.services = [
   {name:'Neuro-optometry', img:C+'exam-slitlamp.jpg'},
   {name:'Contact lenses', img:C+'scleral-lens.jpg'},
   {name:'Children & myopia', img:C+'myopia-glasses.jpg'},
-  {name:'Dry eyes', img:C+'dry-eye.jpg'},
+  {name:'Dry eyes', img:C+'dry-eye-rub.jpg'},
   {name:'Vision therapy', img:C+'reading-glasses.jpg'}
 ];
 
