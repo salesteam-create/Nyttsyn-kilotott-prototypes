@@ -1964,3 +1964,4 @@ html::-webkit-scrollbar-thumb:hover{background:rgba(22,32,27,.45);background-cli
 .svc-car .ccard__in::after{background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
 #services .ainudge-wrap{margin-top:4rem}
 @media (max-width:749px){#services .svc-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter)}#services .svc-tabs::-webkit-scrollbar{display:none}#services .svc-tabs .pill{flex:none;height:4rem;padding:0 1.6rem;font-size:1.35rem}}
+.cats__arrow:disabled{opacity:0;visibility:hidden;transform:translateY(-50%) scale(.8);transition:opacity .3s,visibility .3s,transform .3s}
