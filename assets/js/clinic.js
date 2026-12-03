@@ -133,10 +133,35 @@ function knowledgePage() {
   const h = location.hash.slice(1); show(['knowledge', 'blog', 'faq'].includes(h) ? h : 'knowledge');
 }
 
+
+/* trust marquee: steady premium drift, speeds up with scroll velocity, eases down on hover */
+function trustMarquee() {
+  const el = $('[data-tmq]'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const tr = $('.tmq__track', el), base = tr.innerHTML;
+  tr.innerHTML = base + base.replace(/class="tmq__i"/g, 'class="tmq__i" aria-hidden="true"');
+  const BASE = 38;                         // px per second at rest
+  let x = 0, boost = 0, cur = 1, hover = false, lastY = scrollY, t0 = performance.now(), visible = true;
+  addEventListener('scroll', () => { const d = Math.abs(scrollY - lastY); lastY = scrollY; boost = Math.min(boost + d * 9, 900); }, { passive: true });
+  el.addEventListener('pointerenter', () => hover = true); el.addEventListener('pointerleave', () => hover = false);
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(el);
+  const loop = t => {
+    const dt = Math.min(.05, (t - t0) / 1000); t0 = t;
+    boost *= Math.pow(.02, dt);            // scroll boost decays smoothly
+    cur += ((hover ? .18 : 1) - cur) * Math.min(1, dt * 3.5);
+    if (visible) {
+      x -= (BASE + boost) * cur * dt;
+      const w = tr.scrollWidth / 2; if (-x >= w) x += w;
+      tr.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
 /* ---------- homepage ---------- */
 function homePage() {
   const root = $('[data-home]'); if (!root) return;
-  renderFinder(root); renderServices(root); renderTestimonials(root);
+  trustMarquee(); renderFinder(root); renderServices(root); renderTestimonials(root);
   renderFaq($('[data-home-faq]', root), (C.faq || []).slice(0, 5)); renderKnowledge($('[data-home-k]', root), 3);
   const sb = $('[data-shopband]', root);
   if (sb) sb.innerHTML = ['kjerag', 'preikestolen', 'hydra-drops'].map(NS.byId).filter(Boolean).map(p => `<a class="shopband__p" href="product.html?id=${p.id}"><img src="${p.img[0]}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><br><span>${NS.kr(p.price)}</span></div></a>`).join('');

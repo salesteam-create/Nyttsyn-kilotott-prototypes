@@ -1600,3 +1600,14 @@ body{overflow-x:clip}
   .finder__chips::-webkit-scrollbar{display:none}
   .finder__chip{flex:none;max-width:26rem;white-space:normal}
 }
+
+/* trust marquee: scroll speeds it up, hover slows it down */
+.tmq{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tmq__track{display:flex;width:max-content;will-change:transform}
+.tmq__i{flex:none;display:flex;gap:1.4rem;align-items:center;padding:2.6rem 4.8rem;border-right:1px solid var(--line);cursor:default}
+.tmq__i b{display:block;font-family:var(--head);font-weight:500;font-size:2.2rem;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.tmq__i span{font-size:1.35rem;color:var(--ink-2);line-height:1.4;white-space:nowrap}
+.tmq__i .trustbar__ico{transition:background .3s,color .3s}
+.tmq__i:hover .trustbar__ico{background:var(--green);color:#fff}
+@media (max-width:600px){.tmq__i{padding:2rem 2.8rem;gap:1.1rem}.tmq__i b{font-size:1.8rem}.tmq__i .trustbar__ico{width:4rem;height:4rem}}
+@media (prefers-reduced-motion:reduce){.tmq__track{flex-wrap:wrap;width:auto}}
